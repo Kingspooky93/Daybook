@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Daybook | Weekly planner</title>
+<style>
+:root{color-scheme:light;--ink:#172e29;--muted:#52665e;--accent:#175849;--line:#dde5de;--paper:#fff;--bg:#f6f7f3;--mint:#e1eee6;--warm:#fbede1;--radius:18px;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.5}button,input,select{border-radius:9px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #337a65;outline-offset:3px}button{border:0;background:none}a{color:var(--accent)}[hidden]{display:none!important}.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.topbar{background:var(--paper);border-bottom:1px solid var(--line);height:76px}.top-inner{max-width:1440px;height:100%;margin:auto;padding:0 36px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:41px;height:41px;border-radius:13px;background:var(--accent);color:white;display:grid;place-items:center}.logo .icon{width:23px;height:23px}.brand strong{display:block;font-size:21px;letter-spacing:-.7px;line-height:1.1}.brand small{font-size:12px;color:var(--muted)}.button{min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:650;border:1px solid var(--line);background:var(--paper);white-space:nowrap}.button:hover,.square:hover,.week-day:hover{background:#edf3ee}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{background:#104436}.square{width:44px;height:44px;display:inline-grid;place-items:center;flex:none}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--accent)}.muted{color:var(--muted)}.text-button{font-size:13px;font-weight:650;color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:4px 8px}
+.layout{max-width:1440px;display:grid;grid-template-columns:252px minmax(0,1fr);margin:auto;min-height:calc(100vh - 76px)}.layout.collapsed{grid-template-columns:76px minmax(0,1fr)}.sidebar{padding:27px 19px 24px;border-right:1px solid var(--line);background:#fafbf8}.side-date{display:block;padding:0 8px;margin-bottom:12px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}.side-title,.week-controls,.week-day{display:flex;align-items:center}.side-title{gap:7px}.side-title strong{font-size:17px;letter-spacing:-.3px}.side-title .square{border:1px solid var(--line);background:white;width:38px;height:38px}.side-title .square:hover{background:var(--mint)}.week-controls{justify-content:space-between;margin:19px 0 8px;padding-left:7px;gap:2px}.week-range{font-size:13px;font-weight:700}.week-controls .square{width:34px;height:40px}.week-controls .icon{width:17px}.week-days{display:grid;gap:4px}.week-day{width:100%;height:49px;gap:10px;padding:0 9px;border:1px solid transparent;text-align:left;font-size:14px;font-weight:600}.week-day[aria-current="date"]{background:var(--mint);border-color:#cfdfd2;color:#144d3d}.day-number{display:grid;place-items:center;width:27px;height:27px;border-radius:7px;background:#edf0ea;font-size:12px;color:var(--muted);flex:none}.week-day[aria-current="date"] .day-number{background:var(--accent);color:white}.today-dot{margin-left:auto;background:#29725c;width:6px;height:6px;border-radius:50%;flex:none}.today-link{margin-top:8px}.side-note{margin-top:24px;padding:14px 12px;border:1px solid var(--line);border-radius:12px;font-size:12px;color:var(--muted);display:flex;align-items:flex-start;gap:8px}.side-note .icon{width:16px;height:16px;color:var(--accent);margin-top:2px}.collapsed .sidebar{padding-inline:13px}.collapsed .side-date{padding:0;white-space:normal;font-size:10px;overflow-wrap:normal}.collapsed .side-title strong{display:none}
+.main{width:100%;max-width:1100px;margin:0 auto;padding:32px 38px 44px}.hero{position:relative;isolation:isolate;overflow:hidden;padding:28px 30px 25px;border:1px solid #d5e5d8;border-radius:24px;background:#e8f1e8}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#e8f1e8 27%,transparent 100%);pointer-events:none}.hero-art{position:absolute;width:292px;height:195px;right:4px;top:-2px;z-index:-2;color:#51806c}.hero h1{font-size:clamp(35px,5vw,54px);line-height:1.07;letter-spacing:-.065em;margin:8px 0 7px}.hero-sub{margin:0;color:#3d5d51;font-size:14px}.hero-status{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}.hero-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid #cbddd0;background:#f6fbf5;border-radius:50px;color:#234e40;font-size:12px;font-weight:650}.hero-chip .icon{width:14px;height:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 28px}.stat{display:flex;align-items:center;gap:11px;min-width:0;background:white;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stat-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#e9f2eb;color:#235646}.stat:nth-child(2) .stat-icon{background:var(--warm);color:#854923}.stat:nth-child(3) .stat-icon{background:#ececf6;color:#53547e}.stat strong{display:block;font-size:19px;line-height:1.1}.stat span:not(.stat-icon){font-size:12px;color:var(--muted)}
+.agenda-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}.agenda-head h2{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.75px}.agenda-head p{margin:3px 0 0;font-size:13px;color:var(--muted)}.sample{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:0 0 4px}.sample .text-button{min-height:32px;padding:2px 0}
+.group-title{display:flex;align-items:center;gap:8px;margin:13px 0 7px;font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.group-title::after{content:"";height:1px;background:var(--line);flex:1}.group-title.overdue{color:#8e4a29}.group-title.current{color:var(--accent)}.event-group{display:grid;gap:8px;margin:0;padding:0;list-style:none}.event-row{display:grid;grid-template-columns:91px minmax(0,1fr);align-items:stretch;gap:11px}.event-time{padding:11px 0 6px 3px;color:var(--muted);font-size:11px;line-height:1.35}.event-time strong{display:block;color:var(--ink);font-size:13px}.event-time span{display:block;margin-top:3px}.event-card{--category:#e6eeea;--category-ink:#39564c;--stripe:#8aab9e;display:flex;align-items:center;gap:11px;min-width:0;border:1px solid var(--line);border-left:3px solid var(--stripe);border-radius:12px;background:white;padding:7px 8px 7px 11px}.event-card.current{background:#f7fbf6;border-top-color:#cdddce;border-right-color:#cdddce;border-bottom-color:#cdddce}.event-card.overdue{border-left-color:#bf825c}.event-card.done .event-title{text-decoration:line-through;color:var(--muted)}.event-card[data-category="Health"]{--category:#e5f1e8;--category-ink:#286047;--stripe:#86ae97}.event-card[data-category="Work"]{--category:#eaeaf6;--category-ink:#504783;--stripe:#a49ec9}.event-card[data-category="Education"]{--category:#e5eff7;--category-ink:#315979;--stripe:#90b3cb}.event-card[data-category="Finances"]{--category:#faf0d9;--category-ink:#6d5020;--stripe:#c9a765}.event-card[data-category="Personal"]{--category:#f6e8ed;--category-ink:#79465a;--stripe:#c48da4}.event-info{flex:1;min-width:0;overflow-wrap:anywhere}.event-title{font-size:14px;font-weight:750;line-height:1.3}.event-meta{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;margin-top:4px;font-size:11px;color:var(--muted)}.tag{color:var(--category-ink);background:var(--category);border-radius:20px;padding:1px 7px;font-weight:650}.event-meta .icon{width:13px;height:13px}.task-check{width:44px;height:44px;display:grid;place-items:center;flex:none;cursor:pointer;margin:-4px}.task-check input,.import-row input,.weekday-choice input{width:19px;height:19px;margin:0;accent-color:var(--accent);cursor:pointer}.passive-icon{width:36px;display:grid;place-items:center;color:#648277;flex:none}.event-card .square{color:var(--muted)}.event-card .square .icon{width:17px;height:17px}.empty{margin-top:12px;padding:30px 20px;text-align:center;border:1px dashed #cbd9ce;border-radius:var(--radius);background:#fbfcfa}.empty .stat-icon{margin:0 auto 9px}.empty strong{font-size:17px}.empty p{font-size:14px;color:var(--muted);margin:5px 0 0}
+.alert{color:#863a27;background:#fff2eb;border:1px solid #efccbd;border-radius:9px;padding:8px 11px;font-size:14px}.toast{position:fixed;right:20px;bottom:20px;z-index:2;max-width:calc(100% - 40px);padding:10px 15px;border-radius:9px;background:var(--ink);color:white;font-size:14px}.toast:empty{display:none}
+dialog{max-width:min(550px,calc(100% - 24px));width:100%;max-height:calc(100% - 24px);overflow:auto;border:1px solid var(--line);border-radius:20px;padding:0;background:white;color:var(--ink);box-shadow:0 16px 70px #19332c35}dialog::backdrop{background:#102a24a3}.dialog-inner{padding:21px 23px}.dialog-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:13px}.dialog-head h2{margin:3px 0 0;font-size:24px;letter-spacing:-.6px}.dialog-head .square{margin:-5px -5px 0 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fields label{display:grid;gap:4px;font-size:13px;font-weight:650;min-width:0}.fields .full{grid-column:1/-1}.fields input,.fields select,.file-input{width:100%;min-width:0;min-height:43px;padding:8px 9px;border:1px solid #bacbc0;background:#fcfdfb;color:var(--ink)}.dialog-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;margin-top:17px}.danger{color:#8b3626;margin-right:auto}.weekday-options{display:flex;flex-wrap:wrap;gap:4px}.fields .weekday-choice{display:flex;align-items:center;padding:5px 6px;min-height:44px;background:var(--bg);border-radius:8px}.fields .weekday-choice input{width:17px;height:17px;min-height:unset}.help{font-size:13px;color:var(--muted);margin:0 0 13px}.fields .help{margin:0}.import-list{padding:0;margin:9px 0;list-style:none;max-height:300px;overflow:auto}.import-row{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid var(--line);min-height:47px;font-size:14px;overflow-wrap:anywhere}.import-row small{display:block;color:var(--muted)}.import-row input{flex:none}.import-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:850px){.top-inner{padding:0 21px}.layout{grid-template-columns:209px minmax(0,1fr)}.main{padding:23px 22px 36px}.sidebar{padding-inline:14px}}
+@media(max-width:670px){.topbar{height:64px}.top-inner{padding:0 14px}.brand strong{font-size:19px}.brand small{font-size:11px}.logo{width:37px;height:37px}.layout,.layout.collapsed{display:block;min-height:calc(100vh - 64px)}.sidebar,.collapsed .sidebar{border-right:0;border-bottom:1px solid var(--line);padding:9px 14px 10px}.side-date,.collapsed .side-date{padding:0;margin:0 0 3px;font-size:12px;white-space:nowrap}.collapsed .side-title strong{display:inline}.week-controls{margin-top:6px}.week-days{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.week-day{height:auto;min-height:53px;padding:4px 0;justify-content:center;flex-direction:column;gap:2px;font-size:10px}.day-number{width:22px;height:22px;font-size:11px}.today-dot,.side-note{display:none}.main{padding:14px 14px 27px}.hero{padding:19px 16px 17px;border-radius:18px}.hero h1{font-size:clamp(32px,8vw,46px)}.hero-art{right:-70px;opacity:.65}.stats{gap:6px;margin:9px 0 19px}.stat{gap:6px;padding:7px 6px;min-height:56px}.stat-icon{width:26px;height:26px;border-radius:8px}.stat-icon .icon{width:16px;height:16px}.stat strong{font-size:16px}.stat span:not(.stat-icon){display:block;font-size:10px;line-height:1.2}.agenda-head h2{font-size:21px}.agenda-head p{font-size:12px}.event-row{grid-template-columns:57px minmax(0,1fr);gap:5px}.event-time{padding-left:0}.event-time strong{font-size:11px}.event-card{gap:7px;padding-left:7px;padding-right:2px}.passive-icon{width:33px}.event-card .square{width:44px}.button{padding-inline:9px}.button .icon{width:17px;height:17px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .15s ease}}
+.day-short{display:none}
+@media(max-width:670px){.day-long{display:none}.day-short{display:inline}}
+.agenda-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.template-section+.template-section{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.template-section h3{margin:0 0 5px;font-size:16px}.template-preview{margin:8px 0 0;padding:0;list-style:none;max-height:175px;overflow:auto}.template-preview li{padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:13px}.template-preview time{font-weight:650;color:var(--muted);margin-right:8px}.template-section .dialog-actions{margin-top:9px}
+@media(max-width:420px){.agenda-head{align-items:flex-start;flex-direction:column;gap:7px}.agenda-actions{justify-content:flex-start}}
+.header-actions{display:flex;gap:7px;align-items:center}.short-action{display:none}
+@media(max-width:420px){.header-actions .icon,.long-action{display:none}.short-action{display:inline}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2m-8 3h2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3m0 1c5-4 9 4 15 0v11c-6 4-10-4-15 0"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+</svg>
+<header class="topbar"><div class="top-inner">
+  <div class="brand"><span class="logo"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><strong>Daybook</strong><small>Weekly planner</small></div></div>
+  <div class="header-actions">
+    <button class="button" id="open-import" aria-label="Import calendar"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span class="long-action">Import calendar</span><span class="short-action">Import</span></button>
+    <button class="button" id="open-backup"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg> Backup</button>
+  </div>
+</div></header>
+<div class="layout" id="layout">
+  <aside class="sidebar" aria-label="Schedule navigation">
+    <time id="today-label" class="side-date"></time>
+    <div class="side-title"><button class="square" id="menu" aria-label="Toggle week menu" aria-expanded="true" aria-controls="week-panel"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button><strong>My week</strong></div>
+    <div id="week-panel">
+      <div class="week-controls"><span class="week-range" id="week-range"></span><div><button class="square" id="prev" aria-label="Previous week"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="square" id="next" aria-label="Next week"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+      <nav class="week-days" id="week-days" aria-label="Days of the week"></nav>
+      <button class="text-button today-link" id="go-today">Back to today</button>
+      <div class="side-note"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg> Your schedule is saved in this browser.</div>
+    </div>
+  </aside>
+  <main class="main">
+    <p class="alert" id="storage-error" role="alert" hidden></p>
+    <section class="hero" aria-labelledby="selected-date">
+      <svg class="hero-art" viewBox="0 0 292 195" fill="none" aria-hidden="true">
+        <circle cx="205" cy="99" r="61" stroke="currentColor" opacity=".27"/><circle cx="205" cy="99" r="83" stroke="currentColor" opacity=".22"/><circle cx="205" cy="99" r="104" stroke="currentColor" opacity=".18"/><circle cx="205" cy="99" r="125" stroke="currentColor" opacity=".13"/>
+        <g transform="rotate(-12 205 99)"><rect x="155" y="56" width="100" height="86" rx="13" fill="#d2e6d7" stroke="#719a85" stroke-width="2"/><path d="M155 79h100m-73-30v14m46-14v14" stroke="#719a85" stroke-width="3" stroke-linecap="round"/><path d="M176 96h7m14 0h7m15 0h7m-50 13h7m14 0h7m-28 13h7m14 0h7m15 0h7" stroke="#719a85" stroke-width="3" stroke-linecap="round"/><circle cx="224" cy="109" r="7" fill="#569078"/><path d="m221 109 2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <path d="M266 52v14m-7-7h14m-148 63v16m-8-8h16" stroke="#75a08a" stroke-width="1.5" stroke-linecap="round"/><circle cx="148" cy="37" r="3" fill="#83a995"/><circle cx="250" cy="155" r="3" fill="#83a995"/>
+      </svg>
+      <div class="eyebrow" id="hero-kicker">Your weekly schedule</div>
+      <h1 id="selected-date"></h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <div class="hero-status"><span class="hero-chip"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><time id="clock"></time></span><span class="hero-chip" id="holiday-chip" hidden><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span id="holiday-name"></span></span></div>
+    </section>
+    <section class="stats" aria-label="Day at a glance">
+      <div class="stat"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><strong id="event-count">0</strong><span>Scheduled</span></div></div>
+      <div class="stat"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span><div><strong id="task-count">0</strong><span>Open tasks</span></div></div>
+      <div class="stat"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong id="done-count">0</strong><span>Completed</span></div></div>
+    </section>
+    <section aria-labelledby="agenda-heading">
+      <div class="agenda-head"><div><h2 id="agenda-heading">Daily agenda</h2><p id="agenda-sub">Your events and tasks for the day.</p></div><div class="agenda-actions"><button class="button" id="open-templates"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Templates</button><button class="button primary" id="new-event"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add event</button></div></div>
+      <div class="sample" id="sample-note" hidden><span>Sample events to show how Daybook works.</span><button class="text-button" id="clear-sample">Clear samples</button></div>
+      <div id="agenda"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="event-dialog" aria-labelledby="form-heading">
+  <form class="dialog-inner" id="event-form">
+    <div class="dialog-head"><div><div class="eyebrow">Daily agenda</div><h2 id="form-heading">Add event</h2></div><button type="button" class="square" data-close aria-label="Close event editor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="fields">
+      <label class="full">Event name<input name="title" required maxlength="160" placeholder="e.g. Morning walk"></label>
+      <label>Type<select name="kind"><option value="active">Active task</option><option value="passive">Passive event</option></select></label>
+      <label>Category<select name="category"><option value="">Uncategorized</option><option>Education</option><option>Health</option><option>Work</option><option>Finances</option><option>Personal</option><option value="custom">Custom...</option></select></label>
+      <label class="full" id="custom-category" hidden>Custom category<input name="customCategory" maxlength="45"></label>
+      <label class="full">Start date<input name="day" type="date" required></label>
+      <label class="full" id="all-day-field" hidden><span><input type="checkbox" name="allDay" style="width:18px;min-height:18px;vertical-align:middle"> All-day event</span></label>
+      <label>Start time<input name="start" type="time" required></label>
+      <label>Finish time (optional)<input name="end" type="time"></label>
+      <label class="full" id="end-date-field" hidden>Finish date (optional)<input name="endDay" type="date"></label>
+      <label class="full" id="repeat-field">Recurrence<select name="frequency"><option value="">Does not repeat</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option><option value="yearly">Every year</option></select></label>
+      <div class="full" id="weekday-field" hidden><span class="eyebrow" id="weekday-label">Repeat on</span><div class="weekday-options" role="group" aria-labelledby="weekday-label" id="weekday-options"></div></div>
+      <p class="help full" id="series-note" hidden></p>
+    </div>
+    <p class="alert" id="form-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="button danger" id="delete-event" hidden>Delete event</button><button type="button" class="button" data-close>Cancel</button><button class="button primary" type="submit">Save event</button></div>
+  </form>
+</dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <div class="dialog-inner"><div class="dialog-head"><h2 id="confirm-title">Delete event?</h2></div><p class="help" id="confirm-text"></p><div class="dialog-actions"><button class="button" data-close autofocus>Cancel</button><button class="button primary" id="confirm-action">Delete</button></div></div>
+</dialog>
+<dialog id="templates-dialog" aria-labelledby="templates-title">
+  <div class="dialog-inner">
+    <div class="dialog-head"><div><div class="eyebrow" id="template-date"></div><h2 id="templates-title">Agenda templates</h2></div><button class="square" data-close aria-label="Close agenda templates"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <section class="template-section" aria-labelledby="apply-template-heading">
+      <h3 id="apply-template-heading">Use a saved template</h3>
+      <p class="help" id="templates-empty">No saved templates yet.</p>
+      <div id="templates-library" hidden>
+        <div class="fields"><label class="full" for="template-choice"><span id="template-choice-label">Saved template</span><select id="template-choice" aria-labelledby="template-choice-label"></select></label></div>
+        <ul class="template-preview" id="template-preview" aria-label="Template events"></ul>
+        <div class="dialog-actions"><button class="button danger" id="delete-template">Delete template</button><button class="button primary" id="apply-template">Apply template</button></div>
+      </div>
+    </section>
+    <form class="template-section" id="template-form">
+      <h3>Save this day as a template</h3>
+      <p class="help" id="template-source"></p>
+      <div class="fields"><label class="full">Template name<input id="template-name" required maxlength="60" placeholder="e.g. Gym Day"></label></div>
+      <div class="dialog-actions"><button class="button" type="submit" id="save-template">Save template</button></div>
+    </form>
+    <p class="alert" id="template-error" role="alert" hidden></p>
+  </div>
+</dialog>
+<dialog id="apply-template-dialog" aria-labelledby="apply-template-title">
+  <div class="dialog-inner">
+    <div class="dialog-head"><h2 id="apply-template-title">Add or replace events?</h2></div>
+    <p class="help" id="apply-template-text"></p>
+    <p class="help">Both options keep matching events and add only what’s missing. Replacing also removes events on this date that aren’t in the template. Other dates and carried-over tasks are kept.</p>
+    <p class="alert" id="apply-template-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="button" data-close>Cancel</button><button class="button danger" id="replace-with-template">Replace this day</button><button class="button primary" id="add-from-template" autofocus>Add to agenda</button></div>
+  </div>
+</dialog>
+<dialog id="import-dialog" aria-labelledby="import-heading">
+  <div class="dialog-inner">
+    <div class="dialog-head"><div><div class="eyebrow">Calendar import</div><h2 id="import-heading">Import from Google Calendar</h2></div><button type="button" class="square" data-close aria-label="Close calendar import"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="help">In Google Calendar settings, choose <strong>Import &amp; export</strong>, then <strong>Export</strong>. Unzip the download if needed and choose an <strong>.ics</strong> file below. Only the events you select are added.</p>
+    <label class="eyebrow" for="calendar-file">Calendar file</label><input class="file-input" id="calendar-file" type="file" accept=".ics,text/calendar">
+    <p class="alert" id="import-error" role="alert" hidden></p>
+    <div id="import-review" hidden>
+      <div class="import-tools"><strong id="import-count" role="status"></strong><button class="text-button" id="import-toggle">Select all</button></div>
+      <ul class="import-list" id="import-list" aria-label="Events available to import"></ul>
+    </div>
+    <div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button type="button" class="button primary" id="import-selected" disabled>Import selected</button></div>
+  </div>
+</dialog>
+<dialog id="backup-dialog" aria-labelledby="backup-title">
+  <div class="dialog-inner">
+    <div class="dialog-head"><h2 id="backup-title">Daybook backup</h2><button class="square" data-close aria-label="Close backup"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <section class="template-section" aria-labelledby="backup-download-title">
+      <h3 id="backup-download-title">Download a backup</h3>
+      <p class="help">Save your events, recurring schedules, templates, and checked tasks in a Daybook .json file. Keep it private if it contains personal events.</p>
+      <button class="button primary" id="download-backup">Download backup</button>
+    </section>
+    <section class="template-section" aria-labelledby="backup-restore-title">
+      <h3 id="backup-restore-title">Restore a backup</h3>
+      <p class="help">Choose a Daybook backup to replace the schedule in this browser. Download a fresh backup first if you want to keep your current changes.</p>
+      <label class="eyebrow" for="backup-file">Daybook backup file</label><input class="file-input" id="backup-file" type="file" accept=".json,application/json">
+      <div class="dialog-actions"><button class="button" id="restore-backup" disabled>Restore backup</button></div>
+    </section>
+    <p class="alert" id="backup-error" role="alert" hidden></p>
+  </div>
+</dialog>
+<script>
+'use strict';
+const DAY = 86400000;
+const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const weekOrder = [1, 2, 3, 4, 5, 6, 0];
+const months = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+const categories = ['Education', 'Health', 'Work', 'Finances', 'Personal'];
+const storageKey = 'daybook-schedule-v1';
+const backupFormat = 'daybook-backup';
+const backupVersion = 1;
+const $ = id => document.getElementById(id);
+const dayFromParts = (year, month, day) => (Date.UTC(year + 400, month - 1, day) / DAY) - 146097;
+const dateFromDay = day => new Date(day * DAY);
+const parts = day => {
+  const date = dateFromDay(day);
+  return [date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate()];
+};
+const localDay = date => dayFromParts(date.getFullYear(), date.getMonth() + 1, date.getDate());
+const weekday = day => dateFromDay(day).getUTCDay();
+const monday = day => day - (weekday(day) + 6) % 7;
+const dateValue = day => dateFromDay(day).toISOString().slice(0, 10);
+const shortDate = day => {
+  const [, month, number] = parts(day);
+  return `${months[month - 1]} ${number}`;
+};
+const dateLabel = day => `${weekdays[weekday(day)]}, ${shortDate(day)}`;
+const parseDay = value => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return NaN;
+  const day = dayFromParts(+match[1], +match[2], +match[3]);
+  return dateValue(day) === value ? day : NaN;
+};
+const minutesOf = date => date.getHours() * 60 + date.getMinutes();
+const timeValue = minutes => `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+const parseTime = value => {
+  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(value);
+  return match ? +match[1] * 60 + +match[2] : NaN;
+};
+const timeLabel = minutes => {
+  const hour = Math.floor(minutes / 60) % 24;
+  return `${hour % 12 || 12}:${String(minutes % 60).padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`;
+};
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const newId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const occurrenceKey = (event, day) => `${event.id}:${day}`;
+const repeatLabels = {daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly', yearly: 'Yearly'};
+const today = () => localDay(new Date());
+let selected = today();
+let weekStart = monday(selected);
+let followToday = true;
+let editing = null;
+let storageLocked = false;
+let previousAgenda = '';
+let toastTimer;
+
+function holiday(day) {
+  const [year] = parts(day);
+  const names = new Set();
+  for (const y of [year - 1, year, year + 1]) {
+    const fixed = [[1, 1, "New Year's Day"], [6, 19, 'Juneteenth'], [7, 4, 'Independence Day'], [11, 11, 'Veterans Day'], [12, 25, 'Christmas Day']];
+    for (const [month, date, name] of fixed) {
+      if (month === 6 && y < 2021) continue;
+      const actual = dayFromParts(y, month, date);
+      if (day === actual) names.add(name);
+      const dayOfWeek = weekday(actual);
+      if ((dayOfWeek === 6 && day === actual - 1) || (dayOfWeek === 0 && day === actual + 1)) names.add(`${name} (observed)`);
+    }
+    const nth = (month, weekDay, number) => {
+      const first = dayFromParts(y, month, 1);
+      return first + (weekDay - weekday(first) + 7) % 7 + (number - 1) * 7;
+    };
+    const mayEnd = dayFromParts(y, 5, 31);
+    for (const [actual, name] of [
+      [nth(1, 1, 3), 'Martin Luther King Jr. Day'], [nth(2, 1, 3), "Presidents' Day"],
+      [monday(mayEnd), 'Memorial Day'], [nth(9, 1, 1), 'Labor Day'],
+      [nth(10, 1, 2), 'Columbus Day / Indigenous Peoples\u2019 Day'], [nth(11, 4, 4), 'Thanksgiving Day']
+    ]) if (day === actual) names.add(name);
+  }
+  return [...names].join(' / ');
+}
+
+function* occurrences(event, from, to) {
+  const rule = event.repeat;
+  if (!rule) {
+    if (event.day >= from && event.day <= to) yield event.day;
+    return;
+  }
+  const [year, month, number] = parts(event.day);
+  const interval = rule.interval || 1;
+  const startOfWeek = day => day - (weekday(day) - (rule.weekStart ?? 1) + 7) % 7;
+  const excluded = new Set(rule.excluded || []);
+  let count = 0;
+  for (let day = Math.max(event.day, rule.count ? event.day : from); day <= Math.min(to, rule.until ?? to); day++) {
+    let matches;
+    if (rule.frequency === 'daily') matches = (day - event.day) % interval === 0;
+    if (rule.frequency === 'weekly') {
+      matches = rule.days.includes(weekday(day)) && ((startOfWeek(day) - startOfWeek(event.day)) / 7) % interval === 0;
+    }
+    if (rule.frequency === 'monthly' || rule.frequency === 'yearly') {
+      const [y, m, d] = parts(day);
+      matches = d === number && (rule.frequency === 'monthly'
+        ? ((y - year) * 12 + m - month) % interval === 0
+        : month === m && (y - year) % interval === 0);
+    }
+    if (!matches && !(rule.includeAnchor && day === event.day)) continue;
+    if (rule.count && ++count > rule.count) break;
+    if (day >= from && !excluded.has(day)) yield day;
+  }
+}
+
+function seed() {
+  return [
+    ['Morning walk', 'passive', 'Health', 450, 480],
+    ['Review weekly priorities', 'active', 'Work', 540, 570],
+    ['Read a chapter', 'active', 'Education', 750, null],
+    ['Check the monthly budget', 'active', 'Finances', 1020, 1050],
+    ['Wind down', 'passive', 'Personal', 1290, null]
+  ].map(([title, kind, category, start, end], index) => ({
+    id: `sample-${index}`, sample: true, day: today(), title, kind, category, start, end, repeat: null
+  }));
+}
+function alertText(id, message) {
+  const element = $(id);
+  element.textContent = message;
+  element.hidden = !message;
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (raw === null) return {events: seed(), completed: {}, templates: []};
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data.events) || !data.completed || Array.isArray(data.completed) || typeof data.completed !== 'object') {
+      throw new Error('Invalid schedule data');
+    }
+    if (data.templates !== undefined && !Array.isArray(data.templates)) throw new Error('Invalid saved templates');
+    return {...data, templates: data.templates ?? []};
+  } catch (error) {
+    storageLocked = true;
+    console.error('Could not read the schedule.', error);
+    alertText('storage-error', 'This browser could not load your saved schedule. Changes are disabled unless you restore a Daybook backup.');
+    return {events: [], completed: {}, templates: []};
+  }
+}
+let state = load();
+function save(next, {restoring = false} = {}) {
+  if (storageLocked && !restoring) return false;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(next));
+    state = next;
+    storageLocked = false;
+    previousAgenda = '';
+    alertText('storage-error', '');
+    return true;
+  } catch (error) {
+    console.error('Could not save the schedule.', error);
+    alertText('storage-error', 'Your changes could not be saved. Check that browser storage is available.');
+    return false;
+  }
+}
+function notify(message) {
+  clearTimeout(toastTimer);
+  $('toast').textContent = message;
+  toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 4500);
+}
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function scheduledRows(day) {
+  return state.events.filter(event => !occurrences(event, day, day).next().done)
+    .map(event => ({event, day, key: occurrenceKey(event, day)}))
+    .sort((a, b) => (a.event.start ?? -1) - (b.event.start ?? -1));
+}
+function dayModel(day, now) {
+  const currentDay = localDay(now);
+  const minute = minutesOf(now);
+  const rows = scheduledRows(day);
+  const pending = row => row.event.kind === 'active' && !state.completed[row.key];
+  const ends = row => row.event.end ?? (row.event.start === null ? 1440
+    : rows.find(later => later.event.start !== null && later.event.start > row.event.start)?.event.start ?? 1440);
+  const overdue = rows.filter(row => pending(row) && (day < currentDay
+    ? (day - currentDay) * 1440 + ends(row) <= minute
+    : day === currentDay && ends(row) <= minute));
+  const overdueKeys = new Set(overdue.map(row => row.key));
+  const live = day === currentDay ? [...rows].reverse().find(row =>
+    row.event.start !== null && row.event.start <= minute && minute < ends(row) && !state.completed[row.key]) : null;
+  const carry = [];
+  if (day === currentDay) {
+    for (const event of state.events) {
+      if (event.kind !== 'active' || event.sample) continue;
+      for (const pastDay of occurrences(event, event.day, day - 1)) {
+        const key = occurrenceKey(event, pastDay);
+        if (state.completed[key]) continue;
+        const row = {event, day: pastDay, key};
+        const minuteEnd = (pastDay - day) * 1440 + (event.end ?? 1440);
+        if (minuteEnd <= minute) carry.push(row);
+      }
+    }
+    carry.sort((a, b) => a.day - b.day || (a.event.start ?? -1) - (b.event.start ?? -1));
+  }
+  return {
+    rows, live, overdue: [...carry, ...overdue],
+    regular: rows.filter(row => !overdueKeys.has(row.key) && row.key !== live?.key),
+    open: carry.length + rows.filter(pending).length,
+    done: rows.filter(row => row.event.kind === 'active' && state.completed[row.key]).length
+  };
+}
+function renderRow(row, status) {
+  const {event, day, key} = row;
+  const li = element('li', 'event-row');
+  const timing = element('div', 'event-time');
+  timing.append(element('strong', '', event.start === null ? 'All day' : timeLabel(event.start)));
+  if (event.end !== null && event.start !== null) {
+    timing.append(element('span', '', `${timeLabel(event.end)}${event.end >= 1440 ? ` (${shortDate(day + Math.floor(event.end / 1440))})` : ''}`));
+  }
+  if (day !== selected) timing.append(element('span', '', shortDate(day)));
+  const card = element('div', `event-card ${status}${state.completed[key] ? ' done' : ''}`);
+  card.dataset.category = event.category;
+  if (event.kind === 'active') {
+    const label = element('label', 'task-check');
+    const input = element('input');
+    input.type = 'checkbox';
+    input.checked = !!state.completed[key];
+    input.disabled = storageLocked;
+    input.dataset.occurrence = key;
+    input.setAttribute('aria-label', `Complete ${event.title}, ${dateLabel(day)}`);
+    input.addEventListener('change', () => {
+      const completed = {...state.completed};
+      if (input.checked) completed[key] = true;
+      else delete completed[key];
+      if (!save({...state, completed})) {
+        input.checked = !input.checked;
+        notify('Could not save task completion.');
+        return;
+      }
+      render();
+      notify(completed[key] ? 'Task completed.' : 'Task marked open.');
+    });
+    label.append(input);
+    card.append(label);
+  } else {
+    const passive = element('span', 'passive-icon');
+    passive.innerHTML = icon('sun');
+    card.append(passive);
+  }
+  const info = element('div', 'event-info');
+  info.append(element('div', 'event-title', event.title));
+  const meta = element('div', 'event-meta');
+  if (event.category) meta.append(element('span', 'tag', event.category));
+  meta.append(element('span', '', event.kind === 'active' ? 'Active task' : 'Passive event'));
+  if (event.repeat) {
+    const repeat = element('span');
+    repeat.innerHTML = icon('repeat');
+    repeat.append(` ${repeatLabels[event.repeat.frequency]}`);
+    meta.append(repeat);
+  }
+  info.append(meta);
+  const edit = element('button', 'square');
+  edit.innerHTML = icon('edit');
+  edit.disabled = storageLocked;
+  edit.dataset.occurrence = `${key}:edit`;
+  edit.setAttribute('aria-label', `Edit ${event.title}, ${dateLabel(day)}`);
+  edit.addEventListener('click', () => openEvent(event));
+  card.append(info, edit);
+  li.append(timing, card);
+  return li;
+}
+function renderAgenda(now) {
+  const model = dayModel(selected, now);
+  $('event-count').textContent = model.rows.length;
+  $('task-count').textContent = model.open;
+  $('done-count').textContent = model.done;
+  $('sample-note').hidden = !state.events.some(event => event.sample);
+  const groups = [
+    ['Needs attention', model.overdue, 'overdue'],
+    ['Happening now', model.live ? [model.live] : [], 'current'],
+    ['Schedule', model.regular, 'regular']
+  ];
+  const key = JSON.stringify([selected, groups.map(([, rows]) => rows.map(row => row.key))]);
+  if (key === previousAgenda) return;
+  previousAgenda = key;
+  const focusKey = document.activeElement?.dataset.occurrence;
+  const agenda = $('agenda');
+  agenda.replaceChildren();
+  for (const [title, rows, status] of groups) {
+    if (!rows.length) continue;
+    agenda.append(element('h3', `group-title ${status}`, title));
+    const list = element('ul', 'event-group');
+    list.append(...rows.map(row => renderRow(row, status)));
+    agenda.append(list);
+  }
+  if (!agenda.firstChild) {
+    const empty = element('div', 'empty');
+    const mark = element('span', 'stat-icon');
+    mark.innerHTML = icon('calendar');
+    empty.append(mark, element('strong', '', 'A clear day ahead'), element('p', '', 'Add an event or import one from your calendar.'));
+    agenda.append(empty);
+  }
+  if (focusKey) {
+    const target = agenda.querySelector(`[data-occurrence="${CSS.escape(focusKey)}"]`);
+    (target || $('new-event')).focus({preventScroll: true});
+  }
+}
+function renderNav(currentDay) {
+  const [, firstMonth, firstNumber] = parts(weekStart);
+  const [, lastMonth, lastNumber] = parts(weekStart + 6);
+  $('week-range').textContent = firstMonth === lastMonth
+    ? `${months[firstMonth - 1]} ${firstNumber}\u2013${lastNumber}`
+    : `${shortDate(weekStart)} \u2013 ${shortDate(weekStart + 6)}`;
+  const nav = $('week-days');
+  for (let i = 0; i < 7; i++) {
+    const day = weekStart + i;
+    const button = nav.children[i] || element('button', 'week-day');
+    button.dataset.day = day;
+    button.setAttribute('aria-label', `${dateLabel(day)}${day === currentDay ? ', today' : ''}`);
+    if (day === selected) button.setAttribute('aria-current', 'date');
+    else button.removeAttribute('aria-current');
+    const name = weekdays[weekday(day)];
+    button.replaceChildren(element('span', 'day-number', String(parts(day)[2])),
+      element('span', 'day-long', name), element('span', 'day-short', name.slice(0, 3)));
+    if (day === currentDay) button.append(element('span', 'today-dot'));
+    if (!button.parentNode) nav.append(button);
+  }
+}
+function render() {
+  $('new-event').disabled = $('open-import').disabled = $('clear-sample').disabled = $('open-templates').disabled = storageLocked;
+  const now = new Date();
+  const currentDay = localDay(now);
+  if (followToday && currentDay !== selected) {
+    selected = currentDay;
+    weekStart = monday(currentDay);
+  }
+  $('today-label').textContent = dateLabel(currentDay);
+  $('today-label').dateTime = dateValue(currentDay);
+  $('selected-date').textContent = dateLabel(selected);
+  $('hero-kicker').textContent = selected === currentDay ? 'Today \u00b7 Your weekly schedule' : 'Your weekly schedule';
+  $('hero-sub').textContent = selected === currentDay ? "Here's what your day looks like." : `Planning for ${weekdays[weekday(selected)]}, ${parts(selected)[0]}.`;
+  $('clock').textContent = timeLabel(minutesOf(now));
+  $('clock').dateTime = timeValue(minutesOf(now));
+  const dayHoliday = holiday(selected);
+  $('holiday-name').textContent = dayHoliday;
+  $('holiday-chip').hidden = !dayHoliday;
+  renderNav(currentDay);
+  renderAgenda(now);
+}
+function selectDay(day) {
+  selected = day;
+  weekStart = monday(day);
+  followToday = day === today();
+  render();
+}
+const menuMedia = matchMedia('(max-width: 670px)');
+function setMenu(open) {
+  $('menu').setAttribute('aria-expanded', open);
+  $('week-panel').hidden = !open;
+  $('layout').classList.toggle('collapsed', !open);
+}
+setMenu(!menuMedia.matches);
+menuMedia.addEventListener('change', event => setMenu(!event.matches));
+$('menu').addEventListener('click', () => setMenu($('week-panel').hidden));
+$('week-days').addEventListener('click', event => {
+  const button = event.target.closest('button[data-day]');
+  if (!button) return;
+  selectDay(Number(button.dataset.day));
+  if (menuMedia.matches) {
+    setMenu(false);
+    $('menu').focus();
+  }
+});
+$('prev').addEventListener('click', () => selectDay(selected - 7));
+$('next').addEventListener('click', () => selectDay(selected + 7));
+$('go-today').addEventListener('click', () => selectDay(today()));
+document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+
+const form = $('event-form');
+const fields = form.elements;
+for (const day of weekOrder) {
+  const label = element('label', 'weekday-choice');
+  const check = element('input');
+  check.type = 'checkbox';
+  check.name = 'weekday';
+  check.value = day;
+  check.setAttribute('aria-label', weekdays[day]);
+  label.append(check, weekdays[day].slice(0, 3));
+  $('weekday-options').append(label);
+}
+const weekdayInputs = [...$('weekday-options').querySelectorAll('input')];
+function syncFields() {
+  const allDay = fields.allDay.checked;
+  fields.start.disabled = fields.end.disabled = allDay;
+  fields.start.required = !allDay;
+  $('weekday-field').hidden = fields.frequency.value !== 'weekly' || fields.frequency.disabled;
+  $('custom-category').hidden = fields.category.value !== 'custom';
+  fields.customCategory.required = !$('custom-category').hidden;
+}
+for (const name of ['allDay', 'category', 'frequency']) fields[name].addEventListener('change', syncFields);
+fields.day.addEventListener('change', () => {
+  const day = parseDay(fields.day.value);
+  if (Number.isFinite(day) && !weekdayInputs.some(input => input.checked)) {
+    weekdayInputs.find(input => +input.value === weekday(day)).checked = true;
+  }
+});
+function openEvent(event = null) {
+  editing = event;
+  form.reset();
+  const day = event?.day ?? selected;
+  fields.title.value = event?.title ?? '';
+  fields.kind.value = event?.kind ?? 'active';
+  fields.category.value = !event?.category || categories.includes(event.category) ? event?.category ?? '' : 'custom';
+  fields.customCategory.value = fields.category.value === 'custom' ? event.category : '';
+  fields.day.value = dateValue(day);
+  fields.allDay.checked = event?.start === null;
+  fields.start.value = fields.allDay.checked ? '' : timeValue(event?.start ?? (selected === today() ? minutesOf(new Date()) : 540));
+  fields.end.value = event?.end == null || fields.allDay.checked ? '' : timeValue(event.end);
+  fields.endDay.value = event?.end >= 1440 ? dateValue(day + Math.floor(event.end / 1440)) : '';
+  fields.frequency.value = event?.repeat?.frequency ?? '';
+  const importedSeries = !!(event?.importKey && event.repeat);
+  fields.frequency.disabled = importedSeries;
+  $('repeat-field').hidden = importedSeries;
+  fields.day.readOnly = importedSeries;
+  for (const input of weekdayInputs) input.checked = (event?.repeat?.days ?? [weekday(day)]).includes(+input.value);
+  $('all-day-field').hidden = !event?.importKey && !fields.allDay.checked;
+  $('end-date-field').hidden = !event?.importKey && !(event?.end >= 1440);
+  $('form-heading').textContent = event ? 'Edit event' : 'Add event';
+  $('delete-event').hidden = !event;
+  $('delete-event').textContent = event?.repeat ? 'Delete series' : 'Delete event';
+  $('series-note').hidden = !event?.repeat;
+  $('series-note').textContent = importedSeries
+    ? 'Changes apply to the whole series. Its imported start date and repeat rule are preserved.'
+    : 'Changes apply to the whole series. Monthly and yearly events skip dates that do not exist.';
+  alertText('form-error', '');
+  syncFields();
+  $('event-dialog').showModal();
+  fields.title.focus();
+}
+$('new-event').addEventListener('click', () => openEvent());
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const error = message => alertText('form-error', message);
+  const title = fields.title.value.trim();
+  const category = fields.category.value === 'custom' ? fields.customCategory.value.trim() : fields.category.value;
+  const day = parseDay(fields.day.value);
+  const start = fields.allDay.checked ? null : parseTime(fields.start.value);
+  const endDay = fields.endDay.value ? parseDay(fields.endDay.value) : day;
+  const end = start === null ? (fields.endDay.value ? (endDay - day) * 1440 : null)
+    : fields.end.value ? parseTime(fields.end.value) + (endDay - day) * 1440 : null;
+  const frequency = fields.frequency.value;
+  const days = weekdayInputs.filter(input => input.checked).map(input => +input.value);
+  if (!title) return error('Enter an event name.');
+  if (fields.category.value === 'custom' && !category) return error('Enter a category name.');
+  if (!Number.isFinite(day) || (start !== null && !Number.isFinite(start))) return error('Enter a valid start date and time.');
+  if (fields.endDay.value && start !== null && !fields.end.value) return error('Enter a finish time or clear the finish date.');
+  if (end !== null && (!Number.isFinite(end) || end <= (start ?? 0))) return error('Finish must be after the start.');
+  if (frequency === 'weekly' && !days.length && !fields.frequency.disabled) return error('Choose at least one weekday.');
+  const repeat = fields.frequency.disabled ? editing.repeat : frequency
+    ? {frequency, days, excluded: editing?.repeat?.excluded ?? []} : null;
+  const item = {...editing, id: editing?.id ?? newId(), title, category, day, start, end, kind: fields.kind.value, repeat, sample: false};
+  const events = editing ? state.events.map(other => other.id === item.id ? item : other) : [...state.events, item];
+  const completed = {...state.completed};
+  if (editing && editing.day !== day && !editing.repeat && !repeat && completed[occurrenceKey(editing, editing.day)]) {
+    delete completed[occurrenceKey(editing, editing.day)];
+    completed[occurrenceKey(item, day)] = true;
+  }
+  if (!save({...state, events, completed})) return error('This browser could not save the event.');
+  $('event-dialog').close();
+  if (!editing && (day !== selected || occurrences(item, selected, selected).next().done)) {
+    const first = occurrences(item, day, day + 7).next();
+    selectDay(first.done ? day : first.value);
+  } else render();
+  notify(editing ? 'Event updated.' : 'Event added.');
+});
+function removeEvents(remove) {
+  const ids = new Set(state.events.filter(remove).map(event => event.id));
+  const completed = Object.fromEntries(Object.entries(state.completed).filter(([key]) => !ids.has(key.split(':')[0])));
+  return save({...state, events: state.events.filter(event => !ids.has(event.id)), completed});
+}
+let onConfirm;
+function confirmAction(title, text, label, action) {
+  $('confirm-title').textContent = title;
+  $('confirm-text').textContent = text;
+  $('confirm-action').textContent = label;
+  onConfirm = action;
+  $('confirm-dialog').showModal();
+}
+$('confirm-action').addEventListener('click', () => {
+  $('confirm-dialog').close();
+  onConfirm();
+});
+$('delete-event').addEventListener('click', () => {
+  const target = editing;
+  confirmAction(target.repeat ? 'Delete this series?' : 'Delete this event?',
+    target.repeat ? 'All occurrences and their completion history will be removed.' : target.title, 'Delete', () => {
+      if (!removeEvents(event => event.id === target.id)) return alertText('form-error', 'This browser could not delete the event.');
+      $('event-dialog').close();
+      render();
+      notify('Event deleted.');
+    });
+});
+$('clear-sample').addEventListener('click', () => {
+  confirmAction('Clear sample events?', 'Events you added or edited will stay on your schedule.', 'Clear samples', () => {
+    if (!removeEvents(event => event.sample)) return notify('Could not clear the sample events.');
+    render();
+    $('new-event').focus();
+    notify('Sample events cleared.');
+  });
+});
+
+let templateDay;
+let pendingTemplate;
+const templateChoice = $('template-choice');
+const templateName = $('template-name');
+const chosenTemplate = () => state.templates.find(template => template.id === templateChoice.value);
+function previewTemplate() {
+  const template = chosenTemplate();
+  $('apply-template').disabled = $('delete-template').disabled = !template;
+  const list = $('template-preview');
+  list.replaceChildren();
+  for (const event of template?.events ?? []) {
+    const row = element('li');
+    row.append(element('time', '', event.start === null ? 'All day' : timeLabel(event.start)),
+      `${event.title}${event.category ? ` \u00b7 ${event.category}` : ''}`);
+    list.append(row);
+  }
+}
+function renderTemplates(preferredId = templateChoice.value) {
+  templateChoice.replaceChildren();
+  for (const template of state.templates) {
+    const option = element('option', '', template.name);
+    option.value = template.id;
+    templateChoice.append(option);
+  }
+  if (state.templates.some(template => template.id === preferredId)) templateChoice.value = preferredId;
+  $('templates-library').hidden = state.templates.length === 0;
+  $('templates-empty').hidden = state.templates.length !== 0;
+  const count = scheduledRows(templateDay).length;
+  templateName.disabled = $('save-template').disabled = count === 0;
+  $('template-source').textContent = count
+    ? `Save ${count} scheduled ${count === 1 ? 'event' : 'events'} from this date. Copies start unchecked and do not repeat.`
+    : 'Add an event to this day before saving it as a template.';
+  previewTemplate();
+}
+$('open-templates').addEventListener('click', () => {
+  templateDay = selected;
+  $('template-date').textContent = dateLabel(templateDay);
+  templateName.value = '';
+  alertText('template-error', '');
+  renderTemplates();
+  $('templates-dialog').showModal();
+});
+templateChoice.addEventListener('change', previewTemplate);
+$('template-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const name = templateName.value.trim();
+  if (!name) return alertText('template-error', 'Enter a template name.');
+  if (state.templates.some(template => template.name.toLowerCase() === name.toLowerCase())) {
+    return alertText('template-error', 'A template with that name already exists.');
+  }
+  const events = scheduledRows(templateDay).map(({event: {title, kind, category, start, end}}) => ({title, kind, category, start, end}));
+  if (!events.length) return alertText('template-error', 'Add at least one event before saving a template.');
+  const template = {id: newId(), name, events};
+  if (!save({...state, templates: [...state.templates, template]})) {
+    return alertText('template-error', 'This browser could not save the template.');
+  }
+  templateName.value = '';
+  alertText('template-error', '');
+  renderTemplates(template.id);
+  notify('Template saved.');
+});
+$('delete-template').addEventListener('click', () => {
+  const template = chosenTemplate();
+  if (!template) return;
+  confirmAction('Delete this template?', `“${template.name}” will be removed from your templates. Events already added to your schedule will stay.`, 'Delete', () => {
+    if (!save({...state, templates: state.templates.filter(other => other.id !== template.id)})) {
+      return alertText('template-error', 'This browser could not delete the template.');
+    }
+    alertText('template-error', '');
+    renderTemplates();
+    (state.templates.length ? templateChoice : templateName.disabled ? $('templates-dialog').querySelector('[data-close]') : templateName).focus();
+    notify('Template deleted.');
+  });
+});
+function templateEventKey({title, kind, category, start, end}) {
+  return JSON.stringify([title, kind, category, start, end]);
+}
+function applyTemplate(template, day, replace, errorId) {
+  const planned = new Map(template.events.map(event => [templateEventKey(event), event]));
+  const existing = new Set();
+  const toRemove = new Map();
+  for (const {event, key} of scheduledRows(day)) {
+    const match = templateEventKey(event);
+    existing.add(match);
+    if (replace && !planned.has(match)) toRemove.set(event.id, key);
+  }
+  for (const match of existing) planned.delete(match);
+  let events = state.events;
+  let completed = state.completed;
+  if (toRemove.size) {
+    completed = {...completed};
+    for (const key of toRemove.values()) delete completed[key];
+    events = events.flatMap(event => {
+      if (!toRemove.has(event.id)) return [event];
+      if (!event.repeat) return [];
+      const excluded = [...(event.repeat.excluded ?? []), day];
+      return [{...event, repeat: {...event.repeat, excluded}}];
+    });
+  }
+  const copies = Array.from(planned.values(), event => ({...event, id: newId(), day, repeat: null}));
+  const changed = toRemove.size > 0 || copies.length > 0;
+  if (changed && !save({...state, events: [...events, ...copies], completed})) {
+    return alertText(errorId, 'This browser could not apply the template.');
+  }
+  $('apply-template-dialog').close();
+  $('templates-dialog').close();
+  selectDay(day);
+  notify(changed ? `Applied “${template.name}”.` : 'All template events are already on this date.');
+}
+$('apply-template').addEventListener('click', () => {
+  const template = chosenTemplate();
+  if (!template) return;
+  alertText('template-error', '');
+  const count = scheduledRows(templateDay).length;
+  if (!count) return applyTemplate(template, templateDay, false, 'template-error');
+  pendingTemplate = {template, day: templateDay};
+  $('apply-template-text').textContent = `Apply “${template.name}” to ${dateLabel(templateDay)}. This day already has ${count} scheduled ${count === 1 ? 'event' : 'events'}.`;
+  alertText('apply-template-error', '');
+  $('apply-template-dialog').showModal();
+});
+for (const [id, replace] of [['add-from-template', false], ['replace-with-template', true]]) {
+  $(id).addEventListener('click', () => applyTemplate(pendingTemplate.template, pendingTemplate.day, replace, 'apply-template-error'));
+}
+
+// Google exports iCalendar files. Review each event or recurring series locally before saving.
+const icsWeekdays = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+const icsUnescape = value => value.replace(/\\([nN,;\\])/g, (_, char) => /n/i.test(char) ? '\n' : char);
+function calendarTime(value, zone) {
+  const match = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?$/.exec(value);
+  if (!match) throw new Error('Invalid calendar date or time.');
+  const [, y, m, d, h, min, sec, utc] = match;
+  const day = parseDay(`${y}-${m}-${d}`);
+  const minute = h === undefined ? null : parseTime(`${h}:${min}`);
+  if (!Number.isFinite(day) || (minute !== null && (!Number.isFinite(minute) || +sec > 59))) throw new Error('Invalid calendar date or time.');
+  if (minute === null || (!zone && !utc)) return {day, minute};
+  let instant = day * DAY + minute * 60000 + +sec * 1000;
+  if (!utc) {
+    let formatter;
+    try {
+      formatter = new Intl.DateTimeFormat('en-US', {timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'});
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      throw new Error(`Unsupported time zone: ${zone}.`);
+    }
+    const desired = instant;
+    for (let i = 0; i < 3; i++) {
+      const p = Object.fromEntries(formatter.formatToParts(instant).map(part => [part.type, part.value]));
+      const zoned = dayFromParts(+p.year, +p.month, +p.day) * DAY + (+p.hour * 3600 + +p.minute * 60 + +p.second) * 1000;
+      if (zoned === desired) break;
+      if (i === 2) throw new Error(`The event time does not exist in ${zone}.`);
+      instant += desired - zoned;
+    }
+  }
+  const local = new Date(instant);
+  return {day: localDay(local), minute: minutesOf(local)};
+}
+function recurrenceRule(raw, anchor, zone) {
+  const tokens = raw.toUpperCase().split(';').map(part => part.split('='));
+  const supported = new Set(['FREQ', 'INTERVAL', 'COUNT', 'UNTIL', 'BYDAY', 'WKST']);
+  const map = Object.fromEntries(tokens);
+  const frequency = map.FREQ?.toLowerCase();
+  if (!Object.hasOwn(repeatLabels, frequency) || tokens.some(([key, value]) => !supported.has(key) || !value)
+    || (map.BYDAY && frequency !== 'weekly')) throw new Error('This repeat pattern is not supported.');
+  const days = map.BYDAY ? map.BYDAY.split(',').map(day => icsWeekdays.indexOf(day)) : [weekday(anchor.day)];
+  const weekStart = map.WKST ? icsWeekdays.indexOf(map.WKST) : 1;
+  const interval = map.INTERVAL === undefined ? 1 : Number(map.INTERVAL);
+  const count = map.COUNT === undefined ? null : Number(map.COUNT);
+  if (days.includes(-1) || weekStart < 0 || !Number.isSafeInteger(interval) || interval < 1 ||
+    (map.COUNT && (!Number.isSafeInteger(count) || count < 1 || map.UNTIL))) throw new Error('Invalid calendar repeat rule.');
+  const boundary = map.UNTIL ? calendarTime(map.UNTIL, zone) : null;
+  const until = boundary ? boundary.day - (boundary.minute !== null && anchor.minute !== null && boundary.minute < anchor.minute ? 1 : 0) : null;
+  return {frequency, interval, days, weekStart, count, until, includeAnchor: true, excluded: []};
+}
+function parseCalendar(text) {
+  const lines = text.replace(/^\uFEFF/, '').replace(/\r?\n[ \t]/g, '').split(/\r?\n/);
+  if (lines[0]?.trim().toUpperCase() !== 'BEGIN:VCALENDAR' || !lines.some(line => line.trim().toUpperCase() === 'END:VCALENDAR')) {
+    throw new Error('Choose a valid .ics calendar file. Unzip Google Calendar downloads first.');
+  }
+  const records = [];
+  let record = null;
+  let nested = 0;
+  for (const line of lines) {
+    const upper = line.toUpperCase();
+    if (upper === 'BEGIN:VEVENT' && !record) { record = new Map(); nested = 0; continue; }
+    if (!record) continue;
+    if (upper === 'END:VEVENT' && nested === 0) { records.push(record); record = null; continue; }
+    if (upper.startsWith('BEGIN:')) { nested++; continue; }
+    if (upper.startsWith('END:')) { nested--; continue; }
+    if (nested) continue;
+    const match = /^([A-Z-]+)((?:;[^:="]+=(?:"[^"]*"|[^:;]*))*)\s*:(.*)$/i.exec(line);
+    if (!match) continue;
+    const [, name, params, value] = match;
+    const zoneMatch = /(?:^|;)TZID=(?:"([^"]+)"|([^;]+))/i.exec(params);
+    const key = name.toUpperCase();
+    const values = record.get(key) || [];
+    values.push({value, params, zone: zoneMatch?.[1] ?? zoneMatch?.[2]});
+    record.set(key, values);
+  }
+  if (record) throw new Error('This file contains an unfinished calendar event.');
+  const overrides = new Map();
+  for (const entry of records) {
+    const uid = entry.get('UID')?.[0]?.value;
+    const original = entry.get('RECURRENCE-ID')?.[0];
+    if (uid && original) {
+      const values = overrides.get(uid) || [];
+      values.push(original);
+      overrides.set(uid, values);
+    }
+  }
+  const events = [];
+  const warnings = [];
+  for (const entry of records) {
+    const get = name => entry.get(name)?.[0];
+    const uid = get('UID')?.value;
+    const summary = icsUnescape(get('SUMMARY')?.value || 'Untitled calendar event').trim() || 'Untitled calendar event';
+    if (get('STATUS')?.value.toUpperCase() === 'CANCELLED') continue;
+    try {
+      if (!get('DTSTART')) throw new Error('Missing start date.');
+      const {value, zone} = get('DTSTART');
+      const start = calendarTime(value, zone);
+      const finish = get('DTEND');
+      const endDate = finish ? calendarTime(finish.value, finish.zone) : null;
+      let end = endDate ? (endDate.day - start.day) * 1440 + (endDate.minute ?? 0) : null;
+      if (!finish && get('DURATION')) {
+        const duration = /^P(?:(\d+)W|(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?)$/i.exec(get('DURATION').value);
+        if (!duration) throw new Error('Unsupported event duration.');
+        const [, weeks, days, hours, minutes, seconds] = duration;
+        end = (start.minute ?? 0) + (+weeks || 0) * 10080 + (+days || 0) * 1440 + (+hours || 0) * 60 + (+minutes || 0) + Math.ceil((+seconds || 0) / 60);
+      }
+      if (end !== null && end < (start.minute ?? 0)) throw new Error('Finish is before the start.');
+      if (end === (start.minute ?? 0)) end = null;
+      if (entry.has('RDATE') || entry.has('EXRULE') || entry.get('RRULE')?.length > 1 || overrides.get(uid)?.some(original => /RANGE=THISANDFUTURE/i.test(original.params || ''))) {
+        throw new Error('This repeat pattern is not supported.');
+      }
+      const rule = get('RRULE') ? recurrenceRule(get('RRULE').value, start, zone) : null;
+      if (rule) {
+        const exceptions = [...(entry.get('EXDATE') || []), ...(overrides.get(uid) || [])];
+        rule.excluded = exceptions.flatMap(exception =>
+          exception.value.split(',').map(date => calendarTime(date, exception.zone ?? zone).day));
+        if (rule.frequency === 'weekly') {
+          const sourceDay = calendarTime(value.replace(/Z$/, '')).day;
+          const shift = start.day - sourceDay;
+          rule.days = rule.days.map(day => (day + shift + 7) % 7);
+          rule.weekStart = (rule.weekStart + shift + 7) % 7;
+          if (!/;BYDAY=/i.test(get('RRULE').value)) rule.days = [weekday(start.day)];
+        }
+      }
+      const category = icsUnescape(get('CATEGORIES')?.value || '').trim().slice(0, 45);
+      const importKey = uid ? `${uid}|${get('RECURRENCE-ID')?.value ?? ''}` : JSON.stringify([summary, start, end]);
+      events.push({id: newId(), importKey, title: summary.slice(0, 160), kind: 'passive', category, day: start.day, start: start.minute, end, repeat: rule});
+    } catch (error) {
+      warnings.push(`${summary}: ${error.message}`);
+    }
+  }
+  return {events, warnings};
+}
+const calendarFile = $('calendar-file');
+let imported = [];
+let readVersion = 0;
+function updateImport() {
+  const checks = [...$('import-list').querySelectorAll('input')];
+  const count = checks.filter(input => input.checked).length;
+  $('import-count').textContent = `${count} of ${checks.length} selected`;
+  $('import-toggle').textContent = count === checks.length ? 'Deselect all' : 'Select all';
+  $('import-selected').disabled = count === 0;
+}
+$('open-import').addEventListener('click', () => {
+  readVersion++;
+  calendarFile.value = '';
+  imported = [];
+  $('import-list').replaceChildren();
+  $('import-review').hidden = true;
+  alertText('import-error', '');
+  updateImport();
+  $('import-dialog').showModal();
+});
+calendarFile.addEventListener('change', async () => {
+  const version = ++readVersion;
+  imported = [];
+  const list = $('import-list');
+  list.replaceChildren();
+  $('import-review').hidden = true;
+  updateImport();
+  alertText('import-error', '');
+  const file = calendarFile.files[0];
+  if (!file) return;
+  try {
+    const parsed = parseCalendar(await file.text());
+    if (version !== readVersion) return;
+    const known = new Set(state.events.map(event => event.importKey).filter(Boolean));
+    imported = parsed.events.filter(event => {
+      if (known.has(event.importKey)) return false;
+      known.add(event.importKey);
+      return true;
+    });
+    const skipped = parsed.events.length - imported.length;
+    const notices = [];
+    if (skipped) notices.push(`${skipped} already imported or duplicate.`);
+    if (parsed.warnings.length) notices.push(`${parsed.warnings.length} could not be read. ${parsed.warnings.slice(0, 3).join(' ')}`);
+    if (!imported.length) notices.push('No new events are available to import.');
+    alertText('import-error', notices.join(' '));
+    for (const [index, event] of imported.entries()) {
+      const li = element('li');
+      const label = element('label', 'import-row');
+      const check = element('input');
+      check.type = 'checkbox';
+      check.value = index;
+      const detail = element('span', '', event.title);
+      detail.append(element('small', '', `${dateLabel(event.day)}, ${parts(event.day)[0]} \u00b7 ${event.start === null ? 'All day' : timeLabel(event.start)}${event.repeat ? ` \u00b7 ${repeatLabels[event.repeat.frequency]} series` : ''}`));
+      label.append(check, detail);
+      li.append(label);
+      list.append(li);
+    }
+    $('import-review').hidden = imported.length === 0;
+    updateImport();
+  } catch (error) {
+    if (version === readVersion) alertText('import-error', `Could not read calendar: ${error.message}`);
+  }
+});
+$('import-list').addEventListener('change', updateImport);
+$('import-toggle').addEventListener('click', () => {
+  const checks = [...$('import-list').querySelectorAll('input')];
+  const shouldCheck = checks.some(input => !input.checked);
+  for (const input of checks) input.checked = shouldCheck;
+  updateImport();
+});
+$('import-selected').addEventListener('click', () => {
+  const items = [...$('import-list').querySelectorAll('input:checked')].map(input => imported[+input.value]);
+  if (!items.length) return;
+  if (!save({...state, events: [...state.events, ...items]})) return alertText('import-error', 'These events could not be saved in this browser.');
+  $('import-dialog').close();
+  render();
+  notify(`${items.length} ${items.length === 1 ? 'event or series' : 'events or series'} imported.`);
+});
+function parseBackup(text) {
+  const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const integer = (value, min, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(value) && value >= min && value <= max;
+  const minDay = dayFromParts(0, 1, 1);
+  const maxDay = dayFromParts(9999, 12, 31);
+  const validDay = day => integer(day, minDay, maxDay);
+  const validId = id => typeof id === 'string' && /^[a-z0-9-]+$/i.test(id);
+  const uniqueIds = items => new Set(items.map(item => item.id)).size === items.length;
+  const validEventFields = event => record(event)
+    && typeof event.title === 'string' && event.title.trim().length > 0
+    && (event.kind === 'active' || event.kind === 'passive')
+    && typeof event.category === 'string'
+    && (event.start === null || integer(event.start, 0, 1439))
+    && (event.end === null || integer(event.end, (event.start ?? 0) + 1, (maxDay - minDay + 1) * 1440));
+  const validRule = rule => rule === null || (record(rule) && Object.hasOwn(repeatLabels, rule.frequency)
+    && (rule.frequency !== 'weekly' || (Array.isArray(rule.days) && rule.days.length > 0))
+    && (rule.days === undefined || (Array.isArray(rule.days) && rule.days.every(day => integer(day, 0, 6))))
+    && (rule.weekStart === undefined || integer(rule.weekStart, 0, 6))
+    && (rule.interval === undefined || integer(rule.interval, 1))
+    && (rule.count == null || integer(rule.count, 1))
+    && (rule.until == null || validDay(rule.until))
+    && (rule.includeAnchor === undefined || typeof rule.includeAnchor === 'boolean')
+    && (rule.excluded === undefined || (Array.isArray(rule.excluded) && rule.excluded.every(validDay))));
+  const backup = JSON.parse(text);
+  if (!record(backup) || backup.format !== backupFormat) throw new Error('This is not a Daybook backup.');
+  if (backup.version !== backupVersion) throw new Error('This Daybook backup version is not supported.');
+  const schedule = backup.schedule;
+  if (!record(schedule)) throw new Error('The backup is missing the schedule.');
+  const {events, completed, templates} = schedule;
+  if (!Array.isArray(events) || !events.every(event => validEventFields(event) && validId(event.id)
+    && validDay(event.day) && validRule(event.repeat)
+    && (event.sample === undefined || typeof event.sample === 'boolean')
+    && (event.importKey === undefined || typeof event.importKey === 'string')) || !uniqueIds(events)) {
+    throw new Error('The backup contains invalid events.');
+  }
+  if (!Array.isArray(templates) || !templates.every(template => record(template) && validId(template.id)
+    && typeof template.name === 'string' && template.name.trim().length > 0
+    && Array.isArray(template.events) && template.events.length > 0 && template.events.every(validEventFields)) || !uniqueIds(templates)) {
+    throw new Error('The backup contains invalid templates.');
+  }
+  if (!record(completed) || !Object.entries(completed).every(([key, value]) => {
+    const match = /^[a-z0-9-]+:(-?\d+)$/i.exec(key);
+    return value === true && match && validDay(Number(match[1]));
+  })) throw new Error('The backup contains invalid task completion records.');
+  return {events, completed, templates};
+}
+
+const backupDialog = $('backup-dialog');
+const backupFile = $('backup-file');
+const restoreButton = $('restore-backup');
+let backupReadVersion = 0;
+$('open-backup').addEventListener('click', () => {
+  backupReadVersion++;
+  backupFile.value = '';
+  restoreButton.disabled = true;
+  $('download-backup').disabled = storageLocked;
+  alertText('backup-error', storageLocked ? 'The current schedule could not be loaded, so it cannot be downloaded.' : '');
+  backupDialog.showModal();
+});
+$('download-backup').addEventListener('click', () => {
+  if (storageLocked) return;
+  alertText('backup-error', '');
+  let url;
+  const link = element('a');
+  try {
+    const backup = {format: backupFormat, version: backupVersion, schedule: state};
+    url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {type: 'application/json'}));
+    link.href = url;
+    link.download = `daybook-backup-${dateValue(today())}.json`;
+    backupDialog.append(link);
+    link.click();
+  } catch (error) {
+    console.error('Could not download the Daybook backup.', error);
+    alertText('backup-error', 'The backup download could not be started.');
+  } finally {
+    link.remove();
+    if (url) setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+});
+backupFile.addEventListener('change', () => {
+  backupReadVersion++;
+  restoreButton.disabled = !backupFile.files.length;
+  alertText('backup-error', '');
+});
+restoreButton.addEventListener('click', async () => {
+  const file = backupFile.files[0];
+  if (!file) return;
+  const version = ++backupReadVersion;
+  restoreButton.disabled = true;
+  alertText('backup-error', '');
+  let restored;
+  try {
+    if (file.size > 20 * 1024 * 1024) throw new Error('The backup file is too large (maximum 20 MB).');
+    restored = parseBackup(await file.text());
+  } catch (error) {
+    if (version === backupReadVersion && backupDialog.open) {
+      alertText('backup-error', error instanceof SyntaxError ? 'This file is not valid JSON. Choose a Daybook backup.' : `Could not read backup: ${error.message}`);
+    }
+    return;
+  } finally {
+    if (version === backupReadVersion) restoreButton.disabled = false;
+  }
+  if (version !== backupReadVersion || !backupDialog.open) return;
+  const eventCount = restored.events.length;
+  const templateCount = restored.templates.length;
+  confirmAction('Replace the current schedule?',
+    `This backup contains ${eventCount} ${eventCount === 1 ? 'event' : 'events'} and ${templateCount} ${templateCount === 1 ? 'template' : 'templates'}. Restoring it replaces all events, templates, and checked tasks in this browser.`,
+    'Replace and restore', () => {
+      if (!save(restored, {restoring: true})) return alertText('backup-error', 'This browser could not restore the backup.');
+      backupDialog.close();
+      render();
+      notify('Daybook backup restored.');
+    });
+});
+
+render();
+setInterval(render, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+</script>
+</body>
+</html>
