@@ -7,6 +7,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Daybook | Weekly planner</title>
+<script>
+if (globalThis.DaybookAndroid) document.documentElement.classList.add('daybook-android');
+try{const t=localStorage.getItem('daybook-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}
+</script>
 <style>
 :root{color-scheme:light;--ink:#172e29;--muted:#52665e;--accent:#175849;--line:#dde5de;--paper:#fff;--bg:#f6f7f3;--mint:#e1eee6;--warm:#fbede1;--radius:18px;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.5}button,input,select{border-radius:9px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #337a65;outline-offset:3px}button{border:0;background:none}a{color:var(--accent)}[hidden]{display:none!important}.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
@@ -15,7 +19,23 @@
 .main{width:100%;max-width:1100px;margin:0 auto;padding:32px 38px 44px}.hero{position:relative;isolation:isolate;overflow:hidden;padding:28px 30px 25px;border:1px solid #d5e5d8;border-radius:24px;background:#e8f1e8}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#e8f1e8 27%,transparent 100%);pointer-events:none}.hero-art{position:absolute;width:292px;height:195px;right:4px;top:-2px;z-index:-2;color:#51806c}.hero h1{font-size:clamp(35px,5vw,54px);line-height:1.07;letter-spacing:-.065em;margin:8px 0 7px}.hero-sub{margin:0;color:#3d5d51;font-size:14px}.hero-status{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}.hero-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid #cbddd0;background:#f6fbf5;border-radius:50px;color:#234e40;font-size:12px;font-weight:650}.hero-chip .icon{width:14px;height:14px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 28px}.stat{display:flex;align-items:center;gap:11px;min-width:0;background:white;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stat-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#e9f2eb;color:#235646}.stat:nth-child(2) .stat-icon{background:var(--warm);color:#854923}.stat:nth-child(3) .stat-icon{background:#ececf6;color:#53547e}.stat strong{display:block;font-size:19px;line-height:1.1}.stat span:not(.stat-icon){font-size:12px;color:var(--muted)}
 .agenda-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}.agenda-head h2{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.75px}.agenda-head p{margin:3px 0 0;font-size:13px;color:var(--muted)}.sample{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:0 0 4px}.sample .text-button{min-height:32px;padding:2px 0}
-.group-title{display:flex;align-items:center;gap:8px;margin:13px 0 7px;font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.group-title::after{content:"";height:1px;background:var(--line);flex:1}.group-title.overdue{color:#8e4a29}.group-title.current{color:var(--accent)}.event-group{display:grid;gap:8px;margin:0;padding:0;list-style:none}.event-row{display:grid;grid-template-columns:91px minmax(0,1fr);align-items:stretch;gap:11px}.event-time{padding:11px 0 6px 3px;color:var(--muted);font-size:11px;line-height:1.35}.event-time strong{display:block;color:var(--ink);font-size:13px}.event-time span{display:block;margin-top:3px}.event-card{--category:#e6eeea;--category-ink:#39564c;--stripe:#8aab9e;display:flex;align-items:center;gap:11px;min-width:0;border:1px solid var(--line);border-left:3px solid var(--stripe);border-radius:12px;background:white;padding:7px 8px 7px 11px}.event-card.current{background:#f7fbf6;border-top-color:#cdddce;border-right-color:#cdddce;border-bottom-color:#cdddce}.event-card.overdue{border-left-color:#bf825c}.event-card.done .event-title{text-decoration:line-through;color:var(--muted)}.event-card[data-category="Health"]{--category:#e5f1e8;--category-ink:#286047;--stripe:#86ae97}.event-card[data-category="Work"]{--category:#eaeaf6;--category-ink:#504783;--stripe:#a49ec9}.event-card[data-category="Education"]{--category:#e5eff7;--category-ink:#315979;--stripe:#90b3cb}.event-card[data-category="Finances"]{--category:#faf0d9;--category-ink:#6d5020;--stripe:#c9a765}.event-card[data-category="Personal"]{--category:#f6e8ed;--category-ink:#79465a;--stripe:#c48da4}.event-info{flex:1;min-width:0;overflow-wrap:anywhere}.event-title{font-size:14px;font-weight:750;line-height:1.3}.event-meta{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;margin-top:4px;font-size:11px;color:var(--muted)}.tag{color:var(--category-ink);background:var(--category);border-radius:20px;padding:1px 7px;font-weight:650}.event-meta .icon{width:13px;height:13px}.task-check{width:44px;height:44px;display:grid;place-items:center;flex:none;cursor:pointer;margin:-4px}.task-check input,.import-row input,.weekday-choice input{width:19px;height:19px;margin:0;accent-color:var(--accent);cursor:pointer}.passive-icon{width:36px;display:grid;place-items:center;color:#648277;flex:none}.event-card .square{color:var(--muted)}.event-card .square .icon{width:17px;height:17px}.empty{margin-top:12px;padding:30px 20px;text-align:center;border:1px dashed #cbd9ce;border-radius:var(--radius);background:#fbfcfa}.empty .stat-icon{margin:0 auto 9px}.empty strong{font-size:17px}.empty p{font-size:14px;color:var(--muted);margin:5px 0 0}
+.group-title{display:flex;align-items:center;gap:8px;margin:13px 0 7px;font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.group-title::after{content:"";height:1px;background:var(--line);flex:1}.group-title.overdue{color:#8e4a29}.group-title.current{color:var(--accent)}.event-group{display:grid;gap:8px;margin:0;padding:0;list-style:none}.event-row{display:grid;grid-template-columns:91px minmax(0,1fr);align-items:stretch;gap:11px}.event-time{padding:11px 0 6px 3px;color:var(--muted);font-size:11px;line-height:1.35}.event-time strong{display:block;color:var(--ink);font-size:13px}.event-time span{display:block;margin-top:3px}
+.event-card{display:flex;align-items:center;gap:11px;min-width:0;border:1px solid var(--line);border-left:3px solid var(--category-color,#8aab9e);border-radius:12px;background:white;padding:7px 8px 7px 11px}.event-card.current{background:#f7fbf6;border-top-color:#cdddce;border-right-color:#cdddce;border-bottom-color:#cdddce}.event-card.overdue{border-left-color:var(--category-color,#bf825c)}.event-card.done .event-title{text-decoration:line-through;color:var(--muted)}
+.event-info{flex:1;min-width:0}.event-title{min-width:0;font-size:14px;font-weight:750;line-height:1.3}.tag{--category-color:initial;--category-ink:#39564c;color:var(--category-ink);background:var(--category-color,#e6eeea);border-radius:20px;padding:1px 7px;font-size:11px;font-weight:650}
+[data-category="Morning"]{--category-color:#f4cf4a;--category-ink:#211600}
+[data-category="Night"]{--category-color:#45256d;--category-ink:#fff}
+[data-category="Education"]{--category-color:#58a85f;--category-ink:#0d2711}
+[data-category="Health"]{--category-color:#f6b99d;--category-ink:#402017}
+[data-category="Work"]{--category-color:#245aab;--category-ink:#fff}
+[data-category="Finances"]{--category-color:#646975;--category-ink:#fff}
+[data-category="Personal"]{--category-color:#18191d;--category-ink:#fff}
+[data-category="Special Event"]{--category-color:#15543b;--category-ink:#fff}
+[data-category="Social Event"]{--category-color:#8a50b2;--category-ink:#fff}
+[data-category="Chores/Errands"]{--category-color:#b82d3c;--category-ink:#fff}
+[data-category="Projects"]{--category-color:#fff;--category-ink:#172e29}
+.tag[data-category="Projects"]{box-shadow:inset 0 0 0 1px #788981}
+.event-card[data-category="Projects"]{box-shadow:inset 1px 0 #788981}
+.task-check{width:44px;height:44px;display:grid;place-items:center;flex:none;cursor:pointer;margin:-4px}.task-check input,.import-row input,.weekday-choice input{width:19px;height:19px;margin:0;accent-color:var(--accent);cursor:pointer}.passive-icon{width:36px;display:grid;place-items:center;color:#648277;flex:none}.event-card .square{color:var(--muted)}.event-card .square .icon{width:17px;height:17px}.empty{margin-top:12px;padding:30px 20px;text-align:center;border:1px dashed #cbd9ce;border-radius:var(--radius);background:#fbfcfa}.empty .stat-icon{margin:0 auto 9px}.empty strong{font-size:17px}.empty p{font-size:14px;color:var(--muted);margin:5px 0 0}
 .alert{color:#863a27;background:#fff2eb;border:1px solid #efccbd;border-radius:9px;padding:8px 11px;font-size:14px}.toast{position:fixed;right:20px;bottom:20px;z-index:2;max-width:calc(100% - 40px);padding:10px 15px;border-radius:9px;background:var(--ink);color:white;font-size:14px}.toast:empty{display:none}
 dialog{max-width:min(550px,calc(100% - 24px));width:100%;max-height:calc(100% - 24px);overflow:auto;border:1px solid var(--line);border-radius:20px;padding:0;background:white;color:var(--ink);box-shadow:0 16px 70px #19332c35}dialog::backdrop{background:#102a24a3}.dialog-inner{padding:21px 23px}.dialog-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:13px}.dialog-head h2{margin:3px 0 0;font-size:24px;letter-spacing:-.6px}.dialog-head .square{margin:-5px -5px 0 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fields label{display:grid;gap:4px;font-size:13px;font-weight:650;min-width:0}.fields .full{grid-column:1/-1}.fields input,.fields select,.file-input{width:100%;min-width:0;min-height:43px;padding:8px 9px;border:1px solid #bacbc0;background:#fcfdfb;color:var(--ink)}.dialog-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;margin-top:17px}.danger{color:#8b3626;margin-right:auto}.weekday-options{display:flex;flex-wrap:wrap;gap:4px}.fields .weekday-choice{display:flex;align-items:center;padding:5px 6px;min-height:44px;background:var(--bg);border-radius:8px}.fields .weekday-choice input{width:17px;height:17px;min-height:unset}.help{font-size:13px;color:var(--muted);margin:0 0 13px}.fields .help{margin:0}.import-list{padding:0;margin:9px 0;list-style:none;max-height:300px;overflow:auto}.import-row{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid var(--line);min-height:47px;font-size:14px;overflow-wrap:anywhere}.import-row small{display:block;color:var(--muted)}.import-row input{flex:none}.import-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px}
 @media(max-width:850px){.top-inner{padding:0 21px}.layout{grid-template-columns:209px minmax(0,1fr)}.main{padding:23px 22px 36px}.sidebar{padding-inline:14px}}
@@ -26,7 +46,53 @@ dialog{max-width:min(550px,calc(100% - 24px));width:100%;max-height:calc(100% - 
 .agenda-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.template-section+.template-section{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.template-section h3{margin:0 0 5px;font-size:16px}.template-preview{margin:8px 0 0;padding:0;list-style:none;max-height:175px;overflow:auto}.template-preview li{padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:13px}.template-preview time{font-weight:650;color:var(--muted);margin-right:8px}.template-section .dialog-actions{margin-top:9px}
 @media(max-width:420px){.agenda-head{align-items:flex-start;flex-direction:column;gap:7px}.agenda-actions{justify-content:flex-start}}
 .header-actions{display:flex;gap:7px;align-items:center}.short-action{display:none}
-@media(max-width:420px){.header-actions .icon,.long-action{display:none}.short-action{display:inline}}
+.brand small{display:block;line-height:1.25;white-space:nowrap}
+@media(max-width:500px){.header-actions .icon,.long-action{display:none}.short-action{display:inline}}
+html.daybook-android{--android-top-gap:16px}
+html.daybook-android body{padding-top:var(--android-top-gap)}
+.side-title{position:relative;flex-wrap:wrap}.side-view-name{font-size:15px;font-weight:700}.side-title .date-toggle{margin-inline-start:auto}.side-title .view-tabs{position:absolute;z-index:3;top:calc(100% + 5px);left:0;display:grid;width:min(210px,calc(100vw - 32px));padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #1c382824}.side-title .view-tabs button{min-height:44px;text-align:left;padding-inline:12px}
+.gym-plan-row{display:flex;gap:8px;align-items:flex-start;padding-block:6px}.gym-plan-row input{width:19px;height:19px;flex:none;margin-top:3px;accent-color:var(--accent)}.gym-plan-row small{display:block;color:var(--muted)}.routine-days{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.routine-days label{white-space:nowrap}.routine-exercises fieldset{min-width:0}.routine-exercises .button{margin-top:8px}
+.list-card>summary{cursor:pointer;min-height:36px;padding-block:6px;color:var(--accent);font-weight:700}.list-card>summary small{margin-inline-start:8px;color:var(--muted);font-weight:400}.list-quick-add{display:flex;gap:6px;align-items:center;margin:5px 0 12px}.list-quick-add input{flex:1;min-width:0;padding:8px;border:1px solid var(--line)}.list-quick-add .button{flex:none}
+#selected-date{font-size:clamp(24px,3vw,32px)}.workspace-panel{margin-top:14px}.workspace-card{margin:8px 0;padding:12px;background:white;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.workspace-card h3,.workspace-card h4,.workspace-card p{margin:4px 0}.workspace-card input[type=checkbox]{accent-color:var(--accent);margin-right:6px}.workspace-stack{display:grid;gap:8px}.workspace-toggles{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.workspace-empty{color:var(--muted)}
+.event-card.multi-done,.task-list-item.multi-done{outline:2px solid #267448;outline-offset:0}.multi-steps{margin-top:5px;font-size:12px}.multi-steps summary{cursor:pointer;color:var(--accent);font-weight:700}.multi-steps ol,.multi-steps ul{margin:5px 0;padding-inline-start:20px}.multi-steps li+li{margin-top:4px}.multi-steps label{display:inline-flex;align-items:center;gap:6px}.multi-steps input{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}.multi-steps small{color:var(--muted)}.multi-progress{display:block;width:100%;height:8px;accent-color:#267448}.multi-editor,.step-editor{min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px}.multi-editor legend,.step-editor legend{font-size:13px;font-weight:700}.multi-editor [type="checkbox"]{width:18px;min-height:0;height:18px;accent-color:var(--accent)}.fields .multi-check{display:flex;align-items:center}.step-editors{display:grid;gap:6px;margin-bottom:6px}
+.view-tabs{flex-wrap:wrap}.view-tabs button{white-space:nowrap}.task-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.task-tools select{min-height:44px;max-width:100%;border:1px solid var(--line);background:white;color:var(--ink);padding:6px}.task-list{display:grid;gap:6px;list-style:none;margin:0 0 12px;padding:0}.task-list-item{display:flex;align-items:center;gap:8px;padding:6px 10px;background:white;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.task-list-item .task-check{margin:0}.task-list-item small{display:block;color:var(--muted)}.task-list-item.done strong{text-decoration:line-through}.task-list-item.time-sensitive{outline:2px solid #b82d3c}
+.diary-macros{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px;margin:12px 0 0;font-size:12px}.diary-macros div{padding:5px 7px;background:#f6fbf5;border-radius:8px}.diary-macros dd{margin:0;font-weight:700}.diary-entry-notes{margin:3px 0;color:var(--ink);font-size:13px;white-space:pre-wrap}.diary-entry.selected{background:var(--mint);border-color:var(--accent)}.diary-entry-info{flex:1;min-width:0}.diary-entry-name{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.food-meal-tag[data-meal="Breakfast"]{--category-color:#f4cf4a;--category-ink:#211600}.food-meal-tag[data-meal="Lunch"]{--category-color:#245aab;--category-ink:#fff}.food-meal-tag[data-meal="Dinner"]{--category-color:#8a50b2;--category-ink:#fff}.food-meal-tag[data-meal="Snack"]{--category-color:#646975;--category-ink:#fff}.food-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}.food-groups{margin:0 0 12px}.food-groups summary{cursor:pointer;font-size:14px;font-weight:650}.food-groups ul{display:grid;gap:6px;list-style:none;margin:8px 0 0;padding:0}.food-groups .diary-entry{flex-wrap:wrap}.food-groups .diary-entry-info{flex-basis:100px}.diary-entry .task-check{margin:0}
+.view-tabs{display:flex;gap:4px;min-width:0}.view-tabs button{padding:5px 6px;min-height:38px;font-size:13px;font-weight:700}.view-tabs button[aria-pressed="true"]{background:var(--mint);color:var(--accent)}.collapsed .view-tabs{flex-wrap:wrap}.diary-goal{margin:12px 0 0}.diary-progress{display:block;width:100%;height:12px;accent-color:var(--accent);margin:6px 0 0}.diary-progress.over-goal{accent-color:#a54829}.diary-goal-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:14px 0 0}.diary-goal-form label{flex:1;min-width:120px;max-width:220px}.diary-log{margin-top:24px}.diary-list,.food-suggestions{padding:0;margin:0;list-style:none}.diary-list{display:grid;gap:8px}.diary-entry{display:flex;align-items:center;gap:8px;padding:8px 10px;background:white;border:1px solid var(--line);border-radius:12px}.diary-entry-info{flex:1;min-width:0;overflow-wrap:anywhere}.diary-entry-info small{display:block;color:var(--muted)}.food-suggestions{max-height:150px;overflow:auto}.food-suggestions button{display:block;width:100%;text-align:left;min-height:40px;padding:5px 9px;background:var(--bg);overflow-wrap:anywhere}.food-suggestions button:hover{background:var(--mint)}
+@media(pointer:coarse){#food-list .diary-entry-info{user-select:none;-webkit-touch-callout:none}}
+.event-card.time-sensitive:not(.multi-done){outline:2px solid #b82d3c;outline-offset:0}
+.time-sensitive-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fields .time-sensitive-setting{display:flex;align-items:center}
+.fields .time-sensitive-setting input{width:19px;min-height:0;height:19px;margin:0 4px 0 0;accent-color:var(--accent)}
+.agenda-head{position:sticky;top:var(--android-top-gap,0px);z-index:1;padding-block:6px;background:var(--bg)}
+.event-card :is(button,input){scroll-margin-top:108px}
+.event-heading{--event-line:22px;display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:5px;height:var(--event-line);overflow:hidden}.event-heading-main,.event-secondary-tags{display:flex;align-items:center;gap:5px;height:var(--event-line);white-space:nowrap}.event-heading-main{min-width:0;max-width:100%}.event-secondary-tags{flex:none}.event-title,.event-heading-main .tag,.event-description{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.event-heading-main .tag{min-width:0;max-width:45%}.event-description{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.event-info{container-type:inline-size}
+@container (max-width:190px){.event-heading-main{gap:3px}.event-heading-main .tag{padding-inline:4px}}
+.fields textarea{width:100%;min-width:0;border:1px solid #bacbc0;border-radius:9px;background:#fcfdfb;color:var(--ink);padding:8px 9px;font:inherit;resize:vertical}.fields textarea:focus-visible{outline:3px solid #337a65;outline-offset:3px}
+.event-control{display:flex;flex:none;flex-direction:column;align-items:center;width:36px}.event-indicators{display:flex;align-items:center;gap:3px;line-height:0}.event-alarm{color:var(--accent)}.event-repeat{color:var(--muted)}.event-control .icon{width:11px;height:11px;vertical-align:top}.category-picker{min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px}.category-picker summary{cursor:pointer;font-size:13px;font-weight:650}.category-options{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0}.category-options .weekday-choice{overflow-wrap:anywhere}.category-options .weekday-choice input{flex:none}.category-add{display:flex;align-items:end;gap:7px;margin-bottom:7px}.category-add label{flex:1}
+.task-summary-toggle{min-height:32px}.task-summary-toggle[aria-expanded="true"] .icon{transform:rotate(90deg)}.task-breakdown{margin-top:8px;padding:8px 11px;border:1px solid #cbddd0;border-radius:12px;background:#f6fbf5;color:#234e40;font-size:13px}.task-breakdown table{width:100%;border-collapse:collapse}.task-breakdown th,.task-breakdown td{padding:5px 0;text-align:left;overflow-wrap:anywhere}.task-breakdown td:not(:first-child),.task-breakdown th:not(:first-child){padding-left:10px;text-align:right}.task-breakdown tbody tr{border-top:1px solid #cbddd0}.task-breakdown p{margin:0}
+
+html[data-theme="dark"]{color-scheme:dark;--ink:#e8f1ec;--muted:#a9bcb2;--accent:#7fc8ae;--line:#33463d;--paper:#16211c;--bg:#0f1713;--mint:#20362c;--warm:#3a2c20}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .sidebar{background:#121c17}
+html[data-theme="dark"] .hero{background:#1a2b22;border-color:#2c4638}
+html[data-theme="dark"] .hero::after{background:linear-gradient(100deg,#1a2b22 27%,transparent 100%)}
+html[data-theme="dark"] .hero-sub{color:#b7cdc0}
+html[data-theme="dark"] .hero-chip{background:#16261e;border-color:#2c4638;color:#cfe5d8}
+html[data-theme="dark"] :is(.stat,.event-card,.task-list-item,.diary-entry,.workspace-card,dialog){background:#16211c}
+html[data-theme="dark"] .event-card.current{background:#1a2b22}
+html[data-theme="dark"] .button:hover,html[data-theme="dark"] .square:hover,html[data-theme="dark"] .week-day:hover{background:#22352b}
+html[data-theme="dark"] .primary{background:#1d6a55;border-color:#1d6a55;color:white}
+html[data-theme="dark"] .primary:hover{background:#175849}
+html[data-theme="dark"] .fields input,html[data-theme="dark"] .fields select,html[data-theme="dark"] .fields textarea,html[data-theme="dark"] .file-input,html[data-theme="dark"] .task-tools select,html[data-theme="dark"] .list-quick-add input{background:#101915;border-color:#3a5044;color:var(--ink)}
+html[data-theme="dark"] .empty{background:#121c17;border-color:#33463d}
+html[data-theme="dark"] .diary-macros div,html[data-theme="dark"] .task-breakdown{background:#16261e}
+html[data-theme="dark"] .task-breakdown{border-color:#2c4638;color:#cfe5d8}
+html[data-theme="dark"] .alert{background:#3a241c;border-color:#6b4232;color:#f3c7b4}
+html[data-theme="dark"] .toast{background:#e8f1ec;color:#16211c}
+html[data-theme="dark"] .day-number{background:#22352b}
+html[data-theme="dark"] .week-day[aria-current="date"]{border-color:#2c4638;color:#cfe5d8}
+html[data-theme="dark"] .side-title .square{background:#16211c}
 </style>
 </head>
 <body>
@@ -38,6 +104,7 @@ dialog{max-width:min(550px,calc(100% - 24px));width:100%;max-height:calc(100% - 
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></symbol>
@@ -48,8 +115,9 @@ dialog{max-width:min(550px,calc(100% - 24px));width:100%;max-height:calc(100% - 
   <symbol id="i-device" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
 </svg>
 <header class="topbar"><div class="top-inner">
-  <div class="brand"><span class="logo"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><strong>Daybook</strong><small>Weekly planner</small></div></div>
+  <div class="brand"><span class="logo"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><strong>Daybook</strong><small>Weekly Planner</small></div></div>
   <div class="header-actions">
+    <button class="button" id="toggle-theme" type="button" aria-pressed="false">Dark mode</button>
     <button class="button" id="open-import" aria-label="Import calendar"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span class="long-action">Import calendar</span><span class="short-action">Import</span></button>
     <button class="button" id="open-backup"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg> Backup</button>
   </div>
@@ -57,9 +125,14 @@ dialog{max-width:min(550px,calc(100% - 24px));width:100%;max-height:calc(100% - 
 <div class="layout" id="layout">
   <aside class="sidebar" aria-label="Schedule navigation">
     <time id="today-label" class="side-date"></time>
-    <div class="side-title"><button class="square" id="menu" aria-label="Toggle week menu" aria-expanded="true" aria-controls="week-panel"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button><strong>My week</strong></div>
+    <div class="side-title">
+      <button type="button" class="square" id="menu" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="view-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <nav class="view-tabs" id="view-menu" aria-label="Daybook views" hidden><button type="button" id="show-week" aria-controls="week-view" aria-pressed="true">My week</button><button type="button" id="show-tasks" aria-controls="tasks-view" aria-pressed="false">Tasks</button><button type="button" id="show-diary" aria-controls="diary-view" aria-pressed="false">Food diary</button><button type="button" id="show-lists" aria-controls="lists-view" aria-pressed="false">Lists</button><button type="button" id="show-gym" aria-controls="gym-view" aria-pressed="false">Gym Progress</button></nav>
+      <span class="side-view-name" id="current-view-name">My week</span>
+      <button type="button" class="button date-toggle" id="toggle-dates" aria-controls="week-panel" aria-expanded="true">Dates</button>
+    </div>
     <div id="week-panel">
-      <div class="week-controls"><span class="week-range" id="week-range"></span><div><button class="square" id="prev" aria-label="Previous week"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="square" id="next" aria-label="Next week"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+      <div class="week-controls"><span class="week-range" id="week-range"></span><div><button class="square" id="prev" aria-label="Previous day"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="square" id="next" aria-label="Next day"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
       <nav class="week-days" id="week-days" aria-label="Days of the week"></nav>
       <button class="text-button today-link" id="go-today">Back to today</button>
       <div class="side-note"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg> Your schedule is saved in this browser.</div>
@@ -67,6 +140,8 @@ dialog{max-width:min(550px,calc(100% - 24px));width:100%;max-height:calc(100% - 
   </aside>
   <main class="main">
     <p class="alert" id="storage-error" role="alert" hidden></p>
+    <button class="button" id="stop-alarm" hidden>Stop ringing alarm</button>
+    <div id="week-view">
     <section class="hero" aria-labelledby="selected-date">
       <svg class="hero-art" viewBox="0 0 292 195" fill="none" aria-hidden="true">
         <circle cx="205" cy="99" r="61" stroke="currentColor" opacity=".27"/><circle cx="205" cy="99" r="83" stroke="currentColor" opacity=".22"/><circle cx="205" cy="99" r="104" stroke="currentColor" opacity=".18"/><circle cx="205" cy="99" r="125" stroke="currentColor" opacity=".13"/>
@@ -76,7 +151,12 @@ dialog{max-width:min(550px,calc(100% - 24px));width:100%;max-height:calc(100% - 
       <div class="eyebrow" id="hero-kicker">Your weekly schedule</div>
       <h1 id="selected-date"></h1>
       <p class="hero-sub" id="hero-sub"></p>
-      <div class="hero-status"><span class="hero-chip"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><time id="clock"></time></span><span class="hero-chip" id="holiday-chip" hidden><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span id="holiday-name"></span></span></div>
+      <div class="hero-status"><span class="hero-chip"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><time id="clock"></time></span><button type="button" class="hero-chip task-summary-toggle" id="task-summary-toggle" aria-expanded="false" aria-controls="task-breakdown"><span id="active-task-summary">Tasks: 0</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button><span class="hero-chip" id="holiday-chip" hidden><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span id="holiday-name"></span></span></div>
+      <div class="task-breakdown" id="task-breakdown" hidden>
+        <p id="task-breakdown-empty">No tasks for this day.</p>
+        <table id="task-breakdown-table" aria-label="Tasks by category" hidden><thead><tr><th scope="col">Category</th><th scope="col">Open</th><th scope="col">Done</th></tr></thead><tbody id="task-breakdown-rows"></tbody></table>
+      </div>
+      <div class="task-tools" id="daily-alarm-controls" hidden><button class="button" type="button" id="toggle-day-alarms" aria-pressed="false">Mute day’s alarms</button><button class="button" type="button" id="alarm-settings">Alarm permissions</button></div>
     </section>
     <section class="stats" aria-label="Day at a glance">
       <div class="stat"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><strong id="event-count">0</strong><span>Scheduled</span></div></div>
@@ -88,28 +168,227 @@ dialog{max-width:min(550px,calc(100% - 24px));width:100%;max-height:calc(100% - 
       <div class="sample" id="sample-note" hidden><span>Sample events to show how Daybook works.</span><button class="text-button" id="clear-sample">Clear samples</button></div>
       <div id="agenda"></div>
     </section>
+    </div>
+    <section id="tasks-view" aria-labelledby="tasks-heading" hidden>
+      <div class="hero"><div class="eyebrow" id="tasks-date"></div><h1 id="tasks-heading">Tasks</h1><p class="hero-sub">Check off tasks from My week or add a task here.</p></div>
+      <div class="task-tools">
+        <label><span class="eyebrow">Show</span> <select id="task-filter"><option value="today" selected>Today's tasks</option><option value="week">This week's tasks</option><option value="all">All tasks</option></select></label>
+        <button class="button primary" type="button" id="new-task">Add task</button>
+        <button class="button" type="button" id="complete-today">All tasks complete</button>
+        <button class="button" type="button" id="undo-complete" hidden>Undo</button>
+      </div>
+      <p class="alert" id="tasks-error" role="alert" hidden></p>
+      <div id="task-groups"></div>
+    </section>
+    <section id="diary-view" aria-labelledby="diary-heading" hidden>
+      <div class="hero">
+        <div class="eyebrow" id="diary-date"></div>
+        <h1 id="diary-heading">Food diary</h1>
+        <p class="hero-sub">Log what you ate for this date.</p>
+        <div class="diary-goal"><strong id="calorie-count" role="status"></strong><progress id="calorie-progress" class="diary-progress" aria-label="Progress toward daily calorie goal" hidden></progress></div>
+        <dl class="diary-macros" aria-label="Daily nutrition totals">
+          <div><dt>Protein</dt><dd id="total-protein">0 g</dd></div>
+          <div><dt>Carbs</dt><dd id="total-carbs">0 g</dd></div>
+          <div><dt>Fat</dt><dd id="total-fat">0 g</dd></div>
+          <div><dt>Fiber</dt><dd id="total-fiber">0 g</dd></div>
+        </dl>
+        <form class="fields diary-goal-form" id="calorie-goal-form">
+          <label>Daily calorie goal<input name="goal" type="number" min="1" max="99999" step="1" inputmode="numeric" placeholder="No goal set"></label>
+          <button class="button" type="submit" id="save-calorie-goal">Save goal</button>
+          <button class="button" type="button" id="open-macro">Macro calculator</button>
+        </form>
+        <p class="alert" id="diary-error" role="alert" hidden></p>
+      </div>
+      <section class="diary-log" aria-labelledby="food-log-heading">
+        <div class="agenda-head"><div><h2 id="food-log-heading">Food log</h2><p>Use the Dates button to view another day.</p></div><button class="button primary" id="new-food">Log food</button></div>
+        <details class="food-groups" id="food-groups" hidden>
+          <summary>Saved meals</summary>
+          <ul id="food-group-list"></ul>
+        </details>
+        <div class="food-tools" id="food-selection-tools" hidden>
+          <button class="button" type="button" id="select-food" aria-pressed="false">Select items</button>
+          <button class="button primary" type="button" id="save-food-group" hidden>Save as meal</button>
+          <span class="muted" id="food-selection-count" role="status"></span>
+        </div>
+        <p class="empty" id="food-empty">Nothing logged for this date yet.</p>
+        <ul class="diary-list" id="food-list"></ul>
+      </section>
+    </section>
+    <section id="lists-view" aria-labelledby="lists-heading" hidden>
+      <div class="hero"><h1 id="lists-heading">Lists</h1><p class="hero-sub">Create, check off, and pin your lists.</p></div>
+      <div class="workspace-panel"><button class="button primary" id="new-list">New list</button><p id="lists-error" class="alert" role="alert" hidden></p><div id="custom-lists"></div></div>
+    </section>
+    <section id="gym-view" aria-labelledby="gym-heading" hidden>
+      <div class="hero"><div class="eyebrow" id="gym-date"></div><h1 id="gym-heading">Gym Progress</h1><p class="hero-sub">Log workouts for the selected date. Use the Dates button to change it.</p></div>
+      <div class="workspace-panel">
+        <div class="workspace-toggles"><button class="button primary" id="new-workout">Log workout</button><button class="button" id="save-routine">Save day as routine</button></div>
+        <p id="gym-error" class="alert" role="alert" hidden></p>
+        <section class="workspace-card" aria-labelledby="step-tracker-title">
+          <h2 id="step-tracker-title">Step tracker</h2>
+          <p id="step-tracker-count"></p><p id="step-tracker-status" class="muted"></p>
+          <button type="button" class="button" id="step-tracker-toggle" hidden>Start tracking</button>
+        </section>
+        <h2>Planned workouts</h2><button class="button" id="new-gym-extra">Add standalone exercise</button><div id="gym-plan"></div>
+        <h2>Logged workouts</h2><div id="gym-totals"></div><div id="gym-workouts"></div>
+        <h2>Saved routines</h2><button class="button" id="new-routine">New routine</button><div id="gym-routines"></div>
+        <h2>Standalone exercises</h2><div id="gym-extras"></div>
+        <h2>Lifetime totals by exercise</h2><div id="gym-lifetime"></div>
+        <h2>Exercise history</h2><label>Exercise <select id="gym-history-exercise"></select></label><div id="gym-history"></div>
+      </div>
+    </section>
   </main>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<dialog id="macro-dialog" aria-labelledby="macro-title"><form class="dialog-inner" id="macro-form">
+  <div class="dialog-head"><h2 id="macro-title">Macro calculator</h2></div>
+  <p class="help">Rough adult estimates, not medical advice. Your measurements are not saved.</p>
+  <div class="fields">
+    <label>Age<input name="age" type="number" min="18" max="100" required></label>
+    <label>Equation profile<select name="profile" required><option value="" selected disabled>Choose a profile</option><option value="-161">Female</option><option value="5">Male</option></select></label>
+    <label>Height (feet)<input name="heightFeet" type="number" min="3" max="8" step="1" required></label>
+    <label>Height (inches)<input name="heightInches" type="number" min="0" max="11.99" step="any" required></label>
+    <label>Weight (lb)<input name="weight" type="number" min="77" max="772" step="any" required></label>
+    <label>Activity<select name="activity"><option value="1.2">Mostly sedentary</option><option value="1.375">Light</option><option value="1.55">Moderate</option><option value="1.725">Very active</option><option value="1.9">Extremely active</option></select></label>
+    <label>Goal<select name="adjustment"><option value="1">Maintain</option><option value="0.9">Lose (−10%)</option><option value="1.1">Gain (+10%)</option></select></label>
+    <label class="full">Macro split<select name="split"><option value="20,30,50">Balanced: 20% protein, 30% fat, 50% carbs</option><option value="30,30,40">Higher protein: 30% protein, 30% fat, 40% carbs</option></select></label>
+  </div>
+  <p id="macro-result" role="status"></p><div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button type="submit" class="button">Calculate</button><button type="button" class="button primary" id="use-macros" disabled>Use these goals</button></div>
+</form></dialog>
+<dialog id="list-dialog" aria-labelledby="list-title"><form class="dialog-inner" id="list-form">
+  <div class="dialog-head"><h2 id="list-title">Edit list</h2></div>
+  <div class="fields"><label>List name<input name="title" maxlength="100" required></label><label>Style<select name="style"><option value="check">Checkboxes</option><option value="number">Numbers</option><option value="bullet">Bullets</option></select></label></div>
+  <p class="help">Add sections as needed. Enter one item per line.</p><div id="list-sections" class="workspace-stack"></div>
+  <button type="button" class="button" id="add-list-section">Add section</button><p id="list-form-error" class="alert" role="alert" hidden></p>
+  <div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Save list</button></div>
+</form></dialog>
+<template id="gym-exercise-fields">
+  <div class="fields">
+    <label class="full">Exercise<input name="title" maxlength="100" required placeholder="e.g. Treadmill or bench press"></label>
+    <label>Sets<input name="sets" type="number" min="1" max="10000"></label><label>Reps per set<input name="reps" type="number" min="1" max="10000"></label>
+    <label>Weight (lb)<input name="weight" type="number" min="0" max="22046.23" step="any"></label>
+    <label>Duration (minutes)<input name="minutes" type="number" min="0.1" max="1440" step="any"></label>
+    <label class="full">Notes or equipment settings<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+  </div>
+</template>
+<dialog id="gym-dialog" aria-labelledby="gym-dialog-title"><form class="dialog-inner" id="gym-form">
+  <div class="dialog-head"><h2 id="gym-dialog-title">Log workout</h2></div>
+  <div id="gym-workout-fields"></div>
+  <p id="gym-rep-target" class="help" hidden></p>
+  <p class="alert" id="gym-form-error" role="alert" hidden></p>
+  <div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Save workout</button></div>
+</form></dialog>
+<dialog id="routine-dialog" aria-labelledby="routine-title"><form class="dialog-inner" id="routine-form">
+  <div class="dialog-head"><h2 id="routine-title">Save a routine</h2></div>
+  <div class="fields"><label class="full">Routine name<input name="routineTitle" maxlength="100" required></label></div>
+  <label><input type="checkbox" name="alternative"> Alternative routine (only when swapped in)</label>
+  <fieldset class="workspace-card" id="routine-weekdays"><legend>Repeat on</legend><div class="routine-days" id="routine-days"></div></fieldset>
+  <div class="routine-exercises workspace-stack" id="routine-exercises"></div>
+  <button type="button" class="button" id="routine-add-exercise">Add exercise</button>
+  <p class="alert" id="routine-error" role="alert" hidden></p>
+  <div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Save routine</button></div>
+</form></dialog>
+<template id="multi-editor-template">
+  <fieldset class="multi-editor"><legend>Multi-Task</legend>
+    <label class="multi-check"><input class="multi-enabled" type="checkbox"> Multi-Task</label>
+    <label>Saved Multi-Tasks<select class="multi-presets" aria-label="Saved Multi-Tasks"><option value="">Choose a saved setup</option></select></label>
+    <div class="multi-options" hidden>
+      <label>Step layout<select class="multi-mode" aria-label="Step layout"><option value="ordered">Numbered list</option><option value="timed">Specific times and alarms</option><option value="plain">No specifics</option></select></label>
+      <div class="step-editors"></div>
+      <button type="button" class="button multi-add">Add step</button>
+      <label class="multi-check"><input class="multi-remember" type="checkbox"> Save setup for reuse</label>
+      <p class="help">Saving with the same name and timing type updates the saved setup.</p>
+    </div>
+  </fieldset>
+</template>
+<dialog id="task-dialog" aria-labelledby="task-dialog-title">
+  <form class="dialog-inner" id="task-form">
+    <div class="dialog-head"><h2 id="task-dialog-title">Add task</h2></div>
+    <div class="fields">
+      <label class="full">Task name<input name="title" maxlength="160" required></label>
+      <label class="full"><span id="task-cadence-label">Schedule</span><select name="cadence" aria-labelledby="task-cadence-label"><option value="date">Specific Date</option><option value="daily">Daily</option><option value="weekly">Weekly</option></select></label>
+      <label class="full" id="task-due">Due date<input name="date" type="date" required></label>
+      <p class="help full" id="task-cadence-help" hidden></p>
+      <div class="full" id="task-multi-editor"></div>
+    </div>
+    <p class="alert" id="task-form-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button type="submit" class="button primary">Save task</button></div>
+  </form>
+</dialog>
+<dialog id="gym-extra-dialog" aria-labelledby="gym-extra-title"><form class="dialog-inner" id="gym-extra-form">
+  <div class="dialog-head"><h2 id="gym-extra-title">Add standalone exercise</h2></div>
+  <div class="fields">
+    <label class="full">Exercise name<input name="title" maxlength="100" required></label>
+    <label>Duration (minutes)<input name="minutes" type="number" min="0.1" max="1440" step="any"></label>
+    <label>When<select name="placement" aria-label="When"><option value="before">Before the routine</option><option value="after">After the routine</option></select></label>
+    <label class="full">Repeat<select name="scope" aria-label="Repeat"><option value="all">Every planned workout day</option><option value="date">Selected date only</option></select></label>
+    <label class="full">Notes<textarea name="notes" maxlength="500" rows="2"></textarea></label>
+  </div>
+  <p class="alert" id="gym-extra-error" role="alert" hidden></p>
+  <div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Save exercise</button></div>
+</form></dialog>
+<dialog id="gym-swap-dialog" aria-labelledby="gym-swap-title"><form class="dialog-inner" id="gym-swap-form">
+  <div class="dialog-head"><h2 id="gym-swap-title">Swap routine</h2></div><p class="help" id="gym-swap-date"></p>
+  <div class="fields"><label class="full">Alternative<select name="routine" aria-label="Alternative" required></select></label></div>
+  <p class="alert" id="gym-swap-error" role="alert" hidden></p>
+  <div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Swap for this date</button></div>
+</form></dialog>
+<dialog id="food-dialog" aria-labelledby="food-dialog-title">
+  <form class="dialog-inner" id="food-form">
+    <div class="dialog-head"><div><div class="eyebrow" id="food-date"></div><h2 id="food-dialog-title">Log food</h2></div><button type="button" class="square" data-close aria-label="Close food editor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="fields">
+      <label class="full">Food or meal<input name="foodName" required maxlength="160" autocomplete="off" placeholder="Start typing for past foods"></label>
+      <ul class="full food-suggestions" id="food-suggestions" aria-label="Previously logged foods" hidden></ul>
+      <label class="full">Notes (optional)<textarea name="foodNotes" rows="2" maxlength="500"></textarea></label>
+      <label class="full"><span id="food-meal-label">Meal tag (optional)</span><select name="foodMeal" aria-labelledby="food-meal-label"><option value="">No tag</option></select></label>
+      <label>Time (optional)<input name="foodTime" type="time"></label>
+      <label>Calories (optional)<input name="calories" type="number" min="0" max="99999" step="0.01" inputmode="decimal"></label>
+      <label>Protein (g)<input name="protein" type="number" min="0" max="99999" step="any" inputmode="decimal"></label>
+      <label>Fat (g)<input name="fat" type="number" min="0" max="99999" step="any" inputmode="decimal"></label>
+      <label>Fiber (g)<input name="fiber" type="number" min="0" max="99999" step="any" inputmode="decimal"></label>
+      <label>Carbs (g)<input name="carbs" type="number" min="0" max="99999" step="any" inputmode="decimal"></label>
+    </div>
+    <p class="alert" id="food-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="button danger" id="delete-food" hidden>Delete entry</button><button type="button" class="button" data-close>Cancel</button><button class="button primary" type="submit" id="save-food">Log food</button></div>
+  </form>
+</dialog>
+<dialog id="food-group-dialog" aria-labelledby="food-group-title">
+  <form class="dialog-inner" id="food-group-form">
+    <div class="dialog-head"><h2 id="food-group-title">Save a meal</h2></div>
+    <p class="help">Log these items together on any date. Their times will be left blank.</p>
+    <div class="fields"><label class="full">Meal name<input name="name" required maxlength="80" placeholder="e.g. Usual Breakfast"></label></div>
+    <p class="alert" id="food-group-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button type="submit" class="button primary">Save meal</button></div>
+  </form>
+</dialog>
 <dialog id="event-dialog" aria-labelledby="form-heading">
   <form class="dialog-inner" id="event-form">
     <div class="dialog-head"><div><div class="eyebrow">Daily agenda</div><h2 id="form-heading">Add event</h2></div><button type="button" class="square" data-close aria-label="Close event editor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="fields">
       <label class="full">Event name<input name="title" required maxlength="160" placeholder="e.g. Morning walk"></label>
-      <label>Type<select name="kind"><option value="active">Active task</option><option value="passive">Passive event</option></select></label>
-      <label>Category<select name="category"><option value="">Uncategorized</option><option>Education</option><option>Health</option><option>Work</option><option>Finances</option><option>Personal</option><option value="custom">Custom...</option></select></label>
-      <label class="full" id="custom-category" hidden>Custom category<input name="customCategory" maxlength="45"></label>
+      <label class="full">Short description (optional)<textarea name="description" rows="2" maxlength="240"></textarea></label>
+      <label class="full time-sensitive-setting"><input type="checkbox" name="timeSensitive"> Time-Sensitive</label>
+      <label>Type<select name="kind"><option value="active">Task</option><option value="passive">Event</option></select></label>
+      <details class="full category-picker" id="category-picker">
+        <summary id="category-summary">Categories: none selected</summary>
+        <div class="category-options" id="category-options" role="group" aria-label="Event categories"></div>
+        <div class="category-add"><label>Custom category<input name="customCategory" maxlength="45"></label><button type="button" class="button" id="add-category">Add category</button></div>
+        <label id="primary-category" hidden><span id="primary-category-label">Primary category</span><select name="primaryCategory" aria-labelledby="primary-category-label"></select></label>
+        <p class="help">Only the primary category counts toward the task breakdown.</p>
+      </details>
       <label class="full">Start date<input name="day" type="date" required></label>
       <label class="full" id="all-day-field" hidden><span><input type="checkbox" name="allDay" style="width:18px;min-height:18px;vertical-align:middle"> All-day event</span></label>
       <label>Start time<input name="start" type="time" required></label>
       <label>Finish time (optional)<input name="end" type="time"></label>
+      <label class="full" id="alarm-field" hidden>Android alarm<select name="alarm"><option value="">No alarm</option><option value="0">At the start</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option></select></label>
+      <label class="full" id="alarm-sound-field" hidden><span id="alarm-sound-label">Alarm sound</span><select name="alarmSound" aria-labelledby="alarm-sound-label"><option value="">System default</option><option value="chime">Chime</option><option value="pulse">Pulse</option><option value="rise">Rise</option></select></label>
       <label class="full" id="end-date-field" hidden>Finish date (optional)<input name="endDay" type="date"></label>
       <label class="full" id="repeat-field">Recurrence<select name="frequency"><option value="">Does not repeat</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option><option value="yearly">Every year</option></select></label>
       <div class="full" id="weekday-field" hidden><span class="eyebrow" id="weekday-label">Repeat on</span><div class="weekday-options" role="group" aria-labelledby="weekday-label" id="weekday-options"></div></div>
       <p class="help full" id="series-note" hidden></p>
+      <div class="full" id="event-multi-editor"></div>
     </div>
     <p class="alert" id="form-error" role="alert" hidden></p>
-    <div class="dialog-actions"><button type="button" class="button danger" id="delete-event" hidden>Delete event</button><button type="button" class="button" data-close>Cancel</button><button class="button primary" type="submit">Save event</button></div>
+    <div class="dialog-actions"><button type="button" class="button danger" id="delete-event" hidden>Delete event</button><button type="button" class="button danger" id="delete-series" hidden>Delete series</button><button type="button" class="button" data-close>Cancel</button><button class="button primary" type="submit">Save event</button></div>
   </form>
 </dialog>
 <dialog id="confirm-dialog" aria-labelledby="confirm-title">
@@ -181,8 +460,12 @@ const DAY = 86400000;
 const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const weekOrder = [1, 2, 3, 4, 5, 6, 0];
 const months = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
-const categories = ['Education', 'Health', 'Work', 'Finances', 'Personal'];
 const storageKey = 'daybook-schedule-v1';
+const nutritionFields = [['calories', 'kcal'], ['protein', 'g protein'], ['fat', 'g fat'],
+  ['fiber', 'g fiber'], ['carbs', 'g carbs']];
+const mealTypes = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+const emptyDiary = {goal: null, entries: [], groups: []};
+const androidApp = globalThis.DaybookAndroid;
 const backupFormat = 'daybook-backup';
 const backupVersion = 1;
 const $ = id => document.getElementById(id);
@@ -222,9 +505,10 @@ const newId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.r
 const occurrenceKey = (event, day) => `${event.id}:${day}`;
 const repeatLabels = {daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly', yearly: 'Yearly'};
 const today = () => localDay(new Date());
-let selected = today();
+const restoredDay = parseDay(androidApp?.readViewedDay?.() ?? '');
+let selected = Number.isFinite(restoredDay) ? restoredDay : today();
 let weekStart = monday(selected);
-let followToday = true;
+let followToday = !Number.isFinite(restoredDay);
 let editing = null;
 let storageLocked = false;
 let previousAgenda = '';
@@ -303,18 +587,23 @@ function alertText(id, message) {
 }
 function load() {
   try {
-    const raw = localStorage.getItem(storageKey);
-    if (raw === null) return {events: seed(), completed: {}, templates: []};
+    const raw = androidApp ? androidApp.readSchedule() : localStorage.getItem(storageKey);
+    if (raw === null || (androidApp && raw === 'daybook:no-saved-schedule')) return {events: seed(), completed: {}, templates: []};
     const data = JSON.parse(raw);
     if (!Array.isArray(data.events) || !data.completed || Array.isArray(data.completed) || typeof data.completed !== 'object') {
       throw new Error('Invalid schedule data');
     }
     if (data.templates !== undefined && !Array.isArray(data.templates)) throw new Error('Invalid saved templates');
-    return {...data, templates: data.templates ?? []};
+    if (data.diary !== undefined) validateDiary(data.diary);
+    if (data.mutedAlarmDays !== undefined) validateMutedAlarmDays(data.mutedAlarmDays);
+    if (data.multiPresets !== undefined && !Array.isArray(data.multiPresets)) throw new Error('Invalid saved Multi-Tasks.');
+    validateExtras(data);
+    return normalizeScheduleCategories({...data, templates: data.templates ?? []});
   } catch (error) {
     storageLocked = true;
     console.error('Could not read the schedule.', error);
-    alertText('storage-error', 'This browser could not load your saved schedule. Changes are disabled unless you restore a Daybook backup.');
+    const storage = androidApp ? 'Daybook' : 'This browser';
+    alertText('storage-error', `${storage} could not load your saved schedule. Changes are disabled unless you restore a Daybook backup.`);
     return {events: [], completed: {}, templates: []};
   }
 }
@@ -322,8 +611,12 @@ let state = load();
 function save(next, {restoring = false} = {}) {
   if (storageLocked && !restoring) return false;
   try {
-    localStorage.setItem(storageKey, JSON.stringify(next));
+    const serialized = JSON.stringify(next);
+    if (androidApp) {
+      if (!androidApp.saveSchedule(serialized)) throw new Error('Android storage write failed.');
+    } else localStorage.setItem(storageKey, serialized);
     state = next;
+    if (restoring) taskUndo = null;
     storageLocked = false;
     previousAgenda = '';
     alertText('storage-error', '');
@@ -345,8 +638,95 @@ function element(tag, className, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
+const stepKey = (key, step) => `${key}:${step.id}`;
+const taskSteps = event => event.multi?.steps.filter(step => step.kind === 'active') ?? [];
+const completionKeys = (event, key) => {
+  const steps = taskSteps(event);
+  return steps.length ? steps.map(step => stepKey(key, step)) : [key];
+};
+function isComplete(event, key) {
+  return event.kind === 'active' && completionKeys(event, key).every(id => !!state.completed[id]);
+}
+function changeChecks(keys, checked) {
+  const completed = {...state.completed};
+  for (const key of keys) {
+    if (checked) completed[key] = true;
+    else delete completed[key];
+  }
+  return completed;
+}
+const expandedMulti = new Set();
+function renderMulti(event, key) {
+  const multi = event.multi;
+  const checks = taskSteps(event);
+  const done = checks.filter(step => state.completed[stepKey(key, step)]).length;
+  const details = element('details', 'multi-steps');
+  details.open = expandedMulti.has(key);
+  details.addEventListener('toggle', () => {
+    if (!details.isConnected) return;
+    if (details.open) expandedMulti.add(key);
+    else expandedMulti.delete(key);
+  });
+  const container = element('div');
+  if (event.kind === 'active' && checks.length) {
+    const progress = element('progress', 'multi-progress');
+    progress.max = checks.length;
+    progress.value = done;
+    progress.setAttribute('aria-label', `${event.title}: ${done} of ${checks.length} tasks complete`);
+    container.append(progress);
+  }
+  details.append(element('summary', '', event.kind === 'active' && checks.length
+    ? `Steps · ${done}/${checks.length} tasks complete` : `Steps · ${multi.steps.length}`));
+  const list = element(multi.mode === 'ordered' ? 'ol' : 'ul');
+  for (const step of multi.steps) {
+    const li = element('li');
+    if (step.kind === 'active') {
+      const id = stepKey(key, step);
+      const label = element('label');
+      const input = element('input');
+      input.type = 'checkbox';
+      input.checked = !!state.completed[id];
+      input.disabled = storageLocked;
+      input.dataset.occurrence = id;
+      label.append(input, step.title);
+      input.addEventListener('change', () => {
+        if (!save({...state, completed: changeChecks([id], input.checked)})) {
+          input.checked = !input.checked;
+          return notify('Could not save step completion.');
+        }
+        taskUndo?.keys.delete(id);
+        expandedMulti.add(key);
+        render();
+      });
+      li.append(label);
+    } else li.append(element('span', '', `${step.title} (Event)`));
+    if (step.start != null) li.append(element('small', '', ` · ${timeLabel(step.start % 1440)}${step.start >= 1440 ? ' (next day)' : ''}${step.alarmMinutes != null ? (step.alarmMinutes ? ` · Alarm ${step.alarmMinutes} min before` : ' · Alarm at start') : ''}`));
+    list.append(li);
+  }
+  details.append(list);
+  container.append(details);
+  return container;
+}
+function eventCategories(event) {
+  return event?.category ? [event.category, ...(event.additionalCategories ?? [])] : [];
+}
+function categoryName(name) {
+  if (name === 'Morning Routine') return 'Morning';
+  if (name === 'Nighttime Routine') return 'Night';
+  return name;
+}
+function normalizeScheduleCategories(schedule) {
+  const normalize = event => {
+    const labels = eventCategories(event);
+    if (!labels.some(label => categoryName(label) !== label)) return event;
+    const [category, ...additionalCategories] = new Set(labels.map(categoryName));
+    return {...event, category, additionalCategories};
+  };
+  return {...schedule, events: schedule.events.map(normalize),
+    templates: schedule.templates.map(template => ({...template, events: template.events.map(normalize)}))};
+}
 function scheduledRows(day) {
-  return state.events.filter(event => !occurrences(event, day, day).next().done)
+  return state.events.filter(event => !event.taskCadence && !occurrences(event, day, day).next().done)
     .map(event => ({event, day, key: occurrenceKey(event, day)}))
     .sort((a, b) => (a.event.start ?? -1) - (b.event.start ?? -1));
 }
@@ -354,7 +734,7 @@ function dayModel(day, now) {
   const currentDay = localDay(now);
   const minute = minutesOf(now);
   const rows = scheduledRows(day);
-  const pending = row => row.event.kind === 'active' && !state.completed[row.key];
+  const pending = row => row.event.kind === 'active' && !isComplete(row.event, row.key);
   const ends = row => row.event.end ?? (row.event.start === null ? 1440
     : rows.find(later => later.event.start !== null && later.event.start > row.event.start)?.event.start ?? 1440);
   const overdue = rows.filter(row => pending(row) && (day < currentDay
@@ -362,26 +742,26 @@ function dayModel(day, now) {
     : day === currentDay && ends(row) <= minute));
   const overdueKeys = new Set(overdue.map(row => row.key));
   const live = day === currentDay ? [...rows].reverse().find(row =>
-    row.event.start !== null && row.event.start <= minute && minute < ends(row) && !state.completed[row.key]) : null;
-  const carry = [];
-  if (day === currentDay) {
-    for (const event of state.events) {
-      if (event.kind !== 'active' || event.sample) continue;
-      for (const pastDay of occurrences(event, event.day, day - 1)) {
-        const key = occurrenceKey(event, pastDay);
-        if (state.completed[key]) continue;
-        const row = {event, day: pastDay, key};
-        const minuteEnd = (pastDay - day) * 1440 + (event.end ?? 1440);
-        if (minuteEnd <= minute) carry.push(row);
-      }
+    row.event.start !== null && row.event.start <= minute && minute < ends(row) && !isComplete(row.event, row.key)) : null;
+  const taskCategories = new Map();
+  let open = 0, done = 0;
+  for (const {event, key} of rows) {
+    if (event.kind !== 'active') continue;
+    const label = event.category || 'Uncategorized';
+    const counts = taskCategories.get(label) ?? {open: 0, done: 0};
+    if (isComplete(event, key)) {
+      counts.done++;
+      done++;
+    } else {
+      counts.open++;
+      open++;
     }
-    carry.sort((a, b) => a.day - b.day || (a.event.start ?? -1) - (b.event.start ?? -1));
+    taskCategories.set(label, counts);
   }
   return {
-    rows, live, overdue: [...carry, ...overdue],
+    rows, live, overdue,
     regular: rows.filter(row => !overdueKeys.has(row.key) && row.key !== live?.key),
-    open: carry.length + rows.filter(pending).length,
-    done: rows.filter(row => row.event.kind === 'active' && state.completed[row.key]).length
+    open, done, taskCategories
   };
 }
 function renderRow(row, status) {
@@ -393,9 +773,37 @@ function renderRow(row, status) {
     timing.append(element('span', '', `${timeLabel(event.end)}${event.end >= 1440 ? ` (${shortDate(day + Math.floor(event.end / 1440))})` : ''}`));
   }
   if (day !== selected) timing.append(element('span', '', shortDate(day)));
-  const card = element('div', `event-card ${status}${state.completed[key] ? ' done' : ''}`);
+  const complete = isComplete(event, key);
+  const tracksSteps = event.kind === 'active' && taskSteps(event).length > 0;
+  const card = element('div', `event-card ${status}${complete ? ' done' : ''}${tracksSteps && complete ? ' multi-done' : ''}`);
   card.dataset.category = event.category;
-  if (event.kind === 'active') {
+  if (event.timeSensitive) {
+    card.classList.add('time-sensitive');
+    card.append(element('span', 'time-sensitive-label', 'Time-Sensitive event'));
+  }
+  const control = element('div', 'event-control');
+  const indicators = element('div', 'event-indicators');
+  if (hasAlarms(event)) {
+    const bell = element('span', 'event-alarm');
+    const label = event.alarmMinutes == null ? 'Step alarms set' :
+      event.alarmMinutes === 0 ? 'Alarm set: at the start' : `Alarm set: ${event.alarmMinutes} minutes before`;
+    bell.setAttribute('role', 'img');
+    bell.setAttribute('aria-label', label);
+    bell.title = label;
+    bell.innerHTML = icon('bell');
+    indicators.append(bell);
+  }
+  if (event.repeat) {
+    const repeat = element('span', 'event-repeat');
+    const label = `Repeats ${repeatLabels[event.repeat.frequency].toLowerCase()}`;
+    repeat.setAttribute('role', 'img');
+    repeat.setAttribute('aria-label', label);
+    repeat.title = label;
+    repeat.innerHTML = icon('repeat');
+    indicators.append(repeat);
+  }
+  if (indicators.childElementCount) control.append(indicators);
+  if (event.kind === 'active' && !tracksSteps) {
     const label = element('label', 'task-check');
     const input = element('input');
     input.type = 'checkbox';
@@ -412,37 +820,74 @@ function renderRow(row, status) {
         notify('Could not save task completion.');
         return;
       }
+      taskUndo?.keys.delete(key);
       render();
       notify(completed[key] ? 'Task completed.' : 'Task marked open.');
     });
     label.append(input);
-    card.append(label);
-  } else {
+    control.append(label);
+  } else if (event.kind !== 'active') {
     const passive = element('span', 'passive-icon');
+    passive.setAttribute('role', 'img');
+    passive.setAttribute('aria-label', 'Event');
     passive.innerHTML = icon('sun');
-    card.append(passive);
+    control.append(passive);
   }
+  card.append(control);
   const info = element('div', 'event-info');
-  info.append(element('div', 'event-title', event.title));
-  const meta = element('div', 'event-meta');
-  if (event.category) meta.append(element('span', 'tag', event.category));
-  meta.append(element('span', '', event.kind === 'active' ? 'Active task' : 'Passive event'));
-  if (event.repeat) {
-    const repeat = element('span');
-    repeat.innerHTML = icon('repeat');
-    repeat.append(` ${repeatLabels[event.repeat.frequency]}`);
-    meta.append(repeat);
+  const heading = element('div', 'event-heading');
+  const headingMain = element('div', 'event-heading-main');
+  const title = element('div', 'event-title', event.title);
+  title.title = event.title;
+  headingMain.append(title);
+  const tags = eventCategories(event).map(category => {
+    const tag = element('span', 'tag', category);
+    tag.dataset.category = category;
+    tag.title = category;
+    return tag;
+  });
+  if (tags.length) headingMain.append(tags[0]);
+  heading.append(headingMain);
+  if (tags.length > 1) {
+    // Keep secondary tags together: if they wrap, the one-line header clips the whole group.
+    const secondary = element('div', 'event-secondary-tags');
+    secondary.append(...tags.slice(1));
+    heading.append(secondary);
   }
-  info.append(meta);
+  info.append(heading);
+  if (event.description) {
+    const description = element('p', 'event-description', event.description);
+    description.title = event.description;
+    info.append(description);
+  }
+  if (event.multi) info.append(renderMulti(event, key));
   const edit = element('button', 'square');
   edit.innerHTML = icon('edit');
   edit.disabled = storageLocked;
   edit.dataset.occurrence = `${key}:edit`;
   edit.setAttribute('aria-label', `Edit ${event.title}, ${dateLabel(day)}`);
-  edit.addEventListener('click', () => openEvent(event));
+  edit.addEventListener('click', () => openEvent(event, day));
   card.append(info, edit);
   li.append(timing, card);
   return li;
+}
+$('task-summary-toggle').addEventListener('click', event => {
+  const panel = $('task-breakdown');
+  panel.hidden = !panel.hidden;
+  event.currentTarget.setAttribute('aria-expanded', String(!panel.hidden));
+});
+function renderTaskBreakdown(model) {
+  $('active-task-summary').textContent = `Tasks: ${model.open + model.done}`;
+  $('task-breakdown-empty').hidden = model.taskCategories.size !== 0;
+  $('task-breakdown-table').hidden = model.taskCategories.size === 0;
+  const rows = [...model.taskCategories].sort(([a], [b]) => a.localeCompare(b)).map(([label, counts]) => {
+    const row = element('tr');
+    const heading = element('th', '', label);
+    heading.scope = 'row';
+    row.append(heading, element('td', '', String(counts.open)), element('td', '', String(counts.done)));
+    return row;
+  });
+  $('task-breakdown-rows').replaceChildren(...rows);
 }
 function renderAgenda(now) {
   const model = dayModel(selected, now);
@@ -458,6 +903,7 @@ function renderAgenda(now) {
   const key = JSON.stringify([selected, groups.map(([, rows]) => rows.map(row => row.key))]);
   if (key === previousAgenda) return;
   previousAgenda = key;
+  renderTaskBreakdown(model);
   const focusKey = document.activeElement?.dataset.occurrence;
   const agenda = $('agenda');
   agenda.replaceChildren();
@@ -503,6 +949,8 @@ function renderNav(currentDay) {
 }
 function render() {
   $('new-event').disabled = $('open-import').disabled = $('clear-sample').disabled = $('open-templates').disabled = storageLocked;
+  if (androidApp) $('stop-alarm').hidden = !androidApp.isRinging();
+  if (androidApp) updateAlarmToggle();
   const now = new Date();
   const currentDay = localDay(now);
   if (followToday && currentDay !== selected) {
@@ -521,38 +969,92 @@ function render() {
   $('holiday-chip').hidden = !dayHoliday;
   renderNav(currentDay);
   renderAgenda(now);
+  if (!$('tasks-view').hidden) renderTasks(currentDay);
+  if (!$('diary-view').hidden) renderDiary();
+  if (!$('lists-view').hidden) renderLists();
+  if (!$('gym-view').hidden) renderGym();
 }
 function selectDay(day) {
   selected = day;
   weekStart = monday(day);
   followToday = day === today();
+  androidApp?.rememberViewedDay?.(followToday ? '' : dateValue(day));
   render();
 }
-const menuMedia = matchMedia('(max-width: 670px)');
 function setMenu(open) {
   $('menu').setAttribute('aria-expanded', open);
-  $('week-panel').hidden = !open;
-  $('layout').classList.toggle('collapsed', !open);
+  $('view-menu').hidden = !open;
 }
-setMenu(!menuMedia.matches);
-menuMedia.addEventListener('change', event => setMenu(!event.matches));
-$('menu').addEventListener('click', () => setMenu($('week-panel').hidden));
+function setDates(open) {
+  $('toggle-dates').setAttribute('aria-expanded', open);
+  $('week-panel').hidden = !open;
+}
+setDates(!matchMedia('(max-width: 670px)').matches);
+$('menu').addEventListener('click', () => setMenu($('view-menu').hidden));
+$('toggle-dates').addEventListener('click', () => setDates($('week-panel').hidden));
+document.addEventListener('click', event => {
+  if (!$('menu').contains(event.target) && !$('view-menu').contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || $('view-menu').hidden || document.querySelector('dialog[open]')) return;
+  event.preventDefault();
+  setMenu(false);
+  $('menu').focus();
+});
 $('week-days').addEventListener('click', event => {
   const button = event.target.closest('button[data-day]');
   if (!button) return;
   selectDay(Number(button.dataset.day));
-  if (menuMedia.matches) {
-    setMenu(false);
-    $('menu').focus();
-  }
 });
-$('prev').addEventListener('click', () => selectDay(selected - 7));
-$('next').addEventListener('click', () => selectDay(selected + 7));
+$('prev').addEventListener('click', () => selectDay(selected - 1));
+$('next').addEventListener('click', () => selectDay(selected + 1));
 $('go-today').addEventListener('click', () => selectDay(today()));
 document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
 
 const form = $('event-form');
 const fields = form.elements;
+const categories = ['Education', 'Health', 'Work', 'Finances', 'Personal', 'Morning',
+  'Night', 'Special Event', 'Social Event', 'Chores/Errands', 'Projects'];
+const categoryOptions = $('category-options');
+function categoryInputs() { return [...categoryOptions.querySelectorAll('input')]; }
+function selectedCategories() { return categoryInputs().filter(input => input.checked).map(input => input.value); }
+function addCategoryOption(value, checked) {
+  const label = element('label', 'weekday-choice');
+  const input = element('input');
+  input.type = 'checkbox';
+  input.value = value;
+  input.checked = checked;
+  label.append(input, value);
+  categoryOptions.append(label);
+  return input;
+}
+function syncCategories(primary = fields.primaryCategory.value) {
+  const selected = selectedCategories();
+  fields.primaryCategory.replaceChildren(...selected.map(value => {
+    const option = element('option', '', value);
+    option.value = value;
+    return option;
+  }));
+  if (selected.includes(primary)) fields.primaryCategory.value = primary;
+  $('primary-category').hidden = selected.length < 2;
+  $('category-summary').textContent = selected.length ? `Categories: ${selected.length} selected` : 'Categories: none selected';
+}
+function addCustomCategory() {
+  const value = categoryName(fields.customCategory.value.trim());
+  if (!value) return;
+  const existing = categoryInputs().find(input => input.value.toLowerCase() === value.toLowerCase());
+  if (existing) existing.checked = true;
+  else addCategoryOption(value, true);
+  fields.customCategory.value = '';
+  syncCategories();
+}
+categoryOptions.addEventListener('change', () => syncCategories());
+$('add-category').addEventListener('click', addCustomCategory);
+fields.customCategory.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing) return;
+  event.preventDefault();
+  addCustomCategory();
+});
 for (const day of weekOrder) {
   const label = element('label', 'weekday-choice');
   const check = element('input');
@@ -566,29 +1068,39 @@ for (const day of weekOrder) {
 const weekdayInputs = [...$('weekday-options').querySelectorAll('input')];
 function syncFields() {
   const allDay = fields.allDay.checked;
+  $('alarm-field').hidden = !androidApp || allDay;
+  $('alarm-sound-field').hidden = !androidApp || allDay || fields.alarm.value === '';
   fields.start.disabled = fields.end.disabled = allDay;
   fields.start.required = !allDay;
   $('weekday-field').hidden = fields.frequency.value !== 'weekly' || fields.frequency.disabled;
-  $('custom-category').hidden = fields.category.value !== 'custom';
-  fields.customCategory.required = !$('custom-category').hidden;
 }
-for (const name of ['allDay', 'category', 'frequency']) fields[name].addEventListener('change', syncFields);
+for (const name of ['allDay', 'frequency', 'alarm']) fields[name].addEventListener('change', syncFields);
 fields.day.addEventListener('change', () => {
   const day = parseDay(fields.day.value);
   if (Number.isFinite(day) && !weekdayInputs.some(input => input.checked)) {
     weekdayInputs.find(input => +input.value === weekday(day)).checked = true;
   }
 });
-function openEvent(event = null) {
+let editingOccurrenceDay = null;
+function openEvent(event = null, occurrenceDay = null) {
   editing = event;
+  editingOccurrenceDay = occurrenceDay;
   form.reset();
+  eventMulti.open(event?.multi);
   const day = event?.day ?? selected;
   fields.title.value = event?.title ?? '';
+  fields.description.value = event?.description ?? '';
+  fields.timeSensitive.checked = event?.timeSensitive === true;
   fields.kind.value = event?.kind ?? 'active';
-  fields.category.value = !event?.category || categories.includes(event.category) ? event?.category ?? '' : 'custom';
-  fields.customCategory.value = fields.category.value === 'custom' ? event.category : '';
+  const assigned = eventCategories(event);
+  categoryOptions.replaceChildren();
+  for (const value of new Set([...categories, ...assigned])) addCategoryOption(value, assigned.includes(value));
+  syncCategories(event?.category);
+  $('category-picker').open = false;
   fields.day.value = dateValue(day);
   fields.allDay.checked = event?.start === null;
+  fields.alarm.value = event?.alarmMinutes ?? '';
+  fields.alarmSound.value = event?.alarmSound ?? '';
   fields.start.value = fields.allDay.checked ? '' : timeValue(event?.start ?? (selected === today() ? minutesOf(new Date()) : 540));
   fields.end.value = event?.end == null || fields.allDay.checked ? '' : timeValue(event.end);
   fields.endDay.value = event?.end >= 1440 ? dateValue(day + Math.floor(event.end / 1440)) : '';
@@ -602,7 +1114,8 @@ function openEvent(event = null) {
   $('end-date-field').hidden = !event?.importKey && !(event?.end >= 1440);
   $('form-heading').textContent = event ? 'Edit event' : 'Add event';
   $('delete-event').hidden = !event;
-  $('delete-event').textContent = event?.repeat ? 'Delete series' : 'Delete event';
+  $('delete-event').textContent = event?.repeat ? 'Delete this date' : 'Delete event';
+  $('delete-series').hidden = !event?.repeat;
   $('series-note').hidden = !event?.repeat;
   $('series-note').textContent = importedSeries
     ? 'Changes apply to the whole series. Its imported start date and repeat rule are preserved.'
@@ -617,7 +1130,10 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   const error = message => alertText('form-error', message);
   const title = fields.title.value.trim();
-  const category = fields.category.value === 'custom' ? fields.customCategory.value.trim() : fields.category.value;
+  const description = fields.description.value.trim();
+  addCustomCategory();
+  const category = fields.primaryCategory.value;
+  const additionalCategories = selectedCategories().filter(value => value !== category);
   const day = parseDay(fields.day.value);
   const start = fields.allDay.checked ? null : parseTime(fields.start.value);
   const endDay = fields.endDay.value ? parseDay(fields.endDay.value) : day;
@@ -626,32 +1142,49 @@ form.addEventListener('submit', event => {
   const frequency = fields.frequency.value;
   const days = weekdayInputs.filter(input => input.checked).map(input => +input.value);
   if (!title) return error('Enter an event name.');
-  if (fields.category.value === 'custom' && !category) return error('Enter a category name.');
   if (!Number.isFinite(day) || (start !== null && !Number.isFinite(start))) return error('Enter a valid start date and time.');
   if (fields.endDay.value && start !== null && !fields.end.value) return error('Enter a finish time or clear the finish date.');
   if (end !== null && (!Number.isFinite(end) || end <= (start ?? 0))) return error('Finish must be after the start.');
   if (frequency === 'weekly' && !days.length && !fields.frequency.disabled) return error('Choose at least one weekday.');
   const repeat = fields.frequency.disabled ? editing.repeat : frequency
-    ? {frequency, days, excluded: editing?.repeat?.excluded ?? []} : null;
-  const item = {...editing, id: editing?.id ?? newId(), title, category, day, start, end, kind: fields.kind.value, repeat, sample: false};
+    ? {...(editing?.repeat?.frequency === frequency ? editing.repeat : {}), frequency, days, excluded: editing?.repeat?.excluded ?? []} : null;
+  const alarmMinutes = start === null ? undefined
+    : !androidApp ? editing?.alarmMinutes : fields.alarm.value === '' ? undefined : Number(fields.alarm.value);
+  const item = {...editing, id: editing?.id ?? newId(), title, description, timeSensitive: fields.timeSensitive.checked,
+    category, additionalCategories, day, start, end, kind: fields.kind.value, repeat, sample: false, alarmMinutes,
+    alarmSound: alarmMinutes === undefined ? undefined : (!androidApp ? editing?.alarmSound : fields.alarmSound.value || undefined)};
+  try { item.multi = eventMulti.read(item); }
+  catch (problem) { return error(problem.message); }
   const events = editing ? state.events.map(other => other.id === item.id ? item : other) : [...state.events, item];
   const completed = {...state.completed};
-  if (editing && editing.day !== day && !editing.repeat && !repeat && completed[occurrenceKey(editing, editing.day)]) {
-    delete completed[occurrenceKey(editing, editing.day)];
-    completed[occurrenceKey(item, day)] = true;
+  if (editing && editing.day !== day && !editing.repeat && !repeat) {
+    const oldKey = occurrenceKey(editing, editing.day), nextKey = occurrenceKey(item, day);
+    for (const key of Object.keys(completed)) if (key === oldKey || key.startsWith(`${oldKey}:`)) {
+      completed[nextKey + key.slice(oldKey.length)] = true;
+      delete completed[key];
+    }
   }
-  if (!save({...state, events, completed})) return error('This browser could not save the event.');
+  if (!save({...state, events, completed, multiPresets: eventMulti.presets(item)})) return error('This browser could not save the event.');
   $('event-dialog').close();
   if (!editing && (day !== selected || occurrences(item, selected, selected).next().done)) {
     const first = occurrences(item, day, day + 7).next();
     selectDay(first.done ? day : first.value);
   } else render();
   notify(editing ? 'Event updated.' : 'Event added.');
+  if (hasAlarms(item)) androidApp?.checkAlarms();
 });
 function removeEvents(remove) {
   const ids = new Set(state.events.filter(remove).map(event => event.id));
   const completed = Object.fromEntries(Object.entries(state.completed).filter(([key]) => !ids.has(key.split(':')[0])));
   return save({...state, events: state.events.filter(event => !ids.has(event.id)), completed});
+}
+function removeOccurrence(event, day) {
+  if (!event.repeat) return [];
+  const excluded = [...new Set([...(event.repeat.excluded ?? []), day])];
+  return [{...event, repeat: {...event.repeat, excluded}}];
+}
+function clearOccurrenceChecks(completed, key) {
+  for (const id of Object.keys(completed)) if (id === key || id.startsWith(`${key}:`)) delete completed[id];
 }
 let onConfirm;
 function confirmAction(title, text, label, action) {
@@ -665,15 +1198,33 @@ $('confirm-action').addEventListener('click', () => {
   $('confirm-dialog').close();
   onConfirm();
 });
+function finishEventDeletion(saved, message) {
+  if (!saved) return alertText('form-error', 'Daybook could not delete the event.');
+  $('event-dialog').close();
+  render();
+  notify(message);
+}
 $('delete-event').addEventListener('click', () => {
   const target = editing;
-  confirmAction(target.repeat ? 'Delete this series?' : 'Delete this event?',
-    target.repeat ? 'All occurrences and their completion history will be removed.' : target.title, 'Delete', () => {
-      if (!removeEvents(event => event.id === target.id)) return alertText('form-error', 'This browser could not delete the event.');
-      $('event-dialog').close();
-      render();
-      notify('Event deleted.');
+  if (!target.repeat) {
+    return confirmAction('Delete this event?', target.title, 'Delete', () => {
+      finishEventDeletion(removeEvents(event => event.id === target.id), 'Event deleted.');
     });
+  }
+  const day = editingOccurrenceDay;
+  const label = dateLabel(day);
+  confirmAction('Delete this date?', `Only “${target.title}” on ${label}, ${parts(day)[0]} will be removed. The rest of the series will stay.`, 'Delete this date', () => {
+    const events = state.events.flatMap(event => event.id === target.id ? removeOccurrence(event, day) : [event]);
+    const completed = {...state.completed};
+    clearOccurrenceChecks(completed, occurrenceKey(target, day));
+    finishEventDeletion(save({...state, events, completed}), `Event removed from ${label}.`);
+  });
+});
+$('delete-series').addEventListener('click', () => {
+  const target = editing;
+  confirmAction('Delete this series?', 'All occurrences and their completion history will be removed.', 'Delete series', () => {
+    finishEventDeletion(removeEvents(event => event.id === target.id), 'Series deleted.');
+  });
 });
 $('clear-sample').addEventListener('click', () => {
   confirmAction('Clear sample events?', 'Events you added or edited will stay on your schedule.', 'Clear samples', () => {
@@ -697,7 +1248,7 @@ function previewTemplate() {
   for (const event of template?.events ?? []) {
     const row = element('li');
     row.append(element('time', '', event.start === null ? 'All day' : timeLabel(event.start)),
-      `${event.title}${event.category ? ` \u00b7 ${event.category}` : ''}`);
+      [event.title, ...eventCategories(event), ...(event.repeat ? [repeatLabels[event.repeat.frequency]] : [])].join(' \u00b7 '));
     list.append(row);
   }
 }
@@ -714,7 +1265,7 @@ function renderTemplates(preferredId = templateChoice.value) {
   const count = scheduledRows(templateDay).length;
   templateName.disabled = $('save-template').disabled = count === 0;
   $('template-source').textContent = count
-    ? `Save ${count} scheduled ${count === 1 ? 'event' : 'events'} from this date. Copies start unchecked and do not repeat.`
+    ? `Save ${count} scheduled ${count === 1 ? 'event' : 'events'} from this date. Copies start unchecked and keep their repeat rules.`
     : 'Add an event to this day before saving it as a template.';
   previewTemplate();
 }
@@ -734,9 +1285,12 @@ $('template-form').addEventListener('submit', event => {
   if (state.templates.some(template => template.name.toLowerCase() === name.toLowerCase())) {
     return alertText('template-error', 'A template with that name already exists.');
   }
-  const events = scheduledRows(templateDay).map(({event: {title, kind, category, start, end}}) => ({title, kind, category, start, end}));
+  const events = scheduledRows(templateDay).map(({event: {title, description, timeSensitive, kind, category, additionalCategories, start, end, alarmMinutes, alarmSound, repeat, multi}}) => {
+    const rule = repeat ? {...repeat, excluded: undefined} : null;
+    return {title, description, timeSensitive, kind, category, additionalCategories, start, end, alarmMinutes, alarmSound, repeat: rule, multi};
+  });
   if (!events.length) return alertText('template-error', 'Add at least one event before saving a template.');
-  const template = {id: newId(), name, events};
+  const template = {id: newId(), name, day: templateDay, events};
   if (!save({...state, templates: [...state.templates, template]})) {
     return alertText('template-error', 'This browser could not save the template.');
   }
@@ -758,33 +1312,42 @@ $('delete-template').addEventListener('click', () => {
     notify('Template deleted.');
   });
 });
-function templateEventKey({title, kind, category, start, end}) {
-  return JSON.stringify([title, kind, category, start, end]);
+function templateEventKey({title, description, timeSensitive, kind, category, additionalCategories, start, end, alarmMinutes, alarmSound, multi}) {
+  return JSON.stringify([title, description ?? '', timeSensitive === true, kind, category, [...(additionalCategories ?? [])].sort(),
+    start, end, alarmMinutes, alarmSound, multi?.mode, multi?.steps.map(step => [step.title, step.kind, step.start, step.alarmMinutes])]);
+}
+function templateRepeat(template, event, day) {
+  if (!event.repeat) return null;
+  const rule = {...event.repeat, includeAnchor: true, excluded: []};
+  if (rule.until != null) rule.until = Math.min(dayFromParts(9999, 12, 31), day + rule.until - template.day);
+  return rule;
 }
 function applyTemplate(template, day, replace, errorId) {
   const planned = new Map(template.events.map(event => [templateEventKey(event), event]));
-  const existing = new Set();
+  const existing = new Map();
+  const toRepeat = new Map();
   const toRemove = new Map();
   for (const {event, key} of scheduledRows(day)) {
     const match = templateEventKey(event);
-    existing.add(match);
+    if (!existing.has(match) || event.repeat) existing.set(match, event);
     if (replace && !planned.has(match)) toRemove.set(event.id, key);
   }
-  for (const match of existing) planned.delete(match);
+  for (const [match, event] of existing) {
+    const item = planned.get(match);
+    if (!event.repeat && item?.repeat && !event.importKey) toRepeat.set(event.id, templateRepeat(template, item, day));
+    planned.delete(match);
+  }
   let events = state.events;
   let completed = state.completed;
   if (toRemove.size) {
     completed = {...completed};
-    for (const key of toRemove.values()) delete completed[key];
-    events = events.flatMap(event => {
-      if (!toRemove.has(event.id)) return [event];
-      if (!event.repeat) return [];
-      const excluded = [...(event.repeat.excluded ?? []), day];
-      return [{...event, repeat: {...event.repeat, excluded}}];
-    });
+    for (const key of toRemove.values()) clearOccurrenceChecks(completed, key);
+    events = events.flatMap(event => toRemove.has(event.id) ? removeOccurrence(event, day) : [event]);
   }
-  const copies = Array.from(planned.values(), event => ({...event, id: newId(), day, repeat: null}));
-  const changed = toRemove.size > 0 || copies.length > 0;
+  if (toRepeat.size) events = events.map(event => toRepeat.has(event.id) ? {...event, repeat: toRepeat.get(event.id)} : event);
+  const copies = Array.from(planned.values(), event => ({...event, id: newId(), day,
+    repeat: templateRepeat(template, event, day), multi: copyMulti(event.multi)}));
+  const changed = toRemove.size > 0 || toRepeat.size > 0 || copies.length > 0;
   if (changed && !save({...state, events: [...events, ...copies], completed})) {
     return alertText(errorId, 'This browser could not apply the template.');
   }
@@ -792,6 +1355,7 @@ function applyTemplate(template, day, replace, errorId) {
   $('templates-dialog').close();
   selectDay(day);
   notify(changed ? `Applied “${template.name}”.` : 'All template events are already on this date.');
+  if (copies.some(hasAlarms) || events.some(event => toRepeat.has(event.id) && hasAlarms(event))) androidApp?.checkAlarms();
 }
 $('apply-template').addEventListener('click', () => {
   const template = chosenTemplate();
@@ -931,9 +1495,11 @@ function parseCalendar(text) {
           if (!/;BYDAY=/i.test(get('RRULE').value)) rule.days = [weekday(start.day)];
         }
       }
-      const category = icsUnescape(get('CATEGORIES')?.value || '').trim().slice(0, 45);
+      const labels = [...new Set((entry.get('CATEGORIES') ?? []).flatMap(({value}) =>
+        (value.match(/(?:\\.|[^,\\])+/g) ?? []).map(label => categoryName(icsUnescape(label).trim().slice(0, 45)))).filter(Boolean))];
+      const [category = '', ...additionalCategories] = labels;
       const importKey = uid ? `${uid}|${get('RECURRENCE-ID')?.value ?? ''}` : JSON.stringify([summary, start, end]);
-      events.push({id: newId(), importKey, title: summary.slice(0, 160), kind: 'passive', category, day: start.day, start: start.minute, end, repeat: rule});
+      events.push({id: newId(), importKey, title: summary.slice(0, 160), kind: 'passive', category, additionalCategories, day: start.day, start: start.minute, end, repeat: rule});
     } catch (error) {
       warnings.push(`${summary}: ${error.message}`);
     }
@@ -1028,10 +1594,19 @@ function parseBackup(text) {
   const uniqueIds = items => new Set(items.map(item => item.id)).size === items.length;
   const validEventFields = event => record(event)
     && typeof event.title === 'string' && event.title.trim().length > 0
+    && (event.timeSensitive === undefined || typeof event.timeSensitive === 'boolean')
+    && (event.description === undefined || (typeof event.description === 'string' && event.description.length <= 240))
     && (event.kind === 'active' || event.kind === 'passive')
     && typeof event.category === 'string'
+    && (event.additionalCategories === undefined || (Array.isArray(event.additionalCategories)
+      && (event.category || event.additionalCategories.length === 0)
+      && event.additionalCategories.every(value => typeof value === 'string' && value.trim() && value !== event.category)
+      && new Set(event.additionalCategories).size === event.additionalCategories.length))
     && (event.start === null || integer(event.start, 0, 1439))
-    && (event.end === null || integer(event.end, (event.start ?? 0) + 1, (maxDay - minDay + 1) * 1440));
+    && (event.end === null || integer(event.end, (event.start ?? 0) + 1, (maxDay - minDay + 1) * 1440))
+    && (event.alarmMinutes === undefined || (event.start !== null && [0, 5, 10, 15, 30, 60].includes(event.alarmMinutes)))
+    && (event.alarmSound === undefined || ['chime', 'pulse', 'rise'].includes(event.alarmSound))
+    && (event.multi === undefined || validMulti(event));
   const validRule = rule => rule === null || (record(rule) && Object.hasOwn(repeatLabels, rule.frequency)
     && (rule.frequency !== 'weekly' || (Array.isArray(rule.days) && rule.days.length > 0))
     && (rule.days === undefined || (Array.isArray(rule.days) && rule.days.every(day => integer(day, 0, 6))))
@@ -1049,20 +1624,33 @@ function parseBackup(text) {
   const {events, completed, templates} = schedule;
   if (!Array.isArray(events) || !events.every(event => validEventFields(event) && validId(event.id)
     && validDay(event.day) && validRule(event.repeat)
+    && (event.taskCadence === undefined || (event.kind === 'active' && ['date', 'daily', 'weekly'].includes(event.taskCadence)))
     && (event.sample === undefined || typeof event.sample === 'boolean')
     && (event.importKey === undefined || typeof event.importKey === 'string')) || !uniqueIds(events)) {
     throw new Error('The backup contains invalid events.');
   }
   if (!Array.isArray(templates) || !templates.every(template => record(template) && validId(template.id)
     && typeof template.name === 'string' && template.name.trim().length > 0
-    && Array.isArray(template.events) && template.events.length > 0 && template.events.every(validEventFields)) || !uniqueIds(templates)) {
+    && (template.day === undefined || validDay(template.day))
+    && Array.isArray(template.events) && template.events.length > 0 && template.events.every(event => validEventFields(event)
+      && (event.repeat === undefined || (validRule(event.repeat)
+        && (event.repeat?.until == null || (validDay(template.day) && event.repeat.until >= template.day)))))) || !uniqueIds(templates)) {
     throw new Error('The backup contains invalid templates.');
   }
   if (!record(completed) || !Object.entries(completed).every(([key, value]) => {
-    const match = /^[a-z0-9-]+:(-?\d+)$/i.exec(key);
+    const match = /^[a-z0-9-]+:(-?\d+)(?::[a-z0-9-]+)?$/i.exec(key);
     return value === true && match && validDay(Number(match[1]));
   })) throw new Error('The backup contains invalid task completion records.');
-  return {events, completed, templates};
+  const {diary, mutedAlarmDays, multiPresets} = schedule;
+  if (diary !== undefined) validateDiary(diary);
+  if (mutedAlarmDays !== undefined) validateMutedAlarmDays(mutedAlarmDays);
+  if (multiPresets !== undefined && (!Array.isArray(multiPresets) || !multiPresets.every(preset =>
+    record(preset) && validId(preset.id) && validEventFields({category: '', ...preset}) && !!preset.multi) || !uniqueIds(multiPresets))) {
+    throw new Error('The backup contains invalid saved Multi-Tasks.');
+  }
+  validateExtras(schedule);
+  return normalizeScheduleCategories({events, completed, templates, diary, mutedAlarmDays, multiPresets,
+    lists: schedule.lists, gym: schedule.gym});
 }
 
 const backupDialog = $('backup-dialog');
@@ -1084,6 +1672,10 @@ $('download-backup').addEventListener('click', () => {
   const link = element('a');
   try {
     const backup = {format: backupFormat, version: backupVersion, schedule: state};
+    if (androidApp) {
+      androidApp.downloadBackup(`daybook-backup-${dateValue(today())}.json`, JSON.stringify(backup, null, 2));
+      return;
+    }
     url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {type: 'application/json'}));
     link.href = url;
     link.download = `daybook-backup-${dateValue(today())}.json`;
@@ -1124,15 +1716,1428 @@ restoreButton.addEventListener('click', async () => {
   const eventCount = restored.events.length;
   const templateCount = restored.templates.length;
   confirmAction('Replace the current schedule?',
-    `This backup contains ${eventCount} ${eventCount === 1 ? 'event' : 'events'} and ${templateCount} ${templateCount === 1 ? 'template' : 'templates'}. Restoring it replaces all events, templates, and checked tasks in this browser.`,
+    `This backup contains ${eventCount} ${eventCount === 1 ? 'event' : 'events'} and ${templateCount} ${templateCount === 1 ? 'template' : 'templates'}. Restoring it replaces your saved schedule, tasks, Food Diary, lists, and gym data.`,
     'Replace and restore', () => {
       if (!save(restored, {restoring: true})) return alertText('backup-error', 'This browser could not restore the backup.');
       backupDialog.close();
       render();
       notify('Daybook backup restored.');
+      if (restored.events.some(hasAlarms)) androidApp?.checkAlarms();
     });
 });
 
+function validateDiary(diary) {
+  const validNumber = value => Number.isFinite(value) && value >= 0 && value <= 99999;
+  const validFood = item => item && typeof item.name === 'string' && item.name.trim() && item.name.length <= 160
+    && (item.notes === undefined || (typeof item.notes === 'string' && item.notes.length <= 500))
+    && (item.meal === undefined || item.meal === '' || mealTypes.includes(item.meal))
+    && nutritionFields.every(([field]) => item[field] === null || validNumber(item[field]));
+  const uniqueIds = items => new Set(items.map(item => item.id)).size === items.length;
+  if (!diary || !Array.isArray(diary.entries)
+    || !(diary.goal === null || (Number.isInteger(diary.goal) && diary.goal > 0 && validNumber(diary.goal)))
+    || !diary.entries.every(entry => validFood(entry) && typeof entry.id === 'string'
+      && typeof entry.date === 'string' && Number.isFinite(parseDay(entry.date))
+      && (entry.time === '' || (typeof entry.time === 'string' && Number.isFinite(parseTime(entry.time)))))
+    || !uniqueIds(diary.entries)
+    || (diary.groups !== undefined && (!Array.isArray(diary.groups) || !diary.groups.every(group => group
+      && typeof group.id === 'string' && typeof group.name === 'string' && group.name.trim() && group.name.length <= 80
+      && Array.isArray(group.items) && group.items.length > 0 && group.items.every(validFood)) || !uniqueIds(diary.groups)))) {
+    throw new Error('Invalid Food Diary data.');
+  }
+}
+const foodDialog = $('food-dialog');
+const foodForm = $('food-form');
+const foodFields = foodForm.elements;
+for (const meal of mealTypes) foodFields.foodMeal.add(new Option(meal, meal));
+const groupDialog = $('food-group-dialog');
+const groupForm = $('food-group-form');
+const groupName = groupForm.elements.namedItem('name');
+const goalField = $('calorie-goal-form').elements.goal;
+const calorieFormat = new Intl.NumberFormat(undefined, {maximumFractionDigits: 2});
+const currentDiary = () => state.diary ?? emptyDiary;
+const foodsOn = date => currentDiary().entries.filter(entry => entry.date === date);
+const calorieUnits = value => Math.round((value ?? 0) * 100);
+const caloriesOn = date => foodsOn(date).reduce((total, entry) => total + calorieUnits(entry.calories), 0) / 100;
+let renderedDiary;
+let renderedFoodDate;
+let foodDate;
+let editingFood;
+let selectingFood = false;
+const selectedFoods = new Set();
+
+function renderFoodSelection() {
+  const select = $('select-food');
+  select.textContent = selectingFood ? 'Done selecting' : 'Select items';
+  select.setAttribute('aria-pressed', String(selectingFood));
+  $('save-food-group').hidden = !selectingFood;
+  $('save-food-group').disabled = selectedFoods.size === 0;
+  $('food-selection-count').textContent = selectingFood ? `${selectedFoods.size} selected` : '';
+  for (const row of $('food-list').children) {
+    const check = row.querySelector('input');
+    const checked = selectedFoods.has(row.dataset.foodId);
+    check.parentElement.hidden = !selectingFood;
+    check.checked = checked;
+    row.classList.toggle('selected', checked);
+  }
+}
+function toggleFoodSelection(id) {
+  if (selectedFoods.has(id)) selectedFoods.delete(id);
+  else selectedFoods.add(id);
+  renderFoodSelection();
+}
+function resetFoodSelection() {
+  selectingFood = false;
+  selectedFoods.clear();
+  renderFoodSelection();
+}
+function bindFoodSelection(row, entry) {
+  let timer, startX, startY, held = false;
+  const stop = () => clearTimeout(timer);
+  const isControl = target => target.closest('button, input, label');
+  row.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary || isControl(event.target) || storageLocked) return;
+    held = false;
+    startX = event.clientX;
+    startY = event.clientY;
+    timer = setTimeout(() => {
+      if (!row.isConnected) return;
+      held = true;
+      selectingFood = true;
+      selectedFoods.add(entry.id);
+      renderFoodSelection();
+    }, 450);
+  });
+  row.addEventListener('pointermove', event => {
+    if (Math.hypot(event.clientX - startX, event.clientY - startY) > 10) stop();
+  });
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) row.addEventListener(type, stop);
+  row.addEventListener('contextmenu', event => {
+    if (!isControl(event.target) && (held || event.pointerType === 'touch')) event.preventDefault();
+  });
+  row.addEventListener('click', event => {
+    if (isControl(event.target)) return;
+    if (selectingFood && !held) toggleFoodSelection(entry.id);
+    held = false;
+  });
+}
+function renderFoodGroups(groups) {
+  const panel = $('food-groups');
+  panel.hidden = !groups.length;
+  const list = $('food-group-list');
+  list.replaceChildren();
+  for (const group of groups) {
+    const row = element('li', 'diary-entry');
+    const info = element('div', 'diary-entry-info');
+    info.append(element('strong', '', group.name), element('small', '', `${group.items.length} ${group.items.length === 1 ? 'item' : 'items'}`));
+    const log = element('button', 'button primary', 'Log meal');
+    log.setAttribute('aria-label', `Log meal: ${group.name}`);
+    log.disabled = storageLocked;
+    log.addEventListener('click', () => logFoodGroup(group));
+    const remove = element('button', 'button', 'Delete');
+    remove.setAttribute('aria-label', `Delete meal: ${group.name}`);
+    remove.disabled = storageLocked;
+    remove.addEventListener('click', () => confirmAction('Delete this saved meal?',
+      'Food already logged from this meal will stay in your diary.', 'Delete', () => {
+        const diary = currentDiary();
+        if (!save({...state, diary: {...diary, groups: diary.groups.filter(item => item.id !== group.id)}})) {
+          return alertText('diary-error', 'Could not delete the saved meal.');
+        }
+        renderDiary();
+        notify('Saved meal deleted.');
+      }));
+    row.append(info, log, remove);
+    list.append(row);
+  }
+}
+
+function renderDiary() {
+  const diary = currentDiary();
+  const date = dateValue(selected);
+  $('new-food').disabled = $('save-calorie-goal').disabled = goalField.disabled = storageLocked;
+  $('open-macro').disabled = storageLocked;
+  if (renderedDiary === diary && renderedFoodDate === date) return;
+  if (renderedDiary !== diary) goalField.value = diary.goal ?? '';
+  if (renderedFoodDate !== date) resetFoodSelection();
+  renderedDiary = diary;
+  renderedFoodDate = date;
+  $('diary-date').textContent = `${dateLabel(selected)}, ${parts(selected)[0]}`;
+  const entries = foodsOn(date);
+  const entryIds = new Set(entries.map(entry => entry.id));
+  for (const id of selectedFoods) if (!entryIds.has(id)) selectedFoods.delete(id);
+  for (const field of ['protein', 'carbs', 'fat', 'fiber']) {
+    const grams = entries.reduce((sum, entry) => sum + (entry[field] ?? 0), 0);
+    const target = diary.macroGoals?.[field];
+    $(`total-${field}`).textContent = target == null ? `${calorieFormat.format(grams)} g`
+      : `${calorieFormat.format(grams)} / ${calorieFormat.format(target)} g`;
+  }
+  const total = caloriesOn(date);
+  const goal = diary.goal;
+  const progress = $('calorie-progress');
+  $('calorie-count').textContent = goal
+    ? `${calorieFormat.format(total)} / ${calorieFormat.format(goal)} kcal logged`
+    : `${calorieFormat.format(total)} kcal logged`;
+  progress.hidden = goal === null;
+  if (goal !== null) {
+    progress.max = goal;
+    progress.value = Math.min(total, goal);
+    progress.setAttribute('aria-valuetext', $('calorie-count').textContent);
+    progress.classList.toggle('over-goal', total > goal);
+  }
+  $('food-empty').hidden = entries.length > 0;
+  $('food-selection-tools').hidden = !entries.length || storageLocked;
+  renderFoodGroups(diary.groups ?? []);
+  const list = $('food-list');
+  list.replaceChildren();
+  for (const entry of entries.sort((a, b) => (a.time || '24:00').localeCompare(b.time || '24:00'))) {
+    const row = element('li', 'diary-entry');
+    row.dataset.foodId = entry.id;
+    const info = element('div', 'diary-entry-info');
+    const name = element('div', 'diary-entry-name');
+    name.append(element('strong', '', entry.name));
+    if (entry.meal) {
+      const meal = element('span', 'tag food-meal-tag', entry.meal);
+      meal.dataset.meal = entry.meal;
+      name.append(meal);
+    }
+    info.append(name);
+    if (entry.notes) info.append(element('p', 'diary-entry-notes', entry.notes));
+    const details = nutritionFields.filter(([field]) => entry[field] !== null)
+      .map(([field, unit]) => `${calorieFormat.format(entry[field])} ${unit}`);
+    if (entry.time) details.unshift(timeLabel(parseTime(entry.time)));
+    if (details.length) info.append(element('small', '', details.join(' \u00b7 ')));
+    const edit = element('button', 'button', 'Edit');
+    edit.setAttribute('aria-label', `Edit food: ${entry.name}`);
+    edit.disabled = storageLocked;
+    edit.addEventListener('click', () => openFood(entry));
+    const label = element('label', 'task-check');
+    const check = element('input');
+    check.type = 'checkbox';
+    check.setAttribute('aria-label', `Select food: ${entry.name}`);
+    check.addEventListener('change', () => toggleFoodSelection(entry.id));
+    label.append(check);
+    row.append(label, info, edit);
+    bindFoodSelection(row, entry);
+    list.append(row);
+  }
+  renderFoodSelection();
+}
+const daybookViews = ['week', 'tasks', 'diary', 'lists', 'gym'];
+for (const view of daybookViews) {
+  $(`show-${view}`).addEventListener('click', () => {
+    if (view !== 'diary') resetFoodSelection();
+    for (const name of daybookViews) {
+      $(`${name}-view`).hidden = name !== view;
+      $(`show-${name}`).setAttribute('aria-pressed', String(name === view));
+    }
+    $('current-view-name').textContent = $(`show-${view}`).textContent;
+    setMenu(false);
+    $('menu').focus({preventScroll: true});
+    render();
+  });
+}
+$('calorie-goal-form').addEventListener('submit', event => {
+  event.preventDefault();
+  alertText('diary-error', '');
+  const goal = goalField.value === '' ? null : goalField.valueAsNumber;
+  if (!save({...state, diary: {...currentDiary(), goal}})) return alertText('diary-error', 'Could not save the daily goal.');
+  renderDiary();
+  notify(goal === null ? 'Daily calorie goal cleared.' : 'Daily calorie goal saved.');
+});
+function fillNutrition(entry) {
+  for (const [field] of nutritionFields) foodFields[field].value = entry[field] ?? '';
+}
+function openFood(entry = null) {
+  editingFood = entry;
+  foodDate = entry?.date ?? dateValue(selected);
+  foodForm.reset();
+  foodFields.foodName.value = entry?.name ?? '';
+  foodFields.foodNotes.value = entry?.notes ?? '';
+  foodFields.foodMeal.value = entry?.meal ?? '';
+  foodFields.foodTime.value = entry?.time ?? '';
+  if (entry) fillNutrition(entry);
+  $('food-date').textContent = dateLabel(parseDay(foodDate));
+  $('food-dialog-title').textContent = entry ? 'Edit food' : 'Log food';
+  $('save-food').textContent = entry ? 'Save entry' : 'Log food';
+  $('delete-food').hidden = !entry;
+  $('food-suggestions').hidden = true;
+  alertText('food-error', '');
+  foodDialog.showModal();
+  foodFields.foodName.focus();
+}
+$('new-food').addEventListener('click', () => openFood());
+foodFields.foodName.addEventListener('input', () => {
+  const query = foodFields.foodName.value.trim().toLocaleLowerCase();
+  const list = $('food-suggestions');
+  list.replaceChildren();
+  const seen = new Set();
+  if (query) for (const entry of [...currentDiary().entries].reverse()) {
+    const name = entry.name.toLocaleLowerCase();
+    if (!name.includes(query) || seen.has(name)) continue;
+    seen.add(name);
+    const row = element('li');
+    const button = element('button', '', entry.name);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      foodFields.foodName.value = entry.name;
+      fillNutrition(entry);
+      list.hidden = true;
+      foodFields.foodName.focus();
+    });
+    row.append(button);
+    list.append(row);
+    if (seen.size === 8) break;
+  }
+  list.hidden = !list.childElementCount;
+});
+function saveFoods(entries, message) {
+  if (!save({...state, diary: {...currentDiary(), entries}})) return alertText('food-error', 'Could not save the food log.');
+  foodDialog.close();
+  renderDiary();
+  notify(message);
+}
+function confirmFoodCalories(date, addedCalories, commit) {
+  const total = (calorieUnits(caloriesOn(date)) + addedCalories) / 100;
+  const goal = currentDiary().goal;
+  if (goal !== null && total > goal && addedCalories > 0) {
+    return confirmAction('This will put you over your calorie goal, do you still want to log this?',
+      `This would bring your total to ${calorieFormat.format(total)} kcal for the date.`, 'Log food', commit);
+  }
+  commit();
+}
+foodForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const name = foodFields.foodName.value.trim();
+  if (!name) return alertText('food-error', 'Enter a food or meal name.');
+  const entry = {id: editingFood?.id ?? newId(), name, notes: foodFields.foodNotes.value.trim(),
+    meal: foodFields.foodMeal.value, date: foodDate, time: foodFields.foodTime.value};
+  for (const [field] of nutritionFields) {
+    const input = foodFields[field];
+    entry[field] = input.value === '' ? null : input.valueAsNumber;
+  }
+  const commit = () => {
+    const entries = currentDiary().entries;
+    const next = editingFood ? entries.map(item => item.id === entry.id ? entry : item) : [...entries, entry];
+    saveFoods(next, editingFood ? 'Food entry updated.' : 'Food logged.');
+  };
+  confirmFoodCalories(foodDate, calorieUnits(entry.calories) - calorieUnits(editingFood?.calories), commit);
+});
+$('delete-food').addEventListener('click', () => {
+  const entry = editingFood;
+  confirmAction('Delete this food entry?', entry.name, 'Delete', () =>
+    saveFoods(currentDiary().entries.filter(item => item.id !== entry.id), 'Food entry deleted.'));
+});
+$('select-food').addEventListener('click', () => {
+  if (selectingFood) return resetFoodSelection();
+  selectingFood = true;
+  renderFoodSelection();
+});
+$('save-food-group').addEventListener('click', () => {
+  groupForm.reset();
+  alertText('food-group-error', '');
+  groupDialog.showModal();
+  groupName.focus();
+});
+groupForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const name = groupName.value.trim();
+  if (!name) return alertText('food-group-error', 'Enter a meal name.');
+  const diary = currentDiary();
+  const groups = diary.groups ?? [];
+  if (groups.some(group => group.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+    return alertText('food-group-error', 'A saved meal with this name already exists.');
+  }
+  const items = foodsOn(dateValue(selected)).filter(entry => selectedFoods.has(entry.id))
+    .map(({id, date, time, ...item}) => item);
+  if (!items.length) return alertText('food-group-error', 'Select at least one food to save.');
+  if (!save({...state, diary: {...diary, groups: [...groups, {id: newId(), name, items}]}})) {
+    return alertText('food-group-error', 'Could not save the meal.');
+  }
+  groupDialog.close();
+  resetFoodSelection();
+  $('food-groups').open = true;
+  renderDiary();
+  $('food-groups').querySelector('summary').focus();
+  notify('Meal saved.');
+});
+function logFoodGroup(group) {
+  alertText('diary-error', '');
+  const date = dateValue(selected);
+  const items = group.items.map(item => ({...item, id: newId(), date, time: ''}));
+  const addedCalories = items.reduce((sum, item) => sum + calorieUnits(item.calories), 0);
+  confirmFoodCalories(date, addedCalories, () => {
+    const diary = currentDiary();
+    if (!save({...state, diary: {...diary, entries: [...diary.entries, ...items]}})) {
+      return alertText('diary-error', 'Could not log the saved meal.');
+    }
+    renderDiary();
+    $('food-groups').querySelector('summary').focus();
+    notify(`Logged ${group.name}.`);
+  });
+}
+
+let taskUndo = null;
+let renderedTasks;
+const taskFilter = $('task-filter');
+const taskForm = $('task-form');
+const taskFields = taskForm.elements;
+const taskRow = (event, day) => ({event, day, key: occurrenceKey(event, day)});
+const isCalendarSeries = event => !event.taskCadence && !!event.repeat;
+
+function taskGroups(day, filter) {
+  const start = monday(day);
+  const end = start + 6;
+  const todayRows = [], weekRows = [], otherRows = [], done = [];
+  const included = new Set();
+  const events = state.events.filter(event => event.kind === 'active');
+  function add(event, when, group) {
+    const row = taskRow(event, when);
+    included.add(row.key);
+    (isComplete(event, row.key) ? done : group).push(row);
+  }
+  for (const event of events) {
+    if (filter === 'today' && event.taskCadence === 'weekly') continue;
+    if (isCalendarSeries(event)) {
+      if (!occurrences(event, day, day).next().done) add(event, day, todayRows);
+      continue;
+    }
+    let inScope = false;
+    for (const when of occurrences(event, filter === 'today' ? day : start, filter === 'today' ? day : end)) {
+      add(event, when, when === day && event.taskCadence !== 'weekly' ? todayRows : weekRows);
+      inScope = true;
+    }
+    if (filter !== 'all' || inScope) continue;
+    if (!event.repeat) add(event, event.day, otherRows);
+    else {
+      const next = occurrences(event, end + 1, dayFromParts(9999, 12, 31)).next();
+      if (!next.done) add(event, next.value, otherRows);
+    }
+  }
+  if (filter === 'all') {
+    const byId = new Map(events.map(event => [event.id, event]));
+    for (const check of Object.keys(state.completed)) {
+      const [id, value] = check.split(':');
+      const key = `${id}:${value}`;
+      if (!state.completed[check] || included.has(key)) continue;
+      const event = byId.get(id);
+      const when = Number(value);
+      if (event && !isCalendarSeries(event) && Number.isSafeInteger(when) && isComplete(event, key)
+        && !occurrences(event, when, when).next().done) {
+        done.push(taskRow(event, when));
+        included.add(key);
+      }
+    }
+  }
+  const byDate = (a, b) => a.day - b.day || (a.event.start ?? -1) - (b.event.start ?? -1);
+  return [
+    ["Today's Tasks", todayRows.sort(byDate)],
+    ...(filter !== 'today' ? [["This week's tasks", weekRows.sort(byDate)]] : []),
+    ...(filter === 'all' ? [['Other tasks', otherRows.sort(byDate)]] : []),
+    ['Completed tasks', done.sort((a, b) => b.day - a.day)]
+  ];
+}
+function openTodayTasks(day) {
+  return state.events.filter(event => event.kind === 'active' && event.taskCadence !== 'weekly'
+    && !isComplete(event, occurrenceKey(event, day)) && !occurrences(event, day, day).next().done);
+}
+function renderTasks(day) {
+  const filter = taskFilter.value;
+  $('new-task').disabled = storageLocked;
+  const canUndo = taskUndo?.day === day && taskUndo.keys.size > 0;
+  $('undo-complete').hidden = !canUndo;
+  $('undo-complete').disabled = storageLocked;
+  if (renderedTasks?.state === state && renderedTasks.day === day && renderedTasks.filter === filter) return;
+  renderedTasks = {state, day, filter};
+  $('tasks-date').textContent = dateLabel(day);
+  $('complete-today').disabled = storageLocked || openTodayTasks(day).length === 0;
+  const groups = $('task-groups');
+  const focusedKey = document.activeElement?.dataset.occurrence;
+  groups.replaceChildren();
+  for (const [heading, rows] of taskGroups(day, filter)) {
+    groups.append(element('h2', 'group-title', heading));
+    if (!rows.length) {
+      groups.append(element('p', 'help', 'No tasks here.'));
+      continue;
+    }
+    const list = element('ul', 'task-list');
+    for (const {event, day: when, key} of rows) {
+      const complete = isComplete(event, key);
+      const tracksSteps = taskSteps(event).length > 0;
+      const row = element('li', `task-list-item${complete ? ' done' : ''}${event.timeSensitive ? ' time-sensitive' : ''}${tracksSteps && complete ? ' multi-done' : ''}`);
+      const label = element('label', 'task-check');
+      const check = element('input');
+      check.type = 'checkbox';
+      check.checked = complete;
+      check.disabled = storageLocked;
+      check.dataset.occurrence = key;
+      const date = `${dateLabel(when)}, ${parts(when)[0]}`;
+      const timing = event.taskCadence === 'weekly' ? `Anytime · Week of ${date}` : date;
+      check.setAttribute('aria-label', `${event.title}, ${timing}`);
+      check.addEventListener('change', () => {
+        const completed = {...state.completed};
+        if (check.checked) completed[key] = true;
+        else delete completed[key];
+        if (!save({...state, completed})) {
+          check.checked = complete;
+          return alertText('tasks-error', 'Could not update the task.');
+        }
+        taskUndo?.keys.delete(key);
+        alertText('tasks-error', '');
+        render();
+      });
+      label.append(check);
+      const info = element('div', 'diary-entry-info');
+      info.append(element('strong', '', event.title), element('small', '', event.start === null ? timing : `${timing} · ${timeLabel(event.start)}`));
+      if (event.multi) info.append(renderMulti(event, key));
+      if (!tracksSteps) row.append(label);
+      row.append(info);
+      if (event.taskCadence) {
+        const remove = element('button', 'text-button', 'Delete');
+        remove.disabled = storageLocked;
+        remove.setAttribute('aria-label', `Delete task: ${event.title}`);
+        remove.addEventListener('click', () => confirmAction(event.repeat ? 'Delete this task series?' : 'Delete this task?',
+          event.repeat ? 'All occurrences of this repeating task will be removed.' : event.title, 'Delete', () => {
+            if (!removeEvents(item => item.id === event.id)) return alertText('tasks-error', 'Could not delete the task.');
+            render();
+          }));
+        row.append(remove);
+      }
+      list.append(row);
+    }
+    groups.append(list);
+  }
+  if (focusedKey && !document.activeElement?.dataset.occurrence) {
+    groups.querySelector(`[data-occurrence="${CSS.escape(focusedKey)}"]`)?.focus({preventScroll: true});
+  }
+}
+taskFilter.addEventListener('change', render);
+function syncTaskCadence() {
+  const specific = taskFields.cadence.value === 'date';
+  $('task-due').hidden = !specific;
+  taskFields.date.required = specific;
+  $('task-cadence-help').hidden = specific;
+  $('task-cadence-help').textContent = taskFields.cadence.value === 'weekly'
+    ? 'One task per week, due anytime Monday through Sunday.' : 'Starts today and repeats every day.';
+}
+taskFields.cadence.addEventListener('change', syncTaskCadence);
+$('new-task').addEventListener('click', () => {
+  taskForm.reset();
+  taskMulti.open();
+  taskFields.date.value = dateValue(today());
+  alertText('task-form-error', '');
+  syncTaskCadence();
+  $('task-dialog').showModal();
+  taskFields.title.focus();
+});
+taskForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const title = taskFields.title.value.trim();
+  const taskCadence = taskFields.cadence.value;
+  const day = taskCadence === 'date' ? parseDay(taskFields.date.value) : taskCadence === 'weekly' ? monday(today()) : today();
+  if (!title || !Number.isFinite(day)) return alertText('task-form-error', 'Enter a task name and valid date.');
+  const repeat = taskCadence === 'date' ? null : taskCadence === 'weekly' ? {frequency: 'weekly', days: [1]} : {frequency: 'daily'};
+  const item = {id: newId(), title, day, start: null, end: null, category: '', kind: 'active', taskCadence, repeat};
+  try { item.multi = taskMulti.read(item); }
+  catch (problem) { return alertText('task-form-error', problem.message); }
+  if (!save({...state, events: [...state.events, item], multiPresets: taskMulti.presets(item)})) return alertText('task-form-error', 'Could not save the task.');
+  if (taskCadence === 'weekly' && taskFilter.value === 'today') taskFilter.value = 'week';
+  if (taskCadence === 'date' && (monday(day) !== monday(today()) || (taskFilter.value === 'today' && day !== today()))) taskFilter.value = 'all';
+  $('task-dialog').close();
+  render();
+  notify('Task added.');
+});
+$('complete-today').addEventListener('click', () => {
+  const day = today();
+  const keys = new Set(openTodayTasks(day).flatMap(event => completionKeys(event, occurrenceKey(event, day)))
+    .filter(key => !state.completed[key]));
+  if (!keys.size) return;
+  const completed = {...state.completed};
+  for (const key of keys) completed[key] = true;
+  if (!save({...state, completed})) return alertText('tasks-error', 'Could not complete today’s tasks.');
+  taskUndo = {day, keys: new Set([...(taskUndo?.day === day ? taskUndo.keys : []), ...keys])};
+  alertText('tasks-error', '');
+  render();
+  $('undo-complete').focus();
+  notify('Today’s tasks completed.');
+});
+$('undo-complete').addEventListener('click', () => {
+  if (taskUndo?.day !== today()) return;
+  const completed = {...state.completed};
+  for (const key of taskUndo.keys) delete completed[key];
+  if (!save({...state, completed})) return alertText('tasks-error', 'Could not undo completion.');
+  taskUndo = null;
+  alertText('tasks-error', '');
+  render();
+  $('complete-today').focus();
+  notify('Bulk completion undone.');
+});
+
+const hasAlarms = event => event.alarmMinutes != null || event.multi?.steps.some(step => step.alarmMinutes != null);
+function validMulti(event) {
+  const multi = event.multi;
+  if (!multi || !['ordered', 'timed', 'plain'].includes(multi.mode) || !Array.isArray(multi.steps)
+    || !multi.steps.length || multi.steps.length > 50) return false;
+  const ids = new Set();
+  return multi.steps.every(step => {
+    if (!step || typeof step.id !== 'string' || !/^[a-z0-9-]+$/i.test(step.id) || ids.has(step.id)
+      || typeof step.title !== 'string' || !step.title.trim() || step.title.length > 160
+      || !['active', 'passive'].includes(step.kind)) return false;
+    ids.add(step.id);
+    return multi.mode === 'timed'
+      ? Number.isInteger(event.start) && Number.isInteger(step.start) && step.start >= event.start
+        && step.start <= Math.min(event.end ?? 1439, event.start + 1439)
+        && (step.alarmMinutes === undefined || [0, 5, 10, 15, 30, 60].includes(step.alarmMinutes))
+      : step.start == null && step.alarmMinutes === undefined;
+  });
+}
+function createMultiEditor(id, allowTime, applyPreset) {
+  const root = $('multi-editor-template').content.firstElementChild.cloneNode(true);
+  $(id).append(root);
+  const find = selector => root.querySelector(selector);
+  const enabled = find('.multi-enabled'), mode = find('.multi-mode'), options = find('.multi-options');
+  const presets = find('.multi-presets'), rows = find('.step-editors'), remember = find('.multi-remember');
+  if (!allowTime) mode.querySelector('[value="timed"]').remove();
+  function sync() {
+    options.hidden = !enabled.checked;
+    const timed = enabled.checked && mode.value === 'timed';
+    for (const row of rows.children) {
+      row.querySelector('.step-title').disabled = !enabled.checked;
+      row.querySelector('.step-time').disabled = !timed;
+      row.querySelector('.step-timing').hidden = !timed;
+    }
+  }
+  function addStep(step) {
+    const row = element('fieldset', 'step-editor');
+    row.dataset.stepId = step?.id ?? newId();
+    row.innerHTML = `<legend>Step</legend><div class="fields">
+      <label class="full">Step name<input class="step-title" maxlength="160" required></label>
+      <label class="full">Step type<select class="step-kind" aria-label="Step type"><option value="active">Task</option><option value="passive">Event</option></select></label>
+      <div class="full fields step-timing"><label>Step time<input type="time" class="step-time" required></label>
+      <label class="step-alarm-label">Step alarm<select class="step-alarm" aria-label="Step alarm"><option value="">No alarm</option><option value="0">At step time</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option></select></label></div>
+      <div class="full"><button type="button" class="text-button step-remove">Remove step</button></div></div>`;
+    row.querySelector('.step-title').value = step?.title ?? '';
+    row.querySelector('.step-kind').value = step?.kind ?? 'active';
+    row.querySelector('.step-time').value = step?.start == null ? '' : timeValue(step.start % 1440);
+    row.querySelector('.step-alarm').value = step?.alarmMinutes ?? '';
+    row.querySelector('.step-alarm-label').hidden = !androidApp && step?.alarmMinutes == null;
+    row.querySelector('.step-remove').addEventListener('click', () => row.remove());
+    rows.append(row);
+    sync();
+    return row.querySelector('.step-title');
+  }
+  function fill(multi) {
+    enabled.checked = !!multi;
+    mode.value = multi?.mode ?? 'ordered';
+    rows.replaceChildren();
+    for (const step of multi?.steps ?? []) addStep(step);
+    remember.checked = false;
+    sync();
+  }
+  enabled.addEventListener('change', () => {
+    if (enabled.checked && !rows.childElementCount) addStep();
+    sync();
+  });
+  mode.addEventListener('change', sync);
+  find('.multi-add').addEventListener('click', () => {
+    if (rows.childElementCount >= 50) return notify('A Multi-Task can have up to 50 steps.');
+    addStep().focus();
+  });
+  presets.addEventListener('change', () => {
+    const preset = state.multiPresets?.find(item => item.id === presets.value);
+    if (!preset) return;
+    applyPreset(preset);
+    fill(copyMulti(preset.multi));
+  });
+  return {
+    open(multi) {
+      presets.replaceChildren(new Option('Choose a saved setup', ''));
+      for (const preset of state.multiPresets ?? []) if (allowTime || preset.multi.mode !== 'timed') {
+        presets.add(new Option(preset.title, preset.id));
+      }
+      presets.disabled = presets.options.length === 1;
+      fill(multi);
+    },
+    read(event) {
+      if (!enabled.checked) return undefined;
+      const timed = mode.value === 'timed';
+      const steps = [...rows.children].map(row => {
+        const step = {id: row.dataset.stepId, title: row.querySelector('.step-title').value.trim(), kind: row.querySelector('.step-kind').value};
+        if (timed) {
+          const start = parseTime(row.querySelector('.step-time').value);
+          step.start = start < event.start && (event.end ?? 0) >= 1440 ? start + 1440 : start;
+          const alarm = row.querySelector('.step-alarm').value;
+          if (alarm !== '') step.alarmMinutes = Number(alarm);
+        }
+        return step;
+      });
+      const multi = {mode: mode.value, steps};
+      if (!validMulti({...event, multi})) {
+        throw new Error('Add at least one named step. Timed steps need a parent start time and must fall within its timeframe.');
+      }
+      return multi;
+    },
+    presets(event) {
+      if (!event.multi || !remember.checked) return state.multiPresets;
+      const {title, kind, start, end, alarmMinutes, alarmSound, multi, description, timeSensitive, category, additionalCategories} = event;
+      const saved = state.multiPresets ?? [];
+      const existing = saved.find(item => item.title === title && (item.start === null) === (start === null));
+      return [...saved.filter(item => item !== existing), {id: existing?.id ?? newId(), title, kind, start, end,
+        alarmMinutes, alarmSound, multi, description, timeSensitive, category, additionalCategories}];
+    }
+  };
+}
+const eventMulti = createMultiEditor('event-multi-editor', true, preset => {
+  fields.title.value = preset.title;
+  fields.kind.value = preset.kind;
+  fields.description.value = preset.description ?? '';
+  fields.timeSensitive.checked = preset.timeSensitive === true;
+  const assigned = eventCategories(preset);
+  categoryOptions.replaceChildren();
+  for (const value of new Set([...categories, ...assigned])) addCategoryOption(value, assigned.includes(value));
+  syncCategories(preset.category);
+  fields.allDay.checked = preset.start === null;
+  $('all-day-field').hidden = preset.start !== null && !editing?.importKey;
+  fields.start.value = preset.start === null ? '' : timeValue(preset.start);
+  fields.end.value = preset.end === null || preset.start === null ? '' : timeValue(preset.end % 1440);
+  fields.endDay.value = preset.end >= 1440 ? dateValue(parseDay(fields.day.value) + Math.floor(preset.end / 1440)) : '';
+  $('end-date-field').hidden = !fields.endDay.value && !editing?.importKey;
+  fields.alarm.value = preset.alarmMinutes ?? '';
+  fields.alarmSound.value = preset.alarmSound ?? '';
+  syncFields();
+});
+const taskMulti = createMultiEditor('task-multi-editor', false, preset => { taskFields.title.value = preset.title; });
+function copyMulti(multi) {
+  return multi && {...multi, steps: multi.steps.map(step => ({...step, id: newId()}))};
+}
+
+function validateExtras(schedule) {
+  const {lists, gym, diary} = schedule;
+  const text = (value, limit, allowEmpty = false) => typeof value === 'string' && value.length <= limit && (allowEmpty || !!value.trim());
+  const collection = (items, valid) => Array.isArray(items) && items.every(item => item && text(item.id, 100) && valid(item))
+    && new Set(items.map(item => item.id)).size === items.length;
+  const metric = (value, min, max, whole = false) => value === null || (Number.isFinite(value) && value >= min
+    && value <= max && (!whole || Number.isInteger(value)));
+  const exercise = item => item && text(item.title, 100) && text(item.notes, 500, true)
+    && metric(item.sets, 1, 10000, true) && metric(item.reps, 1, 10000, true) && metric(item.weight, 0, 10000)
+    && metric(item.minutes, 0.1, 1440) && metric(item.steps, 1, 1000000, true) && metric(item.distance, 0.01, 10000);
+  const validRange = range => range && Number.isInteger(range.min) && Number.isInteger(range.max)
+    && range.min >= 1 && range.min < range.max && range.max <= 10000;
+  if (lists !== undefined && !collection(lists, list => text(list.title, 100) && typeof list.pinned === 'boolean'
+    && ['check', 'number', 'bullet'].includes(list.style) && Array.isArray(list.sections)
+    && list.sections.length && list.sections.every(section => section && text(section.title, 100, true)
+      && Array.isArray(section.items) && section.items.every(item => item && text(item.text, 1000) && typeof item.done === 'boolean')))) {
+    throw new Error('Invalid Lists data.');
+  }
+  if (gym !== undefined && (!gym || !collection(gym.entries, item => exercise(item)
+    && item.repRange === undefined && typeof item.date === 'string' && Number.isFinite(parseDay(item.date))
+    && (item.extraId === undefined || (text(item.extraId, 100) && item.routineId === undefined))
+    && ((item.routineId === undefined && item.exerciseId === undefined)
+      || (text(item.routineId, 100) && text(item.exerciseId, 100))))
+    || !collection(gym.routines, item => text(item.title, 100) && Array.isArray(item.exercises)
+      && (item.alternative === undefined || typeof item.alternative === 'boolean')
+      && item.exercises.length && item.exercises.every(entry => exercise(entry)
+        && (entry.repRange === undefined || (entry.reps === null && validRange(entry.repRange))))
+      && (item.weekdays === undefined || (Array.isArray(item.weekdays)
+        && item.weekdays.every(day => Number.isInteger(day) && day >= 0 && day <= 6)))
+      && (item.extraDates === undefined || (Array.isArray(item.extraDates)
+        && item.extraDates.every(date => typeof date === 'string' && Number.isFinite(parseDay(date)))))
+      && ((!item.weekdays?.length && !item.extraDates?.length && item.exercises.every(entry => entry.id === undefined))
+        || collection(item.exercises, exercise))))) {
+    throw new Error('Invalid Gym Progress data.');
+  }
+  const validGymDate = date => typeof date === 'string' && Number.isFinite(parseDay(date));
+  if ((gym?.extras !== undefined && !collection(gym.extras, item => exercise(item)
+    && ['before', 'after'].includes(item.placement) && (item.date === null || validGymDate(item.date))))
+    || (gym?.swaps !== undefined && (!Array.isArray(gym.swaps) || !gym.swaps.every(item => item
+      && text(item.from, 100) && text(item.to, 100) && item.from !== item.to && validGymDate(item.date))
+      || new Set(gym.swaps.map(item => JSON.stringify([item.date, item.from]))).size !== gym.swaps.length))) {
+    throw new Error('Invalid gym plans.');
+  }
+  if (diary?.macroGoals !== undefined && (!diary.macroGoals || !['protein', 'fat', 'carbs'].every(field =>
+    Number.isInteger(diary.macroGoals[field]) && diary.macroGoals[field] >= 0 && diary.macroGoals[field] <= 99999))) {
+    throw new Error('Invalid macro goals.');
+  }
+}
+
+
+const themeToggle = $('toggle-theme');
+function syncThemeToggle(){const dark=document.documentElement.dataset.theme==='dark';themeToggle.textContent=dark?'Light mode':'Dark mode';themeToggle.setAttribute('aria-pressed',String(dark));document.querySelector('meta[name="theme-color"]').content=dark?'#0f1713':'#f6f7f3';}
+themeToggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('daybook-theme',dark?'dark':'light');}catch(e){}syncThemeToggle();});
+syncThemeToggle();
+
+const macroForm = $('macro-form');
+let macroResult;
+function resetMacroResult() {
+  macroResult = null;
+  $('macro-result').textContent = '';
+  $('use-macros').disabled = true;
+}
+$('open-macro').addEventListener('click', () => {
+  macroForm.reset();
+  resetMacroResult();
+  $('macro-dialog').showModal();
+});
+macroForm.addEventListener('input', resetMacroResult);
+macroForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const inputs = new FormData(macroForm);
+  const number = key => Number(inputs.get(key));
+  const heightCm = (number('heightFeet') * 12 + number('heightInches')) * 2.54;
+  const weightKg = number('weight') * 0.45359237;
+  const resting = 10 * weightKg + 6.25 * heightCm - 5 * number('age') + number('profile');
+  const goal = Math.round(resting * number('activity') * number('adjustment'));
+  if (!Number.isFinite(goal) || goal < 1200 || goal > 99999) {
+    resetMacroResult();
+    $('macro-result').textContent = 'This estimate is outside the supported range. You can enter a calorie goal manually.';
+    return;
+  }
+  const [protein, fat, carbs] = inputs.get('split').split(',').map(Number);
+  const macroGoals = {
+    protein: Math.round(goal * protein / 400), fat: Math.round(goal * fat / 900), carbs: Math.round(goal * carbs / 400)
+  };
+  macroResult = {goal, macroGoals};
+  $('macro-result').textContent = `${goal} kcal · ${macroGoals.protein} g protein · ${macroGoals.fat} g fat · ${macroGoals.carbs} g carbs per day`;
+  $('use-macros').disabled = false;
+});
+$('use-macros').addEventListener('click', () => {
+  if (!macroResult) return;
+  if (!save({...state, diary: {...currentDiary(), ...macroResult}})) {
+    $('macro-result').textContent = 'Could not save the daily goals.';
+    return;
+  }
+  $('macro-dialog').close();
+  renderDiary();
+  notify('Daily goals updated.');
+});
+
+function workspaceButton(label, action) {
+  const button = element('button', 'button', label);
+  button.type = 'button';
+  button.disabled = storageLocked;
+  button.addEventListener('click', action);
+  return button;
+}
+const listForm = $('list-form');
+let editedList;
+let renderedLists;
+const openLists = new Set();
+function addListSection(section = {title: '', items: []}) {
+  const row = element('fieldset', 'workspace-card fields');
+  row.append(element('legend', '', 'Section'));
+  const heading = element('label', 'full', 'Heading (optional)');
+  const title = element('input');
+  title.className = 'list-section-title';
+  title.maxLength = 100;
+  title.value = section.title;
+  heading.append(title);
+  const body = element('label', 'full', 'List items');
+  const items = element('textarea');
+  items.className = 'list-section-items';
+  items.rows = 3;
+  items.value = section.items.map(item => item.text).join('\n');
+  body.append(items);
+  row.previousItems = section.items;
+  row.append(heading, body, workspaceButton('Remove section', () => row.remove()));
+  $('list-sections').append(row);
+}
+function editList(list) {
+  editedList = list;
+  listForm.reset();
+  listForm.elements.title.value = list?.title ?? '';
+  listForm.elements.style.value = list?.style ?? 'check';
+  $('list-title').textContent = list ? 'Edit list' : 'New list';
+  $('list-sections').replaceChildren();
+  for (const section of list?.sections ?? [undefined]) addListSection(section);
+  alertText('list-form-error', '');
+  $('list-dialog').showModal();
+}
+function saveLists(lists, errorId = 'lists-error') {
+  if (!save({...state, lists})) {
+    alertText(errorId, 'Could not save lists.');
+    return false;
+  }
+  alertText('lists-error', '');
+  renderLists();
+  return true;
+}
+function renderLists() {
+  if (renderedLists === state) return;
+  renderedLists = state;
+  $('new-list').disabled = storageLocked;
+  const container = $('custom-lists');
+  const drafts = new Map([...container.querySelectorAll('.list-quick-add input')].map(input => [input.dataset.quickAdd, input.value]));
+  const focusKey = container.contains(document.activeElement) ? document.activeElement.dataset.listFocus : undefined;
+  container.replaceChildren();
+  const lists = state.lists ?? [];
+  if (!lists.length) container.append(element('p', 'workspace-empty', 'No lists yet.'));
+  for (const list of [...lists].sort((a, b) => Number(b.pinned) - Number(a.pinned))) {
+    const card = element('details', 'workspace-card list-card');
+    const summary = element('summary');
+    const count = list.sections.reduce((total, section) => total + section.items.length, 0);
+    summary.append(list.title, element('small', '', `${list.pinned ? 'Pinned · ' : ''}${count} ${count === 1 ? 'item' : 'items'}`));
+    summary.dataset.listFocus = `${list.id}:summary`;
+    card.append(summary);
+    card.open = openLists.has(list.id);
+    card.addEventListener('toggle', () => {
+      if (!card.isConnected) return;
+      if (card.open) openLists.add(list.id);
+      else openLists.delete(list.id);
+    });
+    const controls = element('div', 'workspace-toggles');
+    controls.append(workspaceButton(list.pinned ? 'Unpin' : 'Pin', () =>
+      saveLists(lists.map(item => item.id === list.id ? {...item, pinned: !item.pinned} : item))),
+      workspaceButton('Edit list', () => editList(list)), workspaceButton('Delete list', () =>
+        confirmAction('Delete this list?', list.title, 'Delete', () => saveLists(lists.filter(item => item.id !== list.id)))));
+    card.append(controls);
+    list.sections.forEach((section, sectionIndex) => {
+      if (section.title) card.append(element('h4', '', section.title));
+      const rows = element(list.style === 'number' ? 'ol' : 'ul');
+      if (list.style === 'check') rows.style.cssText = 'list-style:none;padding-inline-start:0';
+      section.items.forEach((item, index) => {
+        const row = element('li');
+        if (list.style !== 'check') row.textContent = item.text;
+        else {
+          const check = element('input');
+          check.type = 'checkbox';
+          check.dataset.listFocus = `${list.id}:${sectionIndex}:check:${index}`;
+          check.checked = item.done;
+          check.disabled = storageLocked;
+          const label = element('label');
+          label.append(check, item.text);
+          row.append(label);
+          check.addEventListener('change', () => {
+            const sections = list.sections.map((part, i) => i === sectionIndex
+              ? {...part, items: part.items.map((value, j) => j === index ? {...value, done: check.checked} : value)} : part);
+            if (!saveLists(lists.map(value => value.id === list.id ? {...value, sections} : value))) check.checked = item.done;
+          });
+        }
+        rows.append(row);
+      });
+      card.append(rows);
+      const quick = element('form', 'list-quick-add');
+      const input = element('input');
+      const quickKey = `${list.id}:${sectionIndex}`;
+      input.dataset.quickAdd = quickKey;
+      input.dataset.listFocus = quickKey;
+      input.value = drafts.get(quickKey) ?? '';
+      input.placeholder = 'Add an item';
+      input.setAttribute('aria-label', `New item for ${list.title}${section.title ? `: ${section.title}` : list.sections.length > 1 ? `: section ${sectionIndex + 1}` : ''}`);
+      input.maxLength = 1000;
+      input.required = true;
+      input.disabled = storageLocked;
+      const add = element('button', 'button', 'Add item');
+      add.disabled = storageLocked;
+      quick.append(input, add);
+      quick.addEventListener('submit', event => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) return alertText('lists-error', 'Enter an item to add.');
+        const sections = list.sections.map((part, i) => i === sectionIndex
+          ? {...part, items: [...part.items, {text, done: false}]} : part);
+        input.value = '';
+        openLists.add(list.id);
+        if (!saveLists(lists.map(item => item.id === list.id ? {...item, sections} : item))) {
+          input.value = text;
+          input.focus();
+        } else container.querySelector(`[data-quick-add="${CSS.escape(quickKey)}"]`)?.focus();
+      });
+      card.append(quick);
+    });
+    container.append(card);
+  }
+  if (focusKey) container.querySelector(`[data-list-focus="${CSS.escape(focusKey)}"]`)?.focus({preventScroll: true});
+}
+$('new-list').addEventListener('click', () => editList());
+$('add-list-section').addEventListener('click', () => addListSection());
+listForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const title = listForm.elements.title.value.trim();
+  const sections = [...$('list-sections').children].map(row => {
+    const previous = [...row.previousItems];
+    return {title: row.querySelector('.list-section-title').value.trim(),
+      items: row.querySelector('.list-section-items').value.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(text => {
+        const match = previous.findIndex(item => item.text === text);
+        return {text, done: match < 0 ? false : previous.splice(match, 1)[0].done};
+      })};
+  }).filter(section => section.title || section.items.length);
+  if (!title || sections.some(section => section.items.some(item => item.text.length > 1000))) {
+    return alertText('list-form-error', 'Enter a list name and keep items to 1,000 characters.');
+  }
+  if (!sections.length) sections.push({title: '', items: []});
+  const item = {id: editedList?.id ?? newId(), pinned: editedList?.pinned ?? false,
+    title, style: listForm.elements.style.value, sections};
+  const lists = state.lists ?? [];
+  if (!editedList) openLists.add(item.id);
+  if (saveLists(editedList ? lists.map(list => list.id === item.id ? item : list) : [...lists, item], 'list-form-error')) {
+    $('list-dialog').close();
+  }
+});
+
+const emptyGym = {entries: [], routines: []};
+const gymForm = $('gym-form');
+const routineForm = $('routine-form');
+const gymExtraForm = $('gym-extra-form');
+const gymSwapForm = $('gym-swap-form');
+const gymMetrics = ['sets', 'reps', 'weight', 'minutes'];
+const kgPerPound = 0.45359237;
+const kmPerMile = 1.609344;
+const weightInputValue = kg => kg == null ? '' : String(Math.round(kg / kgPerPound * 100) / 100);
+const gymExerciseFields = $('gym-exercise-fields');
+$('gym-workout-fields').append(gymExerciseFields.content.cloneNode(true));
+const gymData = () => state.gym ?? emptyGym;
+function renderStepTracker(date) {
+  const toggle = $('step-tracker-toggle');
+  if (!androidApp?.stepTrackerStatus) {
+    $('step-tracker-status').textContent = 'Automatic step tracking is available in the Android app.';
+    return;
+  }
+  const status = androidApp.stepTrackerStatus();
+  const running = status === 'running';
+  $('step-tracker-count').textContent = `${calorieFormat.format(androidApp.stepsForDate(date))} tracked steps · ${dateLabel(parseDay(date))}`;
+  $('step-tracker-status').textContent = status === 'unsupported' ? 'This phone does not expose a step counter.'
+    : status === 'error' ? 'Step tracking could not start. Check permissions and try again.'
+    : running ? 'Tracking in the background on this phone.' : status === 'starting' ? 'Starting step tracking…' : 'Tracking is off.';
+  toggle.hidden = status === 'unsupported';
+  toggle.disabled = status === 'starting';
+  toggle.textContent = running ? 'Stop tracking' : 'Start tracking';
+}
+$('step-tracker-toggle').addEventListener('click', () => {
+  androidApp.toggleStepTracker();
+});
+if (androidApp?.stepTrackerStatus) setInterval(() => {
+  if (!document.hidden && !$('gym-view').hidden) renderStepTracker(dateValue(selected));
+}, 2000);
+const exerciseName = title => title.toLocaleLowerCase();
+const exerciseReps = item => item.reps == null ? 0 : item.reps * (item.sets ?? 1);
+let renderedGym;
+let gymDate;
+let editedExercise;
+let workoutDraft;
+let editingRoutine;
+let editingGymExtra;
+let gymExtraDate;
+let gymSwap;
+for (const day of [1, 2, 3, 4, 5, 6, 0]) {
+  const label = element('label');
+  const check = element('input');
+  check.type = 'checkbox';
+  check.name = 'routineDay';
+  check.value = day;
+  label.append(check, weekdays[day]);
+  $('routine-days').append(label);
+}
+function exerciseSummary(item) {
+  const parts = [];
+  if (item.sets != null) parts.push(`${item.sets} sets`);
+  if (item.reps != null) parts.push(`${item.reps} reps${item.sets == null ? '' : ' per set'} (${exerciseReps(item)} total)`);
+  if (item.repRange) parts.push(`${item.repRange.min}\u2013${item.repRange.max} target reps per set`);
+  for (const [field, unit, divisor] of [['weight', 'lb', kgPerPound], ['minutes', 'min', 1], ['steps', 'steps', 1], ['distance', 'mi', kmPerMile]]) {
+    if (item[field] != null) parts.push(`${calorieFormat.format(item[field] / divisor)} ${unit}`);
+  }
+  return parts.join(' · ');
+}
+function readExercise(root, previous) {
+  const value = name => root.querySelector(`[name="${name}"]`);
+  const entry = {title: value('title').value.trim(), notes: value('notes').value.trim(),
+    steps: previous?.steps ?? null, distance: previous?.distance ?? null};
+  for (const field of gymMetrics) {
+    const input = value(field);
+    if (field === 'reps' && input.type === 'text') {
+      const text = input.value.trim();
+      entry.reps = null;
+      if (!text) continue;
+      const match = /^(\d{1,5})(?:\s*[-\u2013]\s*(\d{1,5}))?$/.exec(text);
+      const low = Number(match?.[1]), high = match?.[2] === undefined ? low : Number(match[2]);
+      if (!match || low < 1 || high < low || high > 10000) {
+        throw new Error('Enter reps per set as a number or an increasing range, such as 10-12 (1 to 10,000).');
+      }
+      if (low === high) entry.reps = low;
+      else entry.repRange = {min: low, max: high};
+      continue;
+    }
+    entry[field] = input.value === '' ? null : input.valueAsNumber;
+  }
+  entry.weight = entry.weight === null ? null : value('weight').value === weightInputValue(previous?.weight)
+    ? previous.weight : Math.min(10000, entry.weight * kgPerPound);
+  return entry;
+}
+function addRoutineExercise(item) {
+  const fields = element('fieldset', 'workspace-card');
+  fields.dataset.exerciseId = item?.id ?? newId();
+  fields.previousExercise = item;
+  fields.append(element('legend', '', 'Routine exercise'), gymExerciseFields.content.cloneNode(true),
+    workspaceButton('Remove exercise', () => fields.remove()));
+  const reps = fields.querySelector('[name="reps"]');
+  reps.type = 'text';
+  reps.inputMode = 'text';
+  reps.maxLength = 20;
+  reps.placeholder = 'e.g. 10 or 10-12';
+  if (item) for (const name of ['title', 'notes', ...gymMetrics]) {
+    fields.querySelector(`[name="${name}"]`).value = name === 'weight' ? weightInputValue(item.weight) : item[name] ?? '';
+  }
+  if (item?.repRange) reps.value = `${item.repRange.min}-${item.repRange.max}`;
+  $('routine-exercises').append(fields);
+}
+function openRoutine(routine, entries = []) {
+  editingRoutine = routine;
+  routineForm.reset();
+  $('routine-title').textContent = routine ? 'Edit routine' : 'New routine';
+  routineForm.elements.routineTitle.value = routine?.title ?? '';
+  routineForm.elements.alternative.checked = routine?.alternative ?? false;
+  syncRoutineDays();
+  $('routine-exercises').replaceChildren();
+  for (const check of $('routine-days').querySelectorAll('input')) check.checked = routine?.weekdays?.includes(Number(check.value)) ?? false;
+  for (const item of routine?.exercises ?? (entries.length ? entries : [undefined])) addRoutineExercise(item);
+  alertText('routine-error', '');
+  $('routine-dialog').showModal();
+}
+function routineScheduled(routine, date) {
+  return !routine.alternative && (routine.weekdays?.includes(weekday(parseDay(date))) || routine.extraDates?.includes(date));
+}
+function syncRoutineDays() {
+  const alternative = routineForm.elements.alternative.checked;
+  $('routine-weekdays').disabled = alternative;
+  $('routine-weekdays').hidden = alternative;
+}
+routineForm.elements.alternative.addEventListener('change', syncRoutineDays);
+function renderGymPlan(gym, date, entries) {
+  const plan = $('gym-plan');
+  plan.replaceChildren();
+  const routines = gym.routines.filter(routine => routineScheduled(routine, date));
+  const extras = (gym.extras ?? []).filter(item => item.date === date || (item.date === null && routines.length));
+  function addExtras(placement, title) {
+    const items = extras.filter(item => item.placement === placement);
+    if (!items.length) return;
+    const card = element('article', 'workspace-card');
+    card.append(element('h3', '', title));
+    for (const {id, date: scheduledDate, placement: position, ...exercise} of items) {
+      card.append(gymPlanRow(exercise, {date, extraId: id}, entries, exercise.title));
+    }
+    plan.append(card);
+  }
+  addExtras('before', 'Before the routine');
+  if (!routines.length && !extras.length) plan.append(element('p', 'workspace-empty', 'No workouts planned for this date.'));
+  for (const original of routines) {
+    const swap = gym.swaps?.find(item => item.date === date && item.from === original.id);
+    const routine = gym.routines.find(item => item.id === swap?.to && item.alternative) ?? original;
+    const card = element('article', 'workspace-card');
+    card.append(element('h3', '', routine.title));
+    if (routine !== original) {
+      card.append(element('p', 'muted', `Alternative for ${original.title}`),
+        workspaceButton('Restore original for this date', () => changeRoutineSwap(date, original.id)));
+    } else if (gym.routines.some(item => item.alternative)) {
+      card.append(workspaceButton('Swap routine', () => openGymSwap(original, date)));
+    }
+    for (const exercise of routine.exercises) {
+      card.append(gymPlanRow(exercise, {date, routineId: routine.id, exerciseId: exercise.id}, entries, `${routine.title}: ${exercise.title}`));
+    }
+    plan.append(card);
+  }
+  addExtras('after', 'After the routine');
+}
+function gymPlanRow(exercise, link, entries, label) {
+  const logged = entries.find(entry => link.extraId ? entry.extraId === link.extraId
+    : entry.routineId === link.routineId && entry.exerciseId === link.exerciseId);
+  const row = element('label', 'gym-plan-row');
+  const check = element('input');
+  check.type = 'checkbox';
+  check.checked = !!logged;
+  check.disabled = storageLocked;
+  const text = element('span', '', exercise.title);
+  const detail = exerciseSummary(logged ?? exercise);
+  if (detail) text.append(element('small', '', detail));
+  if ((logged ?? exercise).notes) text.append(element('small', '', (logged ?? exercise).notes));
+  check.setAttribute('aria-label', label);
+  check.addEventListener('change', () => {
+    const current = gymData();
+    if (check.checked) {
+      const draft = {...exercise, ...link, id: undefined};
+      if (exercise.repRange) {
+        check.checked = false;
+        editWorkout(draft);
+        return;
+      }
+      const entry = {...draft, id: newId()};
+      if (!saveGym({...current, entries: [...current.entries, entry]})) check.checked = false;
+    } else if (logged) {
+      check.checked = true;
+      confirmAction('Uncheck this exercise?', 'This removes the workout log for this date and adjusts lifetime totals.',
+        'Uncheck and remove log', () => saveGym({...current, entries: current.entries.filter(item => item.id !== logged.id)}));
+    }
+  });
+  row.append(check, text);
+  return row;
+}
+function renderLifetime(entries) {
+  const grouped = new Map();
+  for (const item of entries) {
+    const key = exerciseName(item.title);
+    const total = grouped.get(key) ?? {title: item.title, sessions: 0, reps: 0, steps: 0, minutes: 0, distance: 0};
+    total.sessions++;
+    total.reps += exerciseReps(item);
+    for (const metric of ['steps', 'minutes', 'distance']) total[metric] += item[metric] ?? 0;
+    grouped.set(key, total);
+  }
+  const container = $('gym-lifetime');
+  container.replaceChildren();
+  if (!grouped.size) container.append(element('p', 'workspace-empty', 'Log an exercise to start tracking lifetime totals.'));
+  for (const item of [...grouped.values()].sort((a, b) => a.title.localeCompare(b.title))) {
+    const card = element('article', 'workspace-card');
+    const totals = [`${calorieFormat.format(item.sessions)} ${item.sessions === 1 ? 'entry' : 'entries'}`];
+    for (const [field, label, divisor] of [['reps', 'total reps', 1], ['steps', 'steps', 1], ['minutes', 'min', 1], ['distance', 'mi', kmPerMile]]) {
+      if (item[field]) totals.push(`${calorieFormat.format(item[field] / divisor)} ${label}`);
+    }
+    card.append(element('h3', '', item.title), element('p', 'muted', totals.join(' · ')));
+    container.append(card);
+  }
+}
+function editWorkout(item) {
+  editedExercise = item?.id ? item : undefined;
+  workoutDraft = item;
+  gymDate = item?.date ?? dateValue(selected);
+  gymForm.reset();
+  for (const field of ['title', 'notes', ...gymMetrics]) {
+    gymForm.elements[field].value = field === 'weight' ? weightInputValue(item?.weight) : item?.[field] ?? '';
+  }
+  $('gym-dialog-title').textContent = editedExercise ? 'Edit workout' : 'Log workout';
+  gymForm.elements.reps.required = !!item?.repRange;
+  $('gym-rep-target').hidden = !item?.repRange;
+  $('gym-rep-target').textContent = item?.repRange
+    ? `Target: ${item.repRange.min}\u2013${item.repRange.max}. Enter the actual reps you did per set.` : '';
+  alertText('gym-form-error', '');
+  $('gym-dialog').showModal();
+}
+function saveGym(gym, errorId = 'gym-error') {
+  if (!save({...state, gym})) {
+    alertText(errorId, 'Could not save Gym Progress.');
+    return false;
+  }
+  alertText('gym-error', '');
+  renderGym();
+  return true;
+}
+function openGymExtra(item) {
+  editingGymExtra = item;
+  gymExtraDate = item?.date ?? dateValue(selected);
+  gymExtraForm.reset();
+  for (const field of ['title', 'notes', 'minutes', 'placement']) {
+    if (item) gymExtraForm.elements[field].value = item[field] ?? '';
+  }
+  gymExtraForm.elements.scope.value = item?.date ? 'date' : 'all';
+  $('gym-extra-title').textContent = item ? 'Edit standalone exercise' : 'Add standalone exercise';
+  alertText('gym-extra-error', '');
+  $('gym-extra-dialog').showModal();
+}
+function renderGymExtras(gym) {
+  const container = $('gym-extras');
+  container.replaceChildren();
+  const extras = gym.extras ?? [];
+  if (!extras.length) container.append(element('p', 'workspace-empty', 'Add an exercise to do before or after a routine.'));
+  for (const item of extras) {
+    const card = element('article', 'workspace-card');
+    const schedule = item.date ? `${dateLabel(parseDay(item.date))}, ${item.date.slice(0, 4)}` : 'Every planned workout day';
+    card.append(element('h3', '', item.title), element('p', 'muted',
+      `${item.placement === 'before' ? 'Before' : 'After'} the routine · ${schedule}`));
+    const actions = element('div', 'workspace-toggles');
+    actions.append(workspaceButton('Edit exercise', () => openGymExtra(item)),
+      workspaceButton('Delete exercise', () => confirmAction('Delete this standalone exercise?',
+        'Previously logged workouts will stay.', 'Delete', () =>
+          saveGym({...gym, extras: extras.filter(entry => entry.id !== item.id)}))));
+    card.append(actions);
+    container.append(card);
+  }
+}
+function openGymSwap(original, date) {
+  const gym = gymData();
+  const alreadyUsed = new Set((gym.swaps ?? []).filter(item => item.date === date).map(item => item.to));
+  const choices = gym.routines.filter(item => item.alternative && !alreadyUsed.has(item.id));
+  if (!choices.length) return alertText('gym-error', 'No unused alternative routines for this date.');
+  gymSwap = {date, from: original.id};
+  alertText('gym-swap-error', '');
+  $('gym-swap-date').textContent = `Replace ${original.title} on ${dateLabel(parseDay(date))} only. Logged workouts will stay.`;
+  gymSwapForm.elements.routine.replaceChildren(...choices.map(item => new Option(item.title, item.id)));
+  $('gym-swap-dialog').showModal();
+}
+function changeRoutineSwap(date, from, to) {
+  const gym = gymData();
+  const swaps = (gym.swaps ?? []).filter(item => item.date !== date || item.from !== from);
+  if (to) swaps.push({date, from, to});
+  return saveGym({...gym, swaps}, to ? 'gym-swap-error' : 'gym-error');
+}
+$('new-gym-extra').addEventListener('click', () => openGymExtra());
+gymExtraForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = gymExtraForm.elements;
+  const title = fields.title.value.trim();
+  if (!title) return alertText('gym-extra-error', 'Enter an exercise name.');
+  const item = {id: editingGymExtra?.id ?? newId(), title, notes: fields.notes.value.trim(),
+    placement: fields.placement.value, date: fields.scope.value === 'all' ? null : gymExtraDate,
+    minutes: fields.minutes.value === '' ? null : fields.minutes.valueAsNumber, sets: null, reps: null,
+    weight: null, steps: null, distance: null};
+  const gym = gymData();
+  const extras = gym.extras ?? [];
+  if (saveGym({...gym, extras: editingGymExtra ? extras.map(extra => extra.id === item.id ? item : extra) : [...extras, item]},
+    'gym-extra-error')) $('gym-extra-dialog').close();
+});
+gymSwapForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const {date, from} = gymSwap;
+  if (changeRoutineSwap(date, from, gymSwapForm.elements.routine.value)) {
+    $('gym-swap-dialog').close();
+    notify('Routine swapped for this date.');
+  }
+});
+function renderGymHistory() {
+  const select = $('gym-history-exercise');
+  const container = $('gym-history');
+  container.replaceChildren();
+  if (!select.value) {
+    container.append(element('p', 'workspace-empty', 'Choose an exercise to compare your sessions.'));
+    return;
+  }
+  const matches = gymData().entries.filter(item => exerciseName(item.title) === select.value)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const list = element('ul');
+  for (const item of matches) list.append(element('li', '', `${dateLabel(parseDay(item.date))}, ${item.date.slice(0, 4)} — ${exerciseSummary(item) || 'Logged'}`));
+  container.append(list);
+}
+function renderGym() {
+  const date = dateValue(selected);
+  renderStepTracker(date);
+  if (renderedGym?.state === state && renderedGym.date === date) return;
+  renderedGym = {state, date};
+  const gym = gymData();
+  const entries = gym.entries.filter(item => item.date === date);
+  $('gym-date').textContent = dateLabel(selected);
+  $('new-workout').disabled = storageLocked;
+  $('new-routine').disabled = storageLocked;
+  $('new-gym-extra').disabled = storageLocked;
+  $('save-routine').disabled = storageLocked || !entries.length;
+  renderGymPlan(gym, date, entries);
+  renderGymExtras(gym);
+  renderLifetime(gym.entries);
+  const steps = entries.reduce((total, item) => total + (item.steps ?? 0), 0);
+  const reps = entries.reduce((total, item) => total + exerciseReps(item), 0);
+  const minutes = entries.reduce((total, item) => total + (item.minutes ?? 0), 0);
+  $('gym-totals').textContent = `${calorieFormat.format(steps)} steps · ${calorieFormat.format(reps)} total reps · ${calorieFormat.format(minutes)} min`;
+  const workouts = $('gym-workouts');
+  workouts.replaceChildren();
+  if (!entries.length) workouts.append(element('p', 'workspace-empty', 'No workouts logged for this date.'));
+  for (const item of entries) {
+    const card = element('article', 'workspace-card');
+    card.append(element('h3', '', item.title));
+    if (exerciseSummary(item)) card.append(element('p', 'muted', exerciseSummary(item)));
+    if (item.notes) card.append(element('p', '', item.notes));
+    const actions = element('div', 'workspace-toggles');
+    actions.append(workspaceButton('Edit workout', () => editWorkout(item)), workspaceButton('Delete workout', () =>
+      confirmAction('Delete this workout?', item.title, 'Delete', () =>
+        saveGym({...gym, entries: gym.entries.filter(entry => entry.id !== item.id)}))));
+    card.append(actions);
+    workouts.append(card);
+  }
+  const routines = $('gym-routines');
+  routines.replaceChildren();
+  if (!gym.routines.length) routines.append(element('p', 'workspace-empty', 'Create a routine or turn a logged day into one.'));
+  for (const routine of gym.routines) {
+    const card = element('article', 'workspace-card');
+    card.append(element('h3', '', routine.title), element('p', 'muted', routine.exercises.map(item => item.title).join(' · ')));
+    card.append(element('p', 'muted', routine.alternative ? 'Alternative routine' : routine.weekdays?.length
+      ? `Repeats: ${routine.weekdays.map(day => weekdays[day]).join(', ')}` : 'No weekly schedule'));
+    const actions = element('div', 'workspace-toggles');
+    actions.append(workspaceButton('Edit routine', () => openRoutine(routine)));
+    if (!routine.alternative && !routineScheduled(routine, date)) actions.append(workspaceButton('Plan for this date', () => {
+      const next = {...routine, extraDates: [...(routine.extraDates ?? []), date],
+        exercises: routine.exercises.map(item => item.id ? item : {...item, id: newId()})};
+      if (saveGym({...gym, routines: gym.routines.map(item => item.id === routine.id ? next : item)})) notify('Routine added to this date.');
+    }));
+    actions.append(workspaceButton('Delete routine', () => confirmAction('Delete this routine?',
+      'Previously logged workouts will stay.', 'Delete', () => saveGym({...gym,
+        routines: gym.routines.filter(item => item.id !== routine.id),
+        swaps: (gym.swaps ?? []).filter(item => item.from !== routine.id && item.to !== routine.id)}))));
+    card.append(actions);
+    routines.append(card);
+  }
+  const select = $('gym-history-exercise');
+  const choice = select.value;
+  const names = new Map(gym.entries.map(item => [exerciseName(item.title), item.title]));
+  select.replaceChildren(new Option('Choose an exercise', ''), ...[...names].sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, label]) => new Option(label, key)));
+  if (names.has(choice)) select.value = choice;
+  renderGymHistory();
+}
+$('gym-history-exercise').addEventListener('change', renderGymHistory);
+$('new-workout').addEventListener('click', () => editWorkout());
+gymForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = readExercise($('gym-workout-fields'), workoutDraft);
+  if (!values.title) return alertText('gym-form-error', 'Enter an exercise name.');
+  const item = {...values, id: editedExercise?.id ?? newId(), date: gymDate};
+  if (workoutDraft?.routineId) {
+    item.routineId = workoutDraft.routineId;
+    item.exerciseId = workoutDraft.exerciseId;
+  }
+  if (workoutDraft?.extraId) {
+    item.extraId = workoutDraft.extraId;
+  }
+  const gym = gymData();
+  const entries = editedExercise ? gym.entries.map(entry => entry.id === item.id ? item : entry) : [...gym.entries, item];
+  if (saveGym({...gym, entries}, 'gym-form-error')) $('gym-dialog').close();
+});
+$('new-routine').addEventListener('click', () => openRoutine());
+$('routine-add-exercise').addEventListener('click', () => addRoutineExercise());
+$('save-routine').addEventListener('click', () => openRoutine(undefined, gymData().entries.filter(item => item.date === dateValue(selected))
+  .map(({id, date, routineId, exerciseId, ...item}) => item)));
+routineForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const title = routineForm.elements.routineTitle.value.trim();
+  const gym = gymData();
+  let exercises;
+  try {
+    exercises = [...$('routine-exercises').children].map(row => ({...readExercise(row, row.previousExercise), id: row.dataset.exerciseId}));
+  } catch (error) {
+    return alertText('routine-error', error.message);
+  }
+  const alternative = routineForm.elements.alternative.checked;
+  const weekdays = alternative ? [] : [...$('routine-days').querySelectorAll('input:checked')].map(check => Number(check.value));
+  if (!title || !exercises.length || exercises.some(item => !item.title)) {
+    return alertText('routine-error', 'Enter a routine name and add at least one named exercise.');
+  }
+  if (gym.routines.some(item => item.id !== editingRoutine?.id && exerciseName(item.title) === exerciseName(title))) {
+    return alertText('routine-error', 'A routine with that name is already saved.');
+  }
+  const routine = {...editingRoutine, id: editingRoutine?.id ?? newId(), title, alternative, weekdays, exercises};
+  const routines = editingRoutine ? gym.routines.map(item => item.id === routine.id ? routine : item) : [...gym.routines, routine];
+  if (saveGym({...gym, routines}, 'routine-error')) $('routine-dialog').close();
+});
+
+function validateMutedAlarmDays(days) {
+  if (!Array.isArray(days) || !days.every(day => Number.isSafeInteger(day)
+    && day >= dayFromParts(0, 1, 1) && day <= dayFromParts(9999, 12, 31))) {
+    throw new Error('Invalid muted alarm dates.');
+  }
+}
+function updateAlarmToggle() {
+  const muted = state.mutedAlarmDays?.includes(selected) ?? false;
+  const toggle = $('toggle-day-alarms');
+  toggle.disabled = storageLocked;
+  toggle.setAttribute('aria-pressed', String(muted));
+  toggle.textContent = muted ? 'Unmute day’s alarms' : 'Mute day’s alarms';
+}
+if (androidApp) {
+  $('daily-alarm-controls').hidden = false;
+  $('alarm-settings').addEventListener('click', () => androidApp.checkAlarms());
+  $('toggle-day-alarms').addEventListener('click', () => {
+    const days = new Set(state.mutedAlarmDays ?? []);
+    const muted = !days.delete(selected);
+    if (muted) days.add(selected);
+    if (!save({...state, mutedAlarmDays: [...days]})) return;
+    updateAlarmToggle();
+    notify(muted ? 'Alarms muted for this date.' : 'Alarms unmuted for this date.');
+  });
+  $('stop-alarm').addEventListener('click', () => {
+    androidApp.stopRinging();
+    $('stop-alarm').hidden = true;
+  });
+}
 render();
 setInterval(render, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
