@@ -225,7 +225,7 @@ html[data-theme="dark"] .side-title .square{background:#17121f}
         <p id="gym-error" class="alert" role="alert" hidden></p>
         <section class="workspace-card" aria-labelledby="step-tracker-title">
           <h2 id="step-tracker-title">Step tracker</h2>
-          <p id="step-tracker-count"></p><p id="step-tracker-status" class="muted"></p>
+          <p id="step-tracker-count"></p><p id="step-tracker-status" class="muted"></p><div id="step-tracker-log"></div>
           <button type="button" class="button" id="step-tracker-toggle" hidden>Start tracking</button>
         </section>
         <h2>Planned workouts</h2><button class="button" id="new-gym-extra">Add standalone exercise</button><div id="gym-plan"></div>
@@ -2693,9 +2693,19 @@ function renderStepTracker(date) {
   const status = androidApp.stepTrackerStatus();
   const running = status === 'running';
   $('step-tracker-count').textContent = `${calorieFormat.format(androidApp.stepsForDate(date))} tracked steps · ${dateLabel(parseDay(date))}`;
+  const log = $('step-tracker-log'); log.replaceChildren();
+  try {
+    const entries = JSON.parse(androidApp.stepLog?.() ?? '[]');
+    if (entries.length) {
+      log.append(element('h3', '', 'Daily step log'));
+      const list = element('ul');
+      for (const entry of entries) list.append(element('li', '', `${dateLabel(parseDay(entry.date))} · ${calorieFormat.format(entry.steps)} steps`));
+      log.append(list);
+    }
+  } catch {}
   $('step-tracker-status').textContent = status === 'unsupported' ? 'This phone does not expose a step counter.'
     : status === 'error' ? 'Step tracking could not start. Check permissions and try again.'
-    : running ? 'Tracking in the background on this phone.' : status === 'starting' ? 'Starting step tracking…' : 'Tracking is off.';
+    : running ? 'Tracking in the background. Each day starts fresh at 12:00am.' : status === 'starting' ? 'Starting step tracking…' : 'Tracking is off.';
   toggle.hidden = status === 'unsupported';
   toggle.disabled = status === 'starting';
   toggle.textContent = running ? 'Stop tracking' : 'Start tracking';
