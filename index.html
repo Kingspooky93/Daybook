@@ -2680,7 +2680,7 @@ const gymSwapForm = $('gym-swap-form');
 const gymMetrics = ['sets', 'reps', 'weight', 'minutes'];
 const kgPerPound = 0.45359237;
 const kmPerMile = 1.609344;
-const weightInputValue = kg => kg == null ? '' : String(Math.round(kg / kgPerPound * 100) / 100);
+const weightInputValue = lb => lb == null ? '' : String(Math.round(lb * 100) / 100);
 const gymExerciseFields = $('gym-exercise-fields');
 $('gym-workout-fields').append(gymExerciseFields.content.cloneNode(true));
 const gymData = () => state.gym ?? emptyGym;
@@ -2740,7 +2740,7 @@ function exerciseSummary(item) {
   if (item.sets != null) parts.push(`${item.sets} sets`);
   if (item.reps != null) parts.push(`${item.reps} reps${item.sets == null ? '' : ' per set'} (${exerciseReps(item)} total)`);
   if (item.repRange) parts.push(`${item.repRange.min}\u2013${item.repRange.max} target reps per set`);
-  for (const [field, unit, divisor] of [['weight', 'lb', kgPerPound], ['minutes', 'min', 1], ['steps', 'steps', 1], ['distance', 'mi', kmPerMile]]) {
+  for (const [field, unit, divisor] of [['weight', 'lb', 1], ['minutes', 'min', 1], ['steps', 'steps', 1], ['distance', 'mi', kmPerMile]]) {
     if (item[field] != null) parts.push(`${calorieFormat.format(item[field] / divisor)} ${unit}`);
   }
   return parts.join(' · ');
@@ -2767,7 +2767,7 @@ function readExercise(root, previous) {
     entry[field] = input.value === '' ? null : input.valueAsNumber;
   }
   entry.weight = entry.weight === null ? null : value('weight').value === weightInputValue(previous?.weight)
-    ? previous.weight : Math.min(10000, entry.weight * kgPerPound);
+    ? previous.weight : Math.min(10000, entry.weight);
   return entry;
 }
 function addRoutineExercise(item) {
