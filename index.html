@@ -1950,13 +1950,25 @@ function renderDiary() {
     edit.setAttribute('aria-label', `Edit food: ${entry.name}`);
     edit.disabled = storageLocked;
     edit.addEventListener('click', () => openFood(entry));
+    const copy = element('button', 'button', 'Copy');
+    copy.setAttribute('aria-label', `Copy food entry: ${entry.name}`);
+    copy.disabled = storageLocked;
+    copy.addEventListener('click', () => {
+      const diary = currentDiary();
+      const duplicate = {...entry, id: newId()};
+      if (!save({...state, diary: {...diary, entries: [...diary.entries, duplicate]}})) {
+        return alertText('diary-error', 'Could not copy the food entry.');
+      }
+      renderDiary();
+      notify(`Copied ${entry.name}.`);
+    });
     const label = element('label', 'task-check');
     const check = element('input');
     check.type = 'checkbox';
     check.setAttribute('aria-label', `Select food: ${entry.name}`);
     check.addEventListener('change', () => toggleFoodSelection(entry.id));
     label.append(check);
-    row.append(label, info, edit);
+    row.append(label, info, copy, edit);
     bindFoodSelection(row, entry);
     list.append(row);
   }
