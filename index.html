@@ -211,8 +211,8 @@ body.nav-open .sidebar{transform:none}
     </section>
     <section id="diary-view" aria-labelledby="diary-heading" hidden>
       <div class="hero">
+        <details class="day-details"><summary><span id="diary-heading">Food Diary</span> · <span id="calorie-remaining"></span></summary>
         <div class="eyebrow" id="diary-date"></div>
-        <h1 id="diary-heading">Food diary</h1>
         <p class="hero-sub">Log what you ate for this date.</p>
         <div class="diary-goal"><strong id="calorie-count" role="status"></strong><progress id="calorie-progress" class="diary-progress" aria-label="Progress toward daily calorie goal" hidden></progress></div>
         <dl class="diary-macros" aria-label="Daily nutrition totals">
@@ -227,6 +227,7 @@ body.nav-open .sidebar{transform:none}
           <button class="button" type="button" id="open-macro">Macro calculator</button>
         </form>
         <p class="alert" id="diary-error" role="alert" hidden></p>
+        </details>
       </div>
       <section class="diary-log" aria-labelledby="food-log-heading">
         <div class="agenda-head"><div><h2 id="food-log-heading">Food log</h2><p>Use the Dates button to view another day.</p></div><button class="button primary" id="new-food">Log food</button></div>
@@ -491,7 +492,7 @@ const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
 const weekOrder = [1, 2, 3, 4, 5, 6, 0];
 const months = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
 const storageKey = 'daybook-schedule-v1';
-const nutritionFields = [['calories', 'kcal'], ['protein', 'g protein'], ['fat', 'g fat'],
+const nutritionFields = [['calories', 'Cal.'], ['protein', 'g protein'], ['fat', 'g fat'],
   ['fiber', 'g fiber'], ['carbs', 'g carbs']];
 const mealTypes = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
 const emptyDiary = {goal: null, entries: [], groups: []};
@@ -1910,8 +1911,11 @@ function renderDiary() {
   const goal = diary.goal;
   const progress = $('calorie-progress');
   $('calorie-count').textContent = goal
-    ? `${calorieFormat.format(total)} / ${calorieFormat.format(goal)} kcal logged`
-    : `${calorieFormat.format(total)} kcal logged`;
+    ? `${calorieFormat.format(total)} / ${calorieFormat.format(goal)} Cal. logged`
+    : `${calorieFormat.format(total)} Cal. logged`;
+  $('calorie-remaining').textContent = goal
+    ? `${calorieFormat.format(Math.max(0, goal - total))} Cal. left${total > goal ? ` (${calorieFormat.format(total - goal)} over)` : ''}`
+    : `${calorieFormat.format(total)} Cal. logged`;
   progress.hidden = goal === null;
   if (goal !== null) {
     progress.max = goal;
@@ -2056,7 +2060,7 @@ function confirmFoodCalories(date, addedCalories, commit) {
   const goal = currentDiary().goal;
   if (goal !== null && total > goal && addedCalories > 0) {
     return confirmAction('This will put you over your calorie goal, do you still want to log this?',
-      `This would bring your total to ${calorieFormat.format(total)} kcal for the date.`, 'Log food', commit);
+      `This would bring your total to ${calorieFormat.format(total)} Cal. for the date.`, 'Log food', commit);
   }
   commit();
 }
@@ -2552,7 +2556,7 @@ macroForm.addEventListener('submit', event => {
     protein: Math.round(goal * protein / 400), fat: Math.round(goal * fat / 900), carbs: Math.round(goal * carbs / 400)
   };
   macroResult = {goal, macroGoals};
-  $('macro-result').textContent = `${goal} kcal · ${macroGoals.protein} g protein · ${macroGoals.fat} g fat · ${macroGoals.carbs} g carbs per day`;
+  $('macro-result').textContent = `${goal} Cal. · ${macroGoals.protein} g protein · ${macroGoals.fat} g fat · ${macroGoals.carbs} g carbs per day`;
   $('use-macros').disabled = false;
 });
 $('use-macros').addEventListener('click', () => {
