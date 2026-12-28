@@ -93,6 +93,32 @@ html[data-theme="dark"] .toast{background:#f0eaf8;color:#17121f}
 html[data-theme="dark"] .day-number{background:#2a1f3d}
 html[data-theme="dark"] .week-day[aria-current="date"]{border-color:#3d2c5c;color:#e2d5ff}
 html[data-theme="dark"] .side-title .square{background:#17121f}
+
+/* Compact header + drawer navigation */
+.topbar{height:60px;position:sticky;top:0;z-index:30;background:var(--paper)}
+.top-inner{padding:0 12px;gap:8px}
+.brand{gap:8px}.brand small{display:none}.logo{width:34px;height:34px;border-radius:10px}
+.date-nav{display:flex;align-items:center;gap:2px;margin-inline:auto;min-width:0}
+.date-nav .square{width:40px;height:40px}
+#selected-date{font-size:17px;font-weight:750;white-space:nowrap;margin:0}
+.header-more{position:relative}
+.header-actions{position:absolute;right:0;top:calc(100% + 8px);display:grid;gap:6px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0003;z-index:40}
+.header-actions[hidden]{display:none}
+.layout,.layout.collapsed{display:block;min-height:calc(100vh - 60px)}
+.sidebar{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:50;transform:translateX(-105%);transition:transform .2s ease;box-shadow:12px 0 32px #0003;overflow:auto;padding:18px}
+body.nav-open .sidebar{transform:none}
+.nav-scrim{position:fixed;inset:0;background:#0008;z-index:45}
+.nav-scrim[hidden]{display:none}
+.side-title .view-tabs{position:static;display:grid;width:100%;padding:0;border:0;box-shadow:none;background:transparent}
+.side-title{flex-wrap:wrap}
+.week-days{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.week-day{height:auto;min-height:53px;padding:4px 0;justify-content:center;flex-direction:column;gap:2px;font-size:10px}
+.day-number{width:22px;height:22px;font-size:11px}
+.hero{padding:12px 16px;border-radius:16px}
+.hero-art{display:none}
+.hero h1{font-size:20px;margin:4px 0}
+.day-details summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:40px;display:flex;align-items:center}
+@media(max-width:520px){.brand strong{display:none}#selected-date{font-size:15px}}
 </style>
 </head>
 <body>
@@ -115,24 +141,26 @@ html[data-theme="dark"] .side-title .square{background:#17121f}
   <symbol id="i-device" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
 </svg>
 <header class="topbar"><div class="top-inner">
+  <button type="button" class="square" id="menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="view-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
   <div class="brand"><span class="logo"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><strong>Daybook</strong><small>Weekly Planner</small></div></div>
-  <div class="header-actions">
+  <div class="date-nav"><button class="square" id="prev" aria-label="Previous day"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><h1 id="selected-date"></h1><button class="square" id="next" aria-label="Next day"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+  <div class="header-more"><button type="button" class="button" id="toggle-more" aria-expanded="false" aria-controls="header-actions">More</button>
+  <div class="header-actions" id="header-actions" hidden>
     <button class="button" id="toggle-theme" type="button" aria-pressed="false">Dark mode</button>
     <button class="button" id="open-import" aria-label="Import calendar"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span class="long-action">Import calendar</span><span class="short-action">Import</span></button>
     <button class="button" id="open-backup"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg> Backup</button>
-  </div>
-</div></header>
+  </div></div>
+</div></header><div class="nav-scrim" id="nav-scrim" hidden></div>
 <div class="layout" id="layout">
   <aside class="sidebar" aria-label="Schedule navigation">
     <time id="today-label" class="side-date"></time>
     <div class="side-title">
-      <button type="button" class="square" id="menu" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="view-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
-      <nav class="view-tabs" id="view-menu" aria-label="Daybook views" hidden><button type="button" id="show-week" aria-controls="week-view" aria-pressed="true">My week</button><button type="button" id="show-tasks" aria-controls="tasks-view" aria-pressed="false">Tasks</button><button type="button" id="show-diary" aria-controls="diary-view" aria-pressed="false">Food diary</button><button type="button" id="show-lists" aria-controls="lists-view" aria-pressed="false">Lists</button><button type="button" id="show-gym" aria-controls="gym-view" aria-pressed="false">Gym Progress</button></nav>
+      <nav class="view-tabs" id="view-menu" aria-label="Daybook views"><button type="button" id="show-week" aria-controls="week-view" aria-pressed="true">My week</button><button type="button" id="show-tasks" aria-controls="tasks-view" aria-pressed="false">Tasks</button><button type="button" id="show-diary" aria-controls="diary-view" aria-pressed="false">Food diary</button><button type="button" id="show-lists" aria-controls="lists-view" aria-pressed="false">Lists</button><button type="button" id="show-gym" aria-controls="gym-view" aria-pressed="false">Gym Progress</button></nav>
       <span class="side-view-name" id="current-view-name">My week</span>
       <button type="button" class="button date-toggle" id="toggle-dates" aria-controls="week-panel" aria-expanded="true">Dates</button>
     </div>
     <div id="week-panel">
-      <div class="week-controls"><span class="week-range" id="week-range"></span><div><button class="square" id="prev" aria-label="Previous day"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="square" id="next" aria-label="Next day"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+      <div class="week-controls"><span class="week-range" id="week-range"></span></div>
       <nav class="week-days" id="week-days" aria-label="Days of the week"></nav>
       <button class="text-button today-link" id="go-today">Back to today</button>
       <div class="side-note"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg> Your schedule is saved in this browser.</div>
@@ -148,8 +176,8 @@ html[data-theme="dark"] .side-title .square{background:#17121f}
         <g transform="rotate(-12 205 99)"><rect x="155" y="56" width="100" height="86" rx="13" fill="#d2e6d7" stroke="#719a85" stroke-width="2"/><path d="M155 79h100m-73-30v14m46-14v14" stroke="#719a85" stroke-width="3" stroke-linecap="round"/><path d="M176 96h7m14 0h7m15 0h7m-50 13h7m14 0h7m-28 13h7m14 0h7m15 0h7" stroke="#719a85" stroke-width="3" stroke-linecap="round"/><circle cx="224" cy="109" r="7" fill="#569078"/><path d="m221 109 2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
         <path d="M266 52v14m-7-7h14m-148 63v16m-8-8h16" stroke="#75a08a" stroke-width="1.5" stroke-linecap="round"/><circle cx="148" cy="37" r="3" fill="#83a995"/><circle cx="250" cy="155" r="3" fill="#83a995"/>
       </svg>
+      <details class="day-details"><summary>Day details</summary>
       <div class="eyebrow" id="hero-kicker">Your weekly schedule</div>
-      <h1 id="selected-date"></h1>
       <p class="hero-sub" id="hero-sub"></p>
       <div class="hero-status"><span class="hero-chip"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><time id="clock"></time></span><button type="button" class="hero-chip task-summary-toggle" id="task-summary-toggle" aria-expanded="false" aria-controls="task-breakdown"><span id="active-task-summary">Tasks: 0</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button><span class="hero-chip" id="holiday-chip" hidden><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span id="holiday-name"></span></span></div>
       <div class="task-breakdown" id="task-breakdown" hidden>
@@ -157,6 +185,7 @@ html[data-theme="dark"] .side-title .square{background:#17121f}
         <table id="task-breakdown-table" aria-label="Tasks by category" hidden><thead><tr><th scope="col">Category</th><th scope="col">Open</th><th scope="col">Done</th></tr></thead><tbody id="task-breakdown-rows"></tbody></table>
       </div>
       <div class="task-tools" id="daily-alarm-controls" hidden><button class="button" type="button" id="toggle-day-alarms" aria-pressed="false">Mute day’s alarms</button><button class="button" type="button" id="alarm-settings">Alarm permissions</button></div>
+      </details>
     </section>
     <section class="stats" aria-label="Day at a glance">
       <div class="stat"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><strong id="event-count">0</strong><span>Scheduled</span></div></div>
@@ -983,20 +1012,25 @@ function selectDay(day) {
 }
 function setMenu(open) {
   $('menu').setAttribute('aria-expanded', open);
-  $('view-menu').hidden = !open;
+  document.body.classList.toggle('nav-open', open);
+  $('nav-scrim').hidden = !open;
 }
 function setDates(open) {
   $('toggle-dates').setAttribute('aria-expanded', open);
   $('week-panel').hidden = !open;
 }
-setDates(!matchMedia('(max-width: 670px)').matches);
-$('menu').addEventListener('click', () => setMenu($('view-menu').hidden));
+setDates(false);
+$('menu').addEventListener('click', () => setMenu(!document.body.classList.contains('nav-open')));
+$('nav-scrim').addEventListener('click', () => setMenu(false));
+$('view-menu').addEventListener('click', () => setMenu(false));
+$('toggle-more').addEventListener('click', () => { const open = $('header-actions').hidden; $('header-actions').hidden = !open; $('toggle-more').setAttribute('aria-expanded', open); });
 $('toggle-dates').addEventListener('click', () => setDates($('week-panel').hidden));
 document.addEventListener('click', event => {
-  if (!$('menu').contains(event.target) && !$('view-menu').contains(event.target)) setMenu(false);
+  if (!$('menu').contains(event.target) && !$('view-menu').contains(event.target) && !document.querySelector('.sidebar').contains(event.target)) setMenu(false);
+  if (!event.target.closest('.header-more')) { $('header-actions').hidden = true; $('toggle-more').setAttribute('aria-expanded', false); }
 });
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || $('view-menu').hidden || document.querySelector('dialog[open]')) return;
+  if (event.key !== 'Escape' || !document.body.classList.contains('nav-open') || document.querySelector('dialog[open]')) return;
   event.preventDefault();
   setMenu(false);
   $('menu').focus();
