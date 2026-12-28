@@ -2762,7 +2762,7 @@ function renderStepTracker(date) {
   }
   const status = androidApp.stepTrackerStatus();
   const running = status === 'running';
-  $('step-tracker-count').textContent = `${calorieFormat.format(androidApp.stepsForDate(date))} tracked steps · ${dateLabel(parseDay(date))}`;
+  $('step-tracker-count').textContent = `${calorieFormat.format(androidApp.stepsForDate(date))} steps`;
   const log = $('step-tracker-log'); log.replaceChildren();
   try {
     const entries = JSON.parse(androidApp.stepLog?.() ?? '[]');
