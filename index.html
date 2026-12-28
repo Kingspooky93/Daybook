@@ -249,15 +249,12 @@ body.nav-open .sidebar{transform:none}
       <div class="workspace-panel"><button class="button primary" id="new-list">New list</button><p id="lists-error" class="alert" role="alert" hidden></p><div id="custom-lists"></div></div>
     </section>
     <section id="gym-view" aria-labelledby="gym-heading" hidden>
-      <div class="hero"><div class="eyebrow" id="gym-date"></div><h1 id="gym-heading">Gym Progress</h1><p class="hero-sub">Log workouts for the selected date. Use the Dates button to change it.</p></div>
+      <div class="hero"><details class="day-details"><summary><span id="gym-heading">Gym Progress</span> · <span id="step-tracker-count"></span></summary><div class="eyebrow" id="gym-date"></div><p class="hero-sub">Log workouts for the selected date. Use the Dates button to change it.</p>
+        <section aria-labelledby="step-tracker-title"><h2 id="step-tracker-title">Step tracker</h2><p id="step-tracker-status" class="muted"></p><div id="step-tracker-log"></div><button type="button" class="button" id="step-tracker-toggle" hidden>Start tracking</button></section>
+      </details></div>
       <div class="workspace-panel">
         <div class="workspace-toggles"><button class="button primary" id="new-workout">Log workout</button><button class="button" id="save-routine">Save day as routine</button></div>
         <p id="gym-error" class="alert" role="alert" hidden></p>
-        <section class="workspace-card" aria-labelledby="step-tracker-title">
-          <h2 id="step-tracker-title">Step tracker</h2>
-          <p id="step-tracker-count"></p><p id="step-tracker-status" class="muted"></p><div id="step-tracker-log"></div>
-          <button type="button" class="button" id="step-tracker-toggle" hidden>Start tracking</button>
-        </section>
         <h2>Planned workouts</h2><button class="button" id="new-gym-extra">Add standalone exercise</button><div id="gym-plan"></div>
         <h2>Logged workouts</h2><div id="gym-totals"></div><div id="gym-workouts"></div>
         <h2>Saved routines</h2><button class="button" id="new-routine">New routine</button><div id="gym-routines"></div>
