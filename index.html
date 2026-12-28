@@ -370,6 +370,7 @@ body.nav-open .sidebar{transform:none}
       <label class="full">Notes (optional)<textarea name="foodNotes" rows="2" maxlength="500"></textarea></label>
       <label class="full"><span id="food-meal-label">Meal tag (optional)</span><select name="foodMeal" aria-labelledby="food-meal-label"><option value="">No tag</option></select></label>
       <label>Time (optional)<input name="foodTime" type="time"></label>
+      <label>Portions<input name="portions" type="number" min="0.25" max="100" step="0.25" value="1" inputmode="decimal"></label>
       <label>Calories (optional)<input name="calories" type="number" min="0" max="99999" step="0.01" inputmode="decimal"></label>
       <label>Protein (g)<input name="protein" type="number" min="0" max="99999" step="any" inputmode="decimal"></label>
       <label>Fat (g)<input name="fat" type="number" min="0" max="99999" step="any" inputmode="decimal"></label>
@@ -1765,7 +1766,8 @@ function validateDiary(diary) {
   const validFood = item => item && typeof item.name === 'string' && item.name.trim() && item.name.length <= 160
     && (item.notes === undefined || (typeof item.notes === 'string' && item.notes.length <= 500))
     && (item.meal === undefined || item.meal === '' || mealTypes.includes(item.meal))
-    && nutritionFields.every(([field]) => item[field] === null || validNumber(item[field]));
+    && nutritionFields.every(([field]) => item[field] === null || validNumber(item[field]))
+    && (item.portions === undefined || (validNumber(item.portions) && item.portions > 0 && item.portions <= 100));
   const uniqueIds = items => new Set(items.map(item => item.id)).size === items.length;
   if (!diary || !Array.isArray(diary.entries)
     || !(diary.goal === null || (Number.isInteger(diary.goal) && diary.goal > 0 && validNumber(diary.goal)))
@@ -1937,6 +1939,7 @@ function renderDiary() {
     if (entry.notes) info.append(element('p', 'diary-entry-notes', entry.notes));
     const details = nutritionFields.filter(([field]) => entry[field] !== null)
       .map(([field, unit]) => `${calorieFormat.format(entry[field])} ${unit}`);
+    if (entry.portions && entry.portions !== 1) details.unshift(`${calorieFormat.format(entry.portions)} portions`);
     if (entry.time) details.unshift(timeLabel(parseTime(entry.time)));
     if (details.length) info.append(element('small', '', details.join(' \u00b7 ')));
     const edit = element('button', 'button', 'Edit');
@@ -1977,9 +1980,27 @@ $('calorie-goal-form').addEventListener('submit', event => {
   renderDiary();
   notify(goal === null ? 'Daily calorie goal cleared.' : 'Daily calorie goal saved.');
 });
+let baseNutrition = {};
 function fillNutrition(entry) {
-  for (const [field] of nutritionFields) foodFields[field].value = entry[field] ?? '';
+  const portions = entry.portions || 1;
+  foodFields.portions.value = portions;
+  baseNutrition = {};
+  for (const [field] of nutritionFields) {
+    baseNutrition[field] = entry[field] == null ? null : entry[field] / portions;
+    foodFields[field].value = entry[field] ?? '';
+  }
 }
+foodFields.portions.addEventListener('input', () => {
+  const portions = foodFields.portions.valueAsNumber;
+  if (!Number.isFinite(portions) || portions <= 0) return;
+  for (const [field] of nutritionFields) {
+    if (baseNutrition[field] != null) foodFields[field].value = Math.round(baseNutrition[field] * portions * 100) / 100;
+  }
+});
+for (const [field] of nutritionFields) foodFields[field].addEventListener('input', () => {
+  const portions = foodFields.portions.valueAsNumber || 1;
+  baseNutrition[field] = foodFields[field].value === '' ? null : foodFields[field].valueAsNumber / portions;
+});
 function openFood(entry = null) {
   editingFood = entry;
   foodDate = entry?.date ?? dateValue(selected);
@@ -1988,6 +2009,7 @@ function openFood(entry = null) {
   foodFields.foodNotes.value = entry?.notes ?? '';
   foodFields.foodMeal.value = entry?.meal ?? '';
   foodFields.foodTime.value = entry?.time ?? '';
+  baseNutrition = {}; foodFields.portions.value = 1;
   if (entry) fillNutrition(entry);
   $('food-date').textContent = dateLabel(parseDay(foodDate));
   $('food-dialog-title').textContent = entry ? 'Edit food' : 'Log food';
@@ -2043,7 +2065,8 @@ foodForm.addEventListener('submit', event => {
   const name = foodFields.foodName.value.trim();
   if (!name) return alertText('food-error', 'Enter a food or meal name.');
   const entry = {id: editingFood?.id ?? newId(), name, notes: foodFields.foodNotes.value.trim(),
-    meal: foodFields.foodMeal.value, date: foodDate, time: foodFields.foodTime.value};
+    meal: foodFields.foodMeal.value, date: foodDate, time: foodFields.foodTime.value,
+    portions: foodFields.portions.valueAsNumber || 1};
   for (const [field] of nutritionFields) {
     const input = foodFields[field];
     entry[field] = input.value === '' ? null : input.valueAsNumber;
