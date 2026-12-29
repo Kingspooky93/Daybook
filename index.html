@@ -3049,6 +3049,7 @@ function renderGymExtras(gym) {
     const schedule = item.date ? `${dateLabel(parseDay(item.date))}, ${item.date.slice(0, 4)}` : 'Every planned workout day';
     card.append(element('h3', '', item.title), element('p', 'muted',
       `${item.placement === 'before' ? 'Before' : 'After'} the routine · ${schedule}`));
+    if (item.notes) card.append(element('p', '', item.notes));
     const actions = element('div', 'workspace-toggles');
     actions.append(workspaceButton('Edit exercise', () => openGymExtra(item)),
       workspaceButton('Delete exercise', () => confirmAction('Delete this standalone exercise?',
@@ -3109,7 +3110,7 @@ function renderGymHistory() {
   const matches = gymData().entries.filter(item => exerciseName(item.title) === select.value)
     .sort((a, b) => b.date.localeCompare(a.date));
   const list = element('ul');
-  for (const item of matches) list.append(element('li', '', `${dateLabel(parseDay(item.date))}, ${item.date.slice(0, 4)} — ${exerciseSummary(item) || 'Logged'}`));
+  for (const item of matches) list.append(element('li', '', `${dateLabel(parseDay(item.date))}, ${item.date.slice(0, 4)} — ${exerciseSummary(item) || 'Logged'}${item.notes ? ` · ${item.notes}` : ''}`));
   container.append(list);
 }
 function renderGym() {
@@ -3151,7 +3152,12 @@ function renderGym() {
   if (!gym.routines.length) routines.append(element('p', 'workspace-empty', 'Create a routine or turn a logged day into one.'));
   for (const routine of gym.routines) {
     const card = element('article', 'workspace-card');
-    card.append(element('h3', '', routine.title), element('p', 'muted', routine.exercises.map(item => item.title).join(' · ')));
+    card.append(element('h3', '', routine.title));
+    for (const item of routine.exercises) {
+      const line = element('p', 'muted', item.title + (exerciseSummary(item) ? ` · ${exerciseSummary(item)}` : ''));
+      card.append(line);
+      if (item.notes) card.append(element('p', '', item.notes));
+    }
     card.append(element('p', 'muted', routine.alternative ? 'Alternative routine' : routine.weekdays?.length
       ? `Repeats: ${routine.weekdays.map(day => weekdays[day]).join(', ')}` : 'No weekly schedule'));
     const actions = element('div', 'workspace-toggles');
