@@ -2396,11 +2396,14 @@ function createMultiEditor(id, allowTime, applyPreset) {
   function sync() {
     options.hidden = !enabled.checked;
     const timed = enabled.checked && mode.value === 'timed';
-    for (const row of rows.children) {
+    [...rows.children].forEach((row, index) => {
+      row.querySelector('legend').textContent = `Step ${index + 1}`;
+      row.querySelector('.step-up').disabled = index === 0;
+      row.querySelector('.step-down').disabled = index === rows.childElementCount - 1;
       row.querySelector('.step-title').disabled = !enabled.checked;
       row.querySelector('.step-time').disabled = !timed;
       row.querySelector('.step-timing').hidden = !timed;
-    }
+    });
   }
   function addStep(step) {
     const row = element('fieldset', 'step-editor');
@@ -2410,13 +2413,21 @@ function createMultiEditor(id, allowTime, applyPreset) {
       <label class="full">Step type<select class="step-kind" aria-label="Step type"><option value="active">Task</option><option value="passive">Event</option></select></label>
       <div class="full fields step-timing"><label>Step time<input type="time" class="step-time" required></label>
       <label class="step-alarm-label">Step alarm<select class="step-alarm" aria-label="Step alarm"><option value="">No alarm</option><option value="0">At step time</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option></select></label></div>
-      <div class="full"><button type="button" class="text-button step-remove">Remove step</button></div></div>`;
+      <div class="full"><button type="button" class="text-button step-up" aria-label="Move step up">↑ Move up</button><button type="button" class="text-button step-down" aria-label="Move step down">↓ Move down</button><button type="button" class="text-button step-remove">Remove step</button></div></div>`;
     row.querySelector('.step-title').value = step?.title ?? '';
     row.querySelector('.step-kind').value = step?.kind ?? 'active';
     row.querySelector('.step-time').value = step?.start == null ? '' : timeValue(step.start % 1440);
     row.querySelector('.step-alarm').value = step?.alarmMinutes ?? '';
     row.querySelector('.step-alarm-label').hidden = !androidApp && step?.alarmMinutes == null;
-    row.querySelector('.step-remove').addEventListener('click', () => row.remove());
+    row.querySelector('.step-remove').addEventListener('click', () => { row.remove(); sync(); });
+    row.querySelector('.step-up').addEventListener('click', () => {
+      if (row.previousElementSibling) rows.insertBefore(row, row.previousElementSibling);
+      sync(); row.querySelector('.step-up').focus();
+    });
+    row.querySelector('.step-down').addEventListener('click', () => {
+      if (row.nextElementSibling) rows.insertBefore(row.nextElementSibling, row);
+      sync(); row.querySelector('.step-down').focus();
+    });
     rows.append(row);
     sync();
     return row.querySelector('.step-title');
