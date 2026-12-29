@@ -211,10 +211,10 @@ body.nav-open .sidebar{transform:none}
     </section>
     <section id="diary-view" aria-labelledby="diary-heading" hidden>
       <div class="hero">
-        <details class="day-details"><summary><span id="diary-heading">Food Diary</span> · <span id="calorie-remaining"></span></summary>
+        <details class="day-details"><summary><span><span id="diary-heading">Food Diary</span><br><span id="calorie-count-summary"></span><progress id="calorie-progress-summary" class="diary-progress" aria-label="Progress toward daily calorie goal" hidden></progress></span></summary>
         <div class="eyebrow" id="diary-date"></div>
         <p class="hero-sub">Log what you ate for this date.</p>
-        <div class="diary-goal"><strong id="calorie-count" role="status"></strong><progress id="calorie-progress" class="diary-progress" aria-label="Progress toward daily calorie goal" hidden></progress></div>
+        <div class="diary-goal"><strong id="calorie-remaining"></strong><br><strong id="calorie-count" role="status"></strong><progress id="calorie-progress" class="diary-progress" aria-label="Progress toward daily calorie goal" hidden></progress></div>
         <dl class="diary-macros" aria-label="Daily nutrition totals">
           <div><dt>Protein</dt><dd id="total-protein">0 g</dd></div>
           <div><dt>Carbs</dt><dd id="total-carbs">0 g</dd></div>
@@ -1914,6 +1914,10 @@ function renderDiary() {
     ? `${calorieFormat.format(Math.max(0, goal - total))} Cal. left${total > goal ? ` (${calorieFormat.format(total - goal)} over)` : ''}`
     : `${calorieFormat.format(total)} Cal. logged`;
   progress.hidden = goal === null;
+  $('calorie-count-summary').textContent = $('calorie-count').textContent;
+  const summaryProgress = $('calorie-progress-summary');
+  summaryProgress.hidden = goal === null;
+  if (goal !== null) { summaryProgress.max = goal; summaryProgress.value = Math.min(total, goal); summaryProgress.classList.toggle('over-goal', total > goal); }
   if (goal !== null) {
     progress.max = goal;
     progress.value = Math.min(total, goal);
