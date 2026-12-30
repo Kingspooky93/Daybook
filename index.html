@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f6f7f3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Daybook | Weekly planner</title>
+<title>DayForge | Weekly planner</title>
 <script>
 if (globalThis.DaybookAndroid) document.documentElement.classList.add('daybook-android');
 try{const t=localStorage.getItem('daybook-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}
@@ -142,7 +142,7 @@ body.nav-open .sidebar{transform:none}
 </svg>
 <header class="topbar"><div class="top-inner">
   <button type="button" class="square" id="menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="view-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
-  <div class="brand"><span class="logo"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><strong>Daybook</strong><small>Weekly Planner</small></div></div>
+  <div class="brand"><span class="logo"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><strong>DayForge</strong><small>Forge your day</small></div></div>
   <div class="date-nav"><button class="square" id="prev" aria-label="Previous day"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><h1 id="selected-date"></h1><button class="square" id="next" aria-label="Next day"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div>
   <div class="header-more"><button type="button" class="button" id="toggle-more" aria-expanded="false" aria-controls="header-actions">More</button>
   <div class="header-actions" id="header-actions" hidden>
@@ -155,7 +155,7 @@ body.nav-open .sidebar{transform:none}
   <aside class="sidebar" aria-label="Schedule navigation">
     <time id="today-label" class="side-date"></time>
     <div class="side-title">
-      <nav class="view-tabs" id="view-menu" aria-label="Daybook views"><button type="button" id="show-week" aria-controls="week-view" aria-pressed="true">My week</button><button type="button" id="show-tasks" aria-controls="tasks-view" aria-pressed="false">Tasks</button><button type="button" id="show-diary" aria-controls="diary-view" aria-pressed="false">Food diary</button><button type="button" id="show-lists" aria-controls="lists-view" aria-pressed="false">Lists</button><button type="button" id="show-gym" aria-controls="gym-view" aria-pressed="false">Gym Progress</button><button type="button" id="show-weight" aria-controls="weight-view" aria-pressed="false">Weight Tracker</button></nav>
+      <nav class="view-tabs" id="view-menu" aria-label="DayForge views"><button type="button" id="show-week" aria-controls="week-view" aria-pressed="true">My week</button><button type="button" id="show-tasks" aria-controls="tasks-view" aria-pressed="false">Tasks</button><button type="button" id="show-diary" aria-controls="diary-view" aria-pressed="false">Food diary</button><button type="button" id="show-lists" aria-controls="lists-view" aria-pressed="false">Lists</button><button type="button" id="show-gym" aria-controls="gym-view" aria-pressed="false">Gym Progress</button><button type="button" id="show-weight" aria-controls="weight-view" aria-pressed="false">Weight Tracker</button></nav>
       <span class="side-view-name" id="current-view-name">My week</span>
       <button type="button" class="button date-toggle" id="toggle-dates" aria-controls="week-panel" aria-expanded="true">Dates</button>
     </div>
@@ -194,7 +194,7 @@ body.nav-open .sidebar{transform:none}
     </section>
     <section aria-labelledby="agenda-heading">
       <div class="agenda-head"><div><h2 id="agenda-heading">Daily agenda</h2><p id="agenda-sub">Your events and tasks for the day.</p></div><div class="agenda-actions"><button class="button" id="open-templates"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Templates</button><button class="button primary" id="new-event"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add event</button></div></div>
-      <div class="sample" id="sample-note" hidden><span>Sample events to show how Daybook works.</span><button class="text-button" id="clear-sample">Clear samples</button></div>
+      <div class="sample" id="sample-note" hidden><span>Sample events to show how DayForge works.</span><button class="text-button" id="clear-sample">Clear samples</button></div>
       <div id="agenda"></div>
     </section>
     </div>
@@ -489,16 +489,16 @@ body.nav-open .sidebar{transform:none}
 </dialog>
 <dialog id="backup-dialog" aria-labelledby="backup-title">
   <div class="dialog-inner">
-    <div class="dialog-head"><h2 id="backup-title">Daybook backup</h2><button class="square" data-close aria-label="Close backup"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-head"><h2 id="backup-title">DayForge backup</h2><button class="square" data-close aria-label="Close backup"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <section class="template-section" aria-labelledby="backup-download-title">
       <h3 id="backup-download-title">Download a backup</h3>
-      <p class="help">Save your events, recurring schedules, templates, and checked tasks in a Daybook .json file. Keep it private if it contains personal events.</p>
+      <p class="help">Save your events, recurring schedules, templates, and checked tasks in a DayForge .json file. Keep it private if it contains personal events.</p>
       <button class="button primary" id="download-backup">Download backup</button>
     </section>
     <section class="template-section" aria-labelledby="backup-restore-title">
       <h3 id="backup-restore-title">Restore a backup</h3>
-      <p class="help">Choose a Daybook backup to replace the schedule in this browser. Download a fresh backup first if you want to keep your current changes.</p>
-      <label class="eyebrow" for="backup-file">Daybook backup file</label><input class="file-input" id="backup-file" type="file" accept=".json,application/json">
+      <p class="help">Choose a DayForge backup to replace the schedule in this browser. Download a fresh backup first if you want to keep your current changes.</p>
+      <label class="eyebrow" for="backup-file">DayForge backup file</label><input class="file-input" id="backup-file" type="file" accept=".json,application/json">
       <div class="dialog-actions"><button class="button" id="restore-backup" disabled>Restore backup</button></div>
     </section>
     <p class="alert" id="backup-error" role="alert" hidden></p>
@@ -652,8 +652,8 @@ function load() {
   } catch (error) {
     storageLocked = true;
     console.error('Could not read the schedule.', error);
-    const storage = androidApp ? 'Daybook' : 'This browser';
-    alertText('storage-error', `${storage} could not load your saved schedule. Changes are disabled unless you restore a Daybook backup.`);
+    const storage = androidApp ? 'DayForge' : 'This browser';
+    alertText('storage-error', `${storage} could not load your saved schedule. Changes are disabled unless you restore a DayForge backup.`);
     return {events: [], completed: {}, templates: []};
   }
 }
@@ -1255,7 +1255,7 @@ $('confirm-action').addEventListener('click', () => {
   onConfirm();
 });
 function finishEventDeletion(saved, message) {
-  if (!saved) return alertText('form-error', 'Daybook could not delete the event.');
+  if (!saved) return alertText('form-error', 'DayForge could not delete the event.');
   $('event-dialog').close();
   render();
   notify(message);
@@ -1673,8 +1673,8 @@ function parseBackup(text) {
     && (rule.includeAnchor === undefined || typeof rule.includeAnchor === 'boolean')
     && (rule.excluded === undefined || (Array.isArray(rule.excluded) && rule.excluded.every(validDay))));
   const backup = JSON.parse(text);
-  if (!record(backup) || backup.format !== backupFormat) throw new Error('This is not a Daybook backup.');
-  if (backup.version !== backupVersion) throw new Error('This Daybook backup version is not supported.');
+  if (!record(backup) || backup.format !== backupFormat) throw new Error('This is not a DayForge backup.');
+  if (backup.version !== backupVersion) throw new Error('This DayForge backup version is not supported.');
   const schedule = backup.schedule;
   if (!record(schedule)) throw new Error('The backup is missing the schedule.');
   const {events, completed, templates} = schedule;
@@ -1729,16 +1729,16 @@ $('download-backup').addEventListener('click', () => {
   try {
     const backup = {format: backupFormat, version: backupVersion, schedule: state};
     if (androidApp) {
-      androidApp.downloadBackup(`daybook-backup-${dateValue(today())}.json`, JSON.stringify(backup, null, 2));
+      androidApp.downloadBackup(`dayforge-backup-${dateValue(today())}.json`, JSON.stringify(backup, null, 2));
       return;
     }
     url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {type: 'application/json'}));
     link.href = url;
-    link.download = `daybook-backup-${dateValue(today())}.json`;
+    link.download = `dayforge-backup-${dateValue(today())}.json`;
     backupDialog.append(link);
     link.click();
   } catch (error) {
-    console.error('Could not download the Daybook backup.', error);
+    console.error('Could not download the DayForge backup.', error);
     alertText('backup-error', 'The backup download could not be started.');
   } finally {
     link.remove();
@@ -1762,7 +1762,7 @@ restoreButton.addEventListener('click', async () => {
     restored = parseBackup(await file.text());
   } catch (error) {
     if (version === backupReadVersion && backupDialog.open) {
-      alertText('backup-error', error instanceof SyntaxError ? 'This file is not valid JSON. Choose a Daybook backup.' : `Could not read backup: ${error.message}`);
+      alertText('backup-error', error instanceof SyntaxError ? 'This file is not valid JSON. Choose a DayForge backup.' : `Could not read backup: ${error.message}`);
     }
     return;
   } finally {
@@ -1777,7 +1777,7 @@ restoreButton.addEventListener('click', async () => {
       if (!save(restored, {restoring: true})) return alertText('backup-error', 'This browser could not restore the backup.');
       backupDialog.close();
       render();
-      notify('Daybook backup restored.');
+      notify('DayForge backup restored.');
       if (restored.events.some(hasAlarms)) androidApp?.checkAlarms();
     });
 });
