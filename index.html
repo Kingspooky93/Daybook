@@ -305,7 +305,7 @@ body.nav-open .sidebar{transform:none}
 </form></dialog>
 <dialog id="list-dialog" aria-labelledby="list-title"><form class="dialog-inner" id="list-form">
   <div class="dialog-head"><h2 id="list-title">Edit list</h2></div>
-  <div class="fields"><label>List name<input name="title" maxlength="100" required></label><label>Style<select name="style"><option value="check">Checkboxes</option><option value="number">Numbers</option><option value="bullet">Bullets</option></select></label></div>
+  <div class="fields"><label>List name<input name="title" maxlength="100" required></label><label>Default style<select name="style"><option value="check">Checkboxes</option><option value="number">Numbers</option><option value="bullet">Bullets</option></select></label></div>
   <p class="help">Add sections as needed. Enter one item per line.</p><div id="list-sections" class="workspace-stack"></div>
   <button type="button" class="button" id="add-list-section">Add section</button><p id="list-form-error" class="alert" role="alert" hidden></p>
   <div class="dialog-actions"><button type="button" class="button" data-close>Cancel</button><button class="button primary">Save list</button></div>
@@ -2531,7 +2531,7 @@ function validateExtras(schedule) {
     && range.min >= 1 && range.min < range.max && range.max <= 10000;
   if (lists !== undefined && !collection(lists, list => text(list.title, 100) && typeof list.pinned === 'boolean'
     && ['check', 'number', 'bullet'].includes(list.style) && Array.isArray(list.sections)
-    && list.sections.length && list.sections.every(section => section && text(section.title, 100, true)
+    && list.sections.length && list.sections.every(section => section && text(section.title, 100, true) && (section.style === undefined || ['check', 'number', 'bullet'].includes(section.style))
       && Array.isArray(section.items) && section.items.every(item => item && text(item.text, 1000) && typeof item.done === 'boolean')))) {
     throw new Error('Invalid Lists data.');
   }
@@ -2633,7 +2633,7 @@ const listForm = $('list-form');
 let editedList;
 let renderedLists;
 const openLists = new Set();
-function addListSection(section = {title: '', items: []}) {
+function addListSection(section = {title: '', items: []}, defaultStyle = 'check') {
   const row = element('fieldset', 'workspace-card fields');
   row.append(element('legend', '', 'Section'));
   const heading = element('label', 'full', 'Heading (optional)');
@@ -2642,6 +2642,14 @@ function addListSection(section = {title: '', items: []}) {
   title.maxLength = 100;
   title.value = section.title;
   heading.append(title);
+  const styleLabel = element('label', '', 'Section style');
+  const style = element('select');
+  style.className = 'list-section-style';
+  for (const [value, label] of [['check', 'Checkboxes'], ['number', 'Numbers'], ['bullet', 'Bullets']]) {
+    const option = element('option', '', label); option.value = value; style.append(option);
+  }
+  style.value = section.style ?? defaultStyle;
+  styleLabel.append(style);
   const body = element('label', 'full', 'List items');
   const items = element('textarea');
   items.className = 'list-section-items';
@@ -2649,7 +2657,7 @@ function addListSection(section = {title: '', items: []}) {
   items.value = section.items.map(item => item.text).join('\n');
   body.append(items);
   row.previousItems = section.items;
-  row.append(heading, body, workspaceButton('Remove section', () => row.remove()));
+  row.append(heading, styleLabel, body, workspaceButton('Remove section', () => row.remove()));
   $('list-sections').append(row);
 }
 function editList(list) {
@@ -2659,7 +2667,7 @@ function editList(list) {
   listForm.elements.style.value = list?.style ?? 'check';
   $('list-title').textContent = list ? 'Edit list' : 'New list';
   $('list-sections').replaceChildren();
-  for (const section of list?.sections ?? [undefined]) addListSection(section);
+  for (const section of list?.sections ?? [undefined]) addListSection(section, list?.style ?? 'check');
   alertText('list-form-error', '');
   $('list-dialog').showModal();
 }
@@ -2703,11 +2711,12 @@ function renderLists() {
     card.append(controls);
     list.sections.forEach((section, sectionIndex) => {
       if (section.title) card.append(element('h4', '', section.title));
-      const rows = element(list.style === 'number' ? 'ol' : 'ul');
-      if (list.style === 'check') rows.style.cssText = 'list-style:none;padding-inline-start:0';
+      const sectionStyle = section.style ?? list.style;
+      const rows = element(sectionStyle === 'number' ? 'ol' : 'ul');
+      if (sectionStyle === 'check') rows.style.cssText = 'list-style:none;padding-inline-start:0';
       section.items.forEach((item, index) => {
         const row = element('li');
-        if (list.style !== 'check') row.textContent = item.text;
+        if (sectionStyle !== 'check') row.textContent = item.text;
         else {
           const check = element('input');
           check.type = 'checkbox';
@@ -2760,13 +2769,13 @@ function renderLists() {
   if (focusKey) container.querySelector(`[data-list-focus="${CSS.escape(focusKey)}"]`)?.focus({preventScroll: true});
 }
 $('new-list').addEventListener('click', () => editList());
-$('add-list-section').addEventListener('click', () => addListSection());
+$('add-list-section').addEventListener('click', () => addListSection(undefined, listForm.elements.style.value));
 listForm.addEventListener('submit', event => {
   event.preventDefault();
   const title = listForm.elements.title.value.trim();
   const sections = [...$('list-sections').children].map(row => {
     const previous = [...row.previousItems];
-    return {title: row.querySelector('.list-section-title').value.trim(),
+    return {title: row.querySelector('.list-section-title').value.trim(), style: row.querySelector('.list-section-style').value,
       items: row.querySelector('.list-section-items').value.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(text => {
         const match = previous.findIndex(item => item.text === text);
         return {text, done: match < 0 ? false : previous.splice(match, 1)[0].done};
