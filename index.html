@@ -53,7 +53,7 @@ html.daybook-android{--android-top-gap:16px}
 html.daybook-android body{padding-top:var(--android-top-gap)}
 .side-title{position:relative;flex-wrap:wrap}.side-view-name{font-size:15px;font-weight:700}.side-title .date-toggle{margin-inline-start:auto}.side-title .view-tabs{position:absolute;z-index:3;top:calc(100% + 5px);left:0;display:grid;width:min(210px,calc(100vw - 32px));padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #3a2a1024}.side-title .view-tabs button{min-height:44px;text-align:left;padding-inline:12px}
 .gym-plan-row{display:flex;gap:8px;align-items:flex-start;padding-block:6px}.gym-plan-row input{width:19px;height:19px;flex:none;margin-top:3px;accent-color:var(--accent)}.gym-plan-row small{display:block;color:var(--muted)}.routine-days{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.routine-days label{white-space:nowrap}.routine-exercises fieldset{min-width:0}.routine-exercises .button{margin-top:8px}
-.list-card>summary{cursor:pointer;min-height:36px;padding-block:6px;color:var(--accent);font-weight:700}.list-card>summary small{margin-inline-start:8px;color:var(--muted);font-weight:400}.list-quick-add{display:flex;gap:6px;align-items:center;margin:5px 0 12px}.list-quick-add input{flex:1;min-width:0;padding:8px;border:1px solid var(--line)}.list-quick-add .button{flex:none}
+.list-card>summary{cursor:pointer;min-height:36px;padding-block:6px;color:var(--accent);font-weight:700}.list-card>summary small{margin-inline-start:8px;color:var(--muted);font-weight:400}.list-quick-add{display:flex;gap:6px;align-items:center;margin:5px 0 12px}.list-quick-add input{flex:1;min-width:0;padding:8px;border:1px solid var(--line)}.list-quick-add .button{flex:none}.list-item-row{display:flex;align-items:center;gap:6px}.list-item-row>label,.list-item-row>span{flex:1;min-width:0}.list-item-delete{flex:none;width:32px;height:32px;min-height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}.list-item-delete:hover,.list-item-delete:focus-visible{background:var(--mint);color:#8b3626}
 #selected-date{font-size:clamp(24px,3vw,32px)}.workspace-panel{margin-top:14px}.workspace-card{margin:8px 0;padding:12px;background:white;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.workspace-card h3,.workspace-card h4,.workspace-card p{margin:4px 0}.workspace-card input[type=checkbox]{accent-color:var(--accent);margin-right:6px}.workspace-stack{display:grid;gap:8px}.workspace-toggles{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.workspace-empty{color:var(--muted)}
 .event-card.multi-done,.task-list-item.multi-done{outline:2px solid #267448;outline-offset:0}.multi-steps{margin-top:5px;font-size:12px}.multi-steps summary{cursor:pointer;color:var(--accent);font-weight:700}.multi-steps ol,.multi-steps ul{margin:5px 0;padding-inline-start:20px}.multi-steps li+li{margin-top:4px}.multi-steps label{display:inline-flex;align-items:center;gap:6px}.multi-steps input{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}.multi-steps small{color:var(--muted)}.multi-progress{display:block;width:100%;height:8px;accent-color:#267448}.multi-editor,.step-editor{min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px}.multi-editor legend,.step-editor legend{font-size:13px;font-weight:700}.multi-editor [type="checkbox"]{width:18px;min-height:0;height:18px;accent-color:var(--accent)}.fields .multi-check{display:flex;align-items:center}.step-editors{display:grid;gap:6px;margin-bottom:6px}
 .view-tabs{flex-wrap:wrap}.view-tabs button{white-space:nowrap}.task-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.task-tools select{min-height:44px;max-width:100%;border:1px solid var(--line);background:white;color:var(--ink);padding:6px}.task-list{display:grid;gap:6px;list-style:none;margin:0 0 12px;padding:0}.task-list-item{display:flex;align-items:center;gap:8px;padding:6px 10px;background:white;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.task-list-item .task-check{margin:0}.task-list-item small{display:block;color:var(--muted)}.task-list-item.done strong{text-decoration:line-through}.task-list-item.time-sensitive{outline:2px solid #b82d3c}
@@ -2716,8 +2716,8 @@ function renderLists() {
       const rows = element(sectionStyle === 'number' ? 'ol' : 'ul');
       if (sectionStyle === 'check') rows.style.cssText = 'list-style:none;padding-inline-start:0';
       section.items.forEach((item, index) => {
-        const row = element('li');
-        if (sectionStyle !== 'check') row.textContent = item.text;
+        const row = element('li', 'list-item-row');
+        if (sectionStyle !== 'check') row.append(element('span', '', item.text));
         else {
           const check = element('input');
           check.type = 'checkbox';
@@ -2733,6 +2733,18 @@ function renderLists() {
             if (!saveLists(lists.map(value => value.id === list.id ? {...value, sections} : value))) check.checked = item.done;
           });
         }
+        const remove = element('button', 'list-item-delete', '×');
+        remove.type = 'button';
+        remove.disabled = storageLocked;
+        remove.setAttribute('aria-label', `Delete ${item.text}`);
+        remove.title = 'Delete item';
+        remove.addEventListener('click', () => {
+          const sections = list.sections.map((part, i) => i === sectionIndex
+            ? {...part, items: part.items.filter((value, j) => j !== index)} : part);
+          openLists.add(list.id);
+          saveLists(lists.map(value => value.id === list.id ? {...value, sections} : value));
+        });
+        row.append(remove);
         rows.append(row);
       });
       card.append(rows);
