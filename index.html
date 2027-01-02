@@ -60,6 +60,7 @@ html.daybook-android body{padding-top:var(--android-top-gap)}
 .diary-macros{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px;margin:12px 0 0;font-size:12px}.diary-macros div{padding:5px 7px;background:#fffaf0;border-radius:8px}.diary-macros dd{margin:0;font-weight:700}.diary-entry-notes{margin:3px 0;color:var(--ink);font-size:13px;white-space:pre-wrap}.diary-entry.selected{background:var(--mint);border-color:var(--accent)}.diary-entry-info{flex:1;min-width:0}.diary-entry-name{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.food-meal-tag[data-meal="Breakfast"]{--category-color:#f4cf4a;--category-ink:#211600}.food-meal-tag[data-meal="Lunch"]{--category-color:#245aab;--category-ink:#fff}.food-meal-tag[data-meal="Dinner"]{--category-color:#8a50b2;--category-ink:#fff}.food-meal-tag[data-meal="Snack"]{--category-color:#646975;--category-ink:#fff}.food-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}.food-groups{margin:0 0 12px}.food-groups summary{cursor:pointer;font-size:14px;font-weight:650}.food-groups ul{display:grid;gap:6px;list-style:none;margin:8px 0 0;padding:0}.food-groups .diary-entry{flex-wrap:wrap}.food-groups .diary-entry-info{flex-basis:100px}.diary-entry .task-check{margin:0}
 .view-tabs{display:flex;gap:4px;min-width:0}.view-tabs button{padding:5px 6px;min-height:38px;font-size:13px;font-weight:700}.view-tabs button[aria-pressed="true"]{background:var(--mint);color:var(--accent)}.collapsed .view-tabs{flex-wrap:wrap}.diary-goal{margin:12px 0 0}.diary-progress{display:block;width:100%;height:12px;accent-color:var(--accent);margin:6px 0 0}.diary-progress.over-goal{accent-color:#a54829}.diary-goal-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:14px 0 0}.diary-goal-form label{flex:1;min-width:120px;max-width:220px}.diary-log{margin-top:24px}.diary-list,.food-suggestions{padding:0;margin:0;list-style:none}.diary-list{display:grid;gap:8px}.diary-entry{display:flex;align-items:center;gap:8px;padding:8px 10px;background:white;border:1px solid var(--line);border-radius:12px}.diary-entry-info{flex:1;min-width:0;overflow-wrap:anywhere}.diary-entry-info small{display:block;color:var(--muted)}.food-suggestions{max-height:150px;overflow:auto}.food-suggestions button{display:block;width:100%;text-align:left;min-height:40px;padding:5px 9px;background:var(--bg);overflow-wrap:anywhere}.food-suggestions button:hover{background:var(--mint)}
 @media(pointer:coarse){#food-list .diary-entry-info{user-select:none;-webkit-touch-callout:none}}
+.diary-entry,.list-item-row{-webkit-touch-callout:none}.list-item-row{user-select:none;-webkit-user-select:none;border-radius:8px;padding-inline:4px}.drag-ready{box-shadow:0 2px 10px rgba(0,0,0,.25)}.dragging{position:relative;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:.97;background:var(--mint);touch-action:none}
 .event-card.time-sensitive:not(.multi-done){outline:2px solid #b82d3c;outline-offset:0}
 .time-sensitive-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .fields .time-sensitive-setting{display:flex;align-items:center}
@@ -1848,34 +1849,114 @@ function resetFoodSelection() {
   selectedFoods.clear();
   renderFoodSelection();
 }
-function bindFoodSelection(row, entry) {
-  let timer, startX, startY, held = false;
-  const stop = () => clearTimeout(timer);
-  const isControl = target => target.closest('button, input, label');
+// Long-press (hold ~0.4s) a row to pick it up, then drag to reorder.
+// A hold released without dragging calls onHold instead (food selection).
+// canSwap(sibling) limits which rows the dragged row may pass (e.g. same done state).
+function bindDragReorder(row, {onDrop, onHold, canSwap} = {}) {
+  const isControl = target => target.closest('button, input, label, a, select, textarea');
+  let timer = null, startX = 0, startY = 0, lastY = 0, pointerId = null;
+  let active = false, dragging = false, grabDY = 0, transformY = 0, suppressClick = false, scrollFrame = null;
+  const eligible = () => [...row.parentElement.children].filter(el => el !== row && (!canSwap || canSwap(el)));
+  const cleanup = () => {
+    clearTimeout(timer); timer = null;
+    if (scrollFrame) cancelAnimationFrame(scrollFrame);
+    scrollFrame = null;
+    row.classList.remove('drag-ready', 'dragging');
+    row.style.transform = '';
+    active = false; dragging = false; transformY = 0;
+  };
+  const position = clientY => {
+    const rect = row.getBoundingClientRect();
+    const layoutTop = rect.top - transformY;
+    transformY = (clientY - grabDY) - layoutTop;
+    row.style.transform = `translateY(${transformY}px)`;
+    const siblings = eligible();
+    const before = siblings.find(el => {
+      const r = el.getBoundingClientRect();
+      return clientY < r.top + r.height / 2;
+    });
+    if (before) row.parentElement.insertBefore(row, before);
+    else if (siblings.length) siblings[siblings.length - 1].after(row);
+    const rect2 = row.getBoundingClientRect();
+    const layoutTop2 = rect2.top - transformY;
+    transformY = (clientY - grabDY) - layoutTop2;
+    row.style.transform = `translateY(${transformY}px)`;
+  };
+  const autoScroll = () => {
+    if (!dragging) return;
+    const edge = 70;
+    if (lastY < edge) window.scrollBy(0, -10);
+    else if (lastY > window.innerHeight - edge) window.scrollBy(0, 10);
+    else { scrollFrame = null; return; }
+    position(lastY);
+    scrollFrame = requestAnimationFrame(autoScroll);
+  };
   row.addEventListener('pointerdown', event => {
     if (event.button !== 0 || !event.isPrimary || isControl(event.target) || storageLocked) return;
-    held = false;
-    startX = event.clientX;
-    startY = event.clientY;
+    startX = event.clientX; startY = lastY = event.clientY; pointerId = event.pointerId;
     timer = setTimeout(() => {
       if (!row.isConnected) return;
-      held = true;
+      active = true;
+      row.classList.add('drag-ready');
+      grabDY = lastY - row.getBoundingClientRect().top;
+      try { row.setPointerCapture(pointerId); } catch {}
+      navigator.vibrate?.(15);
+    }, 400);
+  });
+  row.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointerId) return;
+    lastY = event.clientY;
+    if (!active) {
+      if (Math.hypot(event.clientX - startX, event.clientY - startY) > 10) { clearTimeout(timer); timer = null; }
+      return;
+    }
+    if (!dragging && Math.abs(event.clientY - startY) < 6) return;
+    if (!dragging) { dragging = true; row.classList.add('dragging'); }
+    event.preventDefault();
+    position(event.clientY);
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(autoScroll);
+  });
+  row.addEventListener('touchmove', event => { if (active) event.preventDefault(); }, {passive: false});
+  const finish = cancelled => {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (!active) return;
+    const wasDragging = dragging;
+    const order = wasDragging ? [...row.parentElement.children] : null;
+    cleanup();
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 350);
+    if (cancelled) return;
+    if (wasDragging) onDrop?.(order);
+    else onHold?.();
+  };
+  row.addEventListener('pointerup', event => { if (event.pointerId === pointerId) finish(false); });
+  row.addEventListener('pointercancel', event => { if (event.pointerId === pointerId) finish(true); });
+  row.addEventListener('contextmenu', event => {
+    if (!isControl(event.target) && (active || event.pointerType === 'touch')) event.preventDefault();
+  });
+  row.addEventListener('click', event => {
+    if (suppressClick) { event.stopPropagation(); event.preventDefault(); }
+  }, true);
+}
+function bindFoodSelection(row, entry) {
+  const isControl = target => target.closest('button, input, label');
+  bindDragReorder(row, {
+    onHold: () => {
       selectingFood = true;
       selectedFoods.add(entry.id);
       renderFoodSelection();
-    }, 450);
-  });
-  row.addEventListener('pointermove', event => {
-    if (Math.hypot(event.clientX - startX, event.clientY - startY) > 10) stop();
-  });
-  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) row.addEventListener(type, stop);
-  row.addEventListener('contextmenu', event => {
-    if (!isControl(event.target) && (held || event.pointerType === 'touch')) event.preventDefault();
+    },
+    onDrop: order => {
+      const diary = currentDiary();
+      const rank = new Map(order.map((el, i) => [el.dataset.foodId, i]));
+      const entries = diary.entries.map(item => rank.has(item.id) ? {...item, order: rank.get(item.id)} : item);
+      if (!save({...state, diary: {...diary, entries}})) return alertText('diary-error', 'Could not reorder the food log.');
+      renderDiary();
+    }
   });
   row.addEventListener('click', event => {
     if (isControl(event.target)) return;
-    if (selectingFood && !held) toggleFoodSelection(entry.id);
-    held = false;
+    if (selectingFood) toggleFoodSelection(entry.id);
   });
 }
 function renderFoodGroups(groups) {
@@ -1953,7 +2034,7 @@ function renderDiary() {
   renderFoodGroups(diary.groups ?? []);
   const list = $('food-list');
   list.replaceChildren();
-  for (const entry of entries.sort((a, b) => (a.time || '24:00').localeCompare(b.time || '24:00'))) {
+  for (const entry of entries.sort((a, b) => ((a.order ?? Infinity) - (b.order ?? Infinity)) || (a.time || '24:00').localeCompare(b.time || '24:00'))) {
     const row = element('li', 'diary-entry');
     row.dataset.foodId = entry.id;
     const info = element('div', 'diary-entry-info');
@@ -1980,7 +2061,7 @@ function renderDiary() {
     copy.disabled = storageLocked;
     copy.addEventListener('click', () => {
       const diary = currentDiary();
-      const duplicate = {...entry, id: newId()};
+      const duplicate = {...entry, id: newId(), order: undefined};
       if (!save({...state, diary: {...diary, entries: [...diary.entries, duplicate]}})) {
         return alertText('diary-error', 'Could not copy the food entry.');
       }
@@ -2107,7 +2188,7 @@ foodForm.addEventListener('submit', event => {
   if (!name) return alertText('food-error', 'Enter a food or meal name.');
   const entry = {id: editingFood?.id ?? newId(), name, notes: foodFields.foodNotes.value.trim(),
     meal: foodFields.foodMeal.value, date: foodDate, time: foodFields.foodTime.value,
-    portions: foodFields.portions.valueAsNumber || 1};
+    portions: foodFields.portions.valueAsNumber || 1, order: editingFood?.order};
   for (const [field] of nutritionFields) {
     const input = foodFields[field];
     entry[field] = input.value === '' ? null : input.valueAsNumber;
@@ -2145,7 +2226,7 @@ groupForm.addEventListener('submit', event => {
     return alertText('food-group-error', 'A saved meal with this name already exists.');
   }
   const items = foodsOn(dateValue(selected)).filter(entry => selectedFoods.has(entry.id))
-    .map(({id, date, time, ...item}) => item);
+    .map(({id, date, time, order, ...item}) => item);
   if (!items.length) return alertText('food-group-error', 'Select at least one food to save.');
   if (!save({...state, diary: {...diary, groups: [...groups, {id: newId(), name, items}]}})) {
     return alertText('food-group-error', 'Could not save the meal.');
@@ -2719,6 +2800,20 @@ function renderLists() {
         .sort((a, b) => Number(a.item.done) - Number(b.item.done))
         .forEach(({item, index}) => {
         const row = element('li', `list-item-row${item.done ? ' done' : ''}`);
+        row.dataset.itemIndex = index;
+        row.dataset.done = String(item.done);
+        bindDragReorder(row, {
+          canSwap: el => el.dataset.done === String(item.done),
+          onDrop: order => {
+            const ordered = order.filter(el => el.dataset.done === String(item.done))
+              .map(el => section.items[Number(el.dataset.itemIndex)]);
+            let next = 0;
+            const items = section.items.map(value => value.done === item.done ? ordered[next++] : value);
+            const sections = list.sections.map((part, i) => i === sectionIndex ? {...part, items} : part);
+            openLists.add(list.id);
+            saveLists(lists.map(value => value.id === list.id ? {...value, sections} : value));
+          }
+        });
         if (sectionStyle !== 'check') row.append(element('span', '', item.text));
         else {
           const check = element('input');
